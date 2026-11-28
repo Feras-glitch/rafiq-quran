@@ -44,7 +44,8 @@ function companionTask(sid, covered) {
   if (!p) return null;
   const segs = RQCompanion.segments(mushaf, p.page, p.from, p.to);
   if (!segs.length) return null;
-  const g = segs.find(x => !covered(x.surah, x.fromAyah, x.toAyah)) || segs.at(-1),
+  /* build 31: a part counts as done only by recordings of THIS passage (same day's id); a passage the teacher repeats on another day starts again */
+  const g = segs.find(x => !covered(x.surah, x.fromAyah, x.toAyah, x.id + ':' + p.day)) || segs.at(-1),
     s = surahs.find(x => x.id === g.surah);
   if (!s) return null;
   const when = p.stale ? 'آخر مقطع من المعلمة' : 'مقطع اليوم من المعلمة';

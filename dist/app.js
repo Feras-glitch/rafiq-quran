@@ -187,13 +187,13 @@ function currentTask() {
     /* build 30 (وضع المرافقة): a device linked to the teacher's dashboard takes today's passage from it; the app's own plan steps aside */
     const comp =
       typeof companionTask === 'function'
-        ? companionTask(sid, (surahId, from, to) => {
+        ? companionTask(sid, (surahId, from, to, taskIdOf) => {
             const s = surahs.find(x => x.id === surahId);
             return (
               !!s &&
               covers(
                 surahId,
-                subs.filter(e => e.payload.surah === s.name),
+                subs.filter(e => e.payload.surah === s.name && (e.payload.assignmentId || '') === taskIdOf),
                 from,
                 to
               )
@@ -2655,7 +2655,7 @@ window.addEventListener('beforeunload', e => {
 });
 /* Review of build 5 (م7): a failure nobody sees cannot be fixed. Every uncaught error and rejection is kept on this device (the last 50, message and
    place only — never the child's data), and the adults read or copy them in «عن التطبيق». A synchronous error was silent before. */
-const APP_BUILD = 10030,
+const APP_BUILD = 10031,
   ERROR_LOG = 'rq-error-log',
   ERROR_KEEP = 50;
 function readErrorLog() {
