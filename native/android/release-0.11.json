@@ -1,0 +1,36 @@
+{
+  "version": "0.11-test",
+  "versionCode": 11,
+  "date": "2026-10-21",
+  "tests": {
+    "node": 104,
+    "python": 5,
+    "total": 109
+  },
+  "capture": "Android MediaRecorder AAC/M4A in APK; browser API retained for web",
+  "sourceOfFailure": "User screenshot: Could not start audio source; precise device cause unconfirmed",
+  "checks": {
+    "signatureAndAlignment": true,
+    "apkAssetsMatch": true,
+    "realDeviceMicrophoneVerified": true
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.11-test.apk",
+    "bytes": 465342,
+    "sha256": "b9e771a653068135602a48971540261bc28833224436baa6fc912d1b59923c53"
+  },
+  "userConfirmation": {
+    "date": "2026-10-21",
+    "reportedBy": "Feras",
+    "scope": [
+      "recording",
+      "playback",
+      "approval",
+      "persistence after reopening"
+    ],
+    "deviceModel": "not confirmed",
+    "androidVersion": "not confirmed",
+    "otherDevicesVerified": false
+  }
+}

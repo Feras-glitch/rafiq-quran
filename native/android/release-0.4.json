@@ -1,0 +1,14 @@
+{
+  "version": "0.4-test",
+  "package": "org.rafiq.quran",
+  "versionCode": 4,
+  "minSdk": 26,
+  "targetSdk": 35,
+  "deviceTested": false,
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "signingCheckpoint": {"libraryFileId":"libfile_5f2635d402c08191933d5c3e052b9b86","filename":"rafiq-quran-test-signing.p12","alias":"rafiq-test","purpose":"development signing only"},
+  "artifacts": [
+    {"filename":"rafiq-quran-0.4-test.apk","libraryFileId":"libfile_8fcfeaea80448191aded2832e73c5304","sha256":"03d4de4c641fe95310feb48bb38e53158e02ea9ebc2280b08603fcedd124e357"},
+    {"filename":"rafiq-quran-0.4-offline.html","libraryFileId":"libfile_6a306f15cca881919426393c2220aad0","sha256":"7e9c7a9025f514dd094cf51e8c9739f4c993beb18022e493b9f952515cc257ec"}
+  ]
+}

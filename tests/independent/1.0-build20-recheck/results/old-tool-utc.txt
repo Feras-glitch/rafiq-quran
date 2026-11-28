@@ -1,0 +1,85 @@
+✔ F01: copied pruning digest must not authenticate altered surah, range, and witnessed claim (83.83526ms)
+✖ F01-backup: forged pruned metadata must not create a trusted full-surah certificate after clean restore (93.031832ms)
+✖ F02: an approved reference must not be offered as deletable merely because another whole recording exists (3.06288ms)
+✔ F03: adult confirmation in a stale window must not delete a recording approved in the other window (4.867109ms)
+✖ C01: clean signed pruning remains tied to the original digest; different digest and teacher exchange are rejected (1.849776ms)
+✔ C02: week boundary, pending judgement, accepted newer judgement, and rejected-authority judgement stay protected (1.779982ms)
+✖ C03: both restore orders preserve the local audio choice, and two valid pruning timestamps merge (32.274783ms)
+✔ C04: an existing original detects the forged metadata that a clean restore accepts (71.77958ms)
+✔ C05: every whole-surah recording in the voice mushaf remains protected, not just the preferred one (1.606867ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 5
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 412.572894
+
+✖ failing tests:
+
+test at tests/independent/build19-adversarial.cjs:48:1
+✖ F01-backup: forged pruned metadata must not create a trusted full-surah certificate after clean restore (93.031832ms)
+  AssertionError [ERR_ASSERTION]: forged Falaq certificate from a signature over part of Ikhlas
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/b20/tests/independent/build19-adversarial.cjs:54:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/independent/build19-adversarial.cjs:56:1
+✖ F02: an approved reference must not be offered as deletable merely because another whole recording exists (3.06288ms)
+  AssertionError [ERR_ASSERTION]: release rule says any other approved reference never offered
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/b20/tests/independent/build19-adversarial.cjs:59:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/independent/build19-adversarial.cjs:72:1
+✖ C01: clean signed pruning remains tied to the original digest; different digest and teacher exchange are rejected (1.849776ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'waiting-context'
+  - 'valid'
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/b20/tests/independent/build19-adversarial.cjs:74:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'waiting-context',
+    expected: 'valid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/independent/build19-adversarial.cjs:85:1
+✖ C03: both restore orders preserve the local audio choice, and two valid pruning timestamps merge (32.274783ms)
+  Error: تعذر قراءة السجل المحلي كاملًا؛ لم نغيّر بياناتك. أعد فتح التطبيق، ولا تمسح بياناته.
+      at failure (/workspace/scratch/f98e046021cd/b20/dist/storage.js:26:25)
+      at Object.prune (/workspace/scratch/f98e046021cd/b20/dist/storage.js:797:118)
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/b20/tests/independent/build19-adversarial.cjs:87:10)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)

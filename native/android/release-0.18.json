@@ -1,0 +1,47 @@
+{
+  "version": "0.18-test",
+  "versionCode": 18,
+  "productionReady": false,
+  "tests": {
+    "node": 192,
+    "python": 5,
+    "total": 197
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 47,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 30,
+    "sourceAndFontAudit": true,
+    "browserExportLinkCreated": true,
+    "browserDownloadCompleted": false,
+    "browserRestorePreview": true,
+    "browserAtomicRestoreSaved": true,
+    "browserConflictingDraftRejected": true,
+    "browserReloadDraftRetained": true,
+    "browserRestoredTimingLoadedOnPlayback": true,
+    "physicalDeviceQA": false
+  },
+  "backup": {
+    "format": "rafiq-learning-backup",
+    "version": 1,
+    "includes": [
+      "students",
+      "learning-events",
+      "unapproved-drafts",
+      "manual-timings"
+    ],
+    "excludes": [
+      "private-signing-identity",
+      "local-trust",
+      "reciter-downloads"
+    ],
+    "conflicts": "abort without overwrite; atomic restore; compare current snapshot before commit"
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.18-test.apk",
+    "bytes": 622438,
+    "sha256": "1175d1c7b420edd5857a87160a25955a08804a6759227482f377f0223fa467ab"
+  }
+}

@@ -1,0 +1,8 @@
+QCF V2 page fonts of the Madina mushaf (1421H layout), pages 562-604 (Juz' Tabarak and Juz' Amma).
+
+Fonts: King Fahd Glorious Quran Printing Complex (KFGQPC), QCF2562.ttf ... QCF2604.ttf, as mirrored in
+https://github.com/quranwbw/qpc-fonts (folder mushaf-v2, commit 76caf007eb341c43ceda23ad0ee61efaa6e4f080).
+The files are the TrueType fonts exactly as published, not converted or altered (the licence forbids modification).
+Glyph codes per word: QUL (Tarteel) "QPC V2 Glyph - word by word", supplied by the owner on 14 Nov 2026 (qpc-v2.db), in data/qcf2-codes.json.
+Terms of use: see ../../assets/KFGQPC-LICENSE.txt (King Fahd Complex fonts: free use, no modification, no sale).
+Checked: every one of the 5,964 words of pages 562-604 has its glyph in its page font.

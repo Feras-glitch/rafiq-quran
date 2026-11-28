@@ -1,0 +1,49 @@
+{
+  "version": "0.25-test",
+  "versionCode": 25,
+  "productionReady": false,
+  "tests": {
+    "node": 276,
+    "python": 5,
+    "javaExport": 17,
+    "total": 298,
+    "browserRealIndexedDB": 15
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 55,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 38,
+    "sourceAndFontAudit": true,
+    "settingsNoHistoricalValueReadsOnCacheMatch": true,
+    "settingsRefreshAfterConcurrentAppend": true,
+    "immutableTransactionSnapshot": true,
+    "reciterImportConflictRollback": true,
+    "teacherDraftIsolation": true,
+    "teacherDoubleSubmitPrevented": true,
+    "browserTeacherNavigationDraftRestore": true,
+    "browserTeacherFilePickerRestore": true,
+    "browserSavedAssignmentIncludesRestoredAudio": true,
+    "physicalDeviceQA": false
+  },
+  "settings": {
+    "idbVersion": 2,
+    "readsOnCacheMatch": "metadata, event keys, access policy; no event values",
+    "newEvents": "full refresh and authority verification",
+    "startupMemoryLimit": "full event audio still loaded"
+  },
+  "teacherDrafts": {
+    "persistence": "session memory only",
+    "automaticSubmission": false,
+    "selectedFileHandles": "retained until save, removal or page/app restart",
+    "savedRecordingDrafts": "unchanged; IDB and extended backup"
+  },
+  "localRolesDecision": "fixed family/teacher device mode versus multiple local adult accounts; no cloud sync required",
+  "awsiWordTiming": "No new matching verified word timing integrated",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.25-test.apk",
+    "bytes": 651688,
+    "sha256": "793319e305a9717af2f606b794b6b6b48f998b5e95120b9c96eaae48c4c18a83"
+  }
+}

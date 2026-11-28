@@ -1,0 +1,1 @@
+Place tests/independent/build17-recheck.cjs in checkout d12751a. Run TZ=UTC node --test tests/independent/build17-recheck.cjs and TZ=Africa/Cairo node --test tests/independent/build17-recheck.cjs. Optional RAFIQ_REVIEW_ROOT selects a source checkout. Production files are not modified.

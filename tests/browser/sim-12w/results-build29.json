@@ -1,0 +1,65 @@
+{
+ "at": "2026-11-27T06:32:05.340Z",
+ "bounds": {
+  "MAX_GAP": 16,
+  "WEEK_OPEN": 8
+ },
+ "summary": {
+  "a6": {
+   "activeDays": 71,
+   "stuckDays": 0,
+   "firstStuck": null,
+   "maxGapAfterMonth": 12,
+   "longestWeekOpen": 0,
+   "weekShows": 2,
+   "weekDueDays": 2,
+   "declared": 0,
+   "declaredUnrecited": 0,
+   "minutes": [
+    10,
+    15,
+    20
+   ],
+   "newLines": 285,
+   "passed": 36
+  },
+  "a8": {
+   "activeDays": 65,
+   "stuckDays": 0,
+   "firstStuck": null,
+   "maxGapAfterMonth": 13,
+   "longestWeekOpen": 0,
+   "weekShows": 1,
+   "weekDueDays": 1,
+   "declared": 0,
+   "declaredUnrecited": 0,
+   "minutes": [
+    10,
+    15,
+    20,
+    30
+   ],
+   "newLines": 407,
+   "passed": 41
+  },
+  "a10d": {
+   "activeDays": 71,
+   "stuckDays": 0,
+   "firstStuck": null,
+   "maxGapAfterMonth": 22,
+   "longestWeekOpen": 0,
+   "weekShows": 0,
+   "weekDueDays": 0,
+   "declared": 37,
+   "declaredUnrecited": 0,
+   "minutes": [
+    15,
+    20,
+    30
+   ],
+   "newLines": 297,
+   "passed": 45
+  }
+ },
+ "failures": []
+}

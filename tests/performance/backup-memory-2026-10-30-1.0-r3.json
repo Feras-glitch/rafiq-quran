@@ -1,0 +1,1076 @@
+{
+ "format": "rafiq-backup-memory-probe-v1",
+ "date": "2026-10-30",
+ "revision": "1.0 r3",
+ "tool": "tests/browser/flows-1.0/memprobe.cjs",
+ "method": "Raw CDP on headless Chromium (Linux, 2 CPUs). Every 40 ms: page JS heap (Runtime.getHeapUsage on the page session), backup-worker JS heap (Runtime.getHeapUsage on the worker session, attached through Target.setAutoAttach), renderer RSS (SystemInfo.getProcessInfo → /proc VmRSS). Each session repeats its phase twice to show whether memory climbs; afterIdle3s is the value 3 s after the phase. JS heap figures exclude ArrayBuffer backing stores, so RSS is the complete number. export-1 of each run sits on the garbage of seeding this test profile, so export-2 is the clean export figure.",
+ "datasets": {
+  "big": "6 records × 16 MiB base64 (12 MiB audio each: the largest recording allowed)",
+  "small": "96 records × 1 MiB base64",
+  "teacher": "48 recordings, each with a signed judgement carrying a 1 MiB teacher voice and a word timing for that voice"
+ },
+ "runs": [
+  {
+   "label": "big-1",
+   "records": 6,
+   "mibPerRecord": 16,
+   "teacherReviews": false,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 6.7,
+     "peakPageHeapMiB": 32.5,
+     "peakWorkerHeapMiB": 0.5,
+     "peakRssMiB": 479.2,
+     "rssBeforeMiB": 296,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.5,
+      "rssMiB": 253.1
+     },
+     "workerSamples": 39,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 7.6,
+     "peakPageHeapMiB": 5.1,
+     "peakWorkerHeapMiB": 0.5,
+     "peakRssMiB": 422.3,
+     "rssBeforeMiB": 253.1,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.6,
+      "rssMiB": 252.3
+     },
+     "workerSamples": 41,
+     "detail": {
+      "fileBytes": 134221151
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 8.9,
+     "peakPageHeapMiB": 6.1,
+     "peakWorkerHeapMiB": 33.2,
+     "peakRssMiB": 364.8,
+     "rssBeforeMiB": 150.8,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.2,
+      "rssMiB": 165.9
+     },
+     "workerSamples": 75,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 3.9,
+     "peakPageHeapMiB": 6.4,
+     "peakWorkerHeapMiB": 0.6,
+     "peakRssMiB": 278,
+     "rssBeforeMiB": 165.9,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.4,
+      "rssMiB": 169.4
+     },
+     "workerSamples": 14,
+     "detail": {
+      "restored": 6,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 9.5,
+     "peakPageHeapMiB": 7,
+     "peakWorkerHeapMiB": 33.2,
+     "peakRssMiB": 419.5,
+     "rssBeforeMiB": 169.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 7,
+      "rssMiB": 173.9
+     },
+     "workerSamples": 75,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.2,
+     "peakPageHeapMiB": 7.2,
+     "peakWorkerHeapMiB": 0.4,
+     "peakRssMiB": 175.9,
+     "rssBeforeMiB": 173.9,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.4,
+      "rssMiB": 162.2
+     },
+     "workerSamples": 2,
+     "detail": {
+      "restored": 6,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378410047,
+    "page": 33291724,
+    "worker": null,
+    "rss": 310034432
+   },
+   "baselineB": {
+    "t": 1793378430355,
+    "page": 5995532,
+    "worker": null,
+    "rss": 157761536
+   }
+  },
+  {
+   "label": "big-2",
+   "records": 6,
+   "mibPerRecord": 16,
+   "teacherReviews": false,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 6.8,
+     "peakPageHeapMiB": 48.5,
+     "peakWorkerHeapMiB": 0.5,
+     "peakRssMiB": 495.2,
+     "rssBeforeMiB": 312.2,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.5,
+      "rssMiB": 255
+     },
+     "workerSamples": 41,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 7.5,
+     "peakPageHeapMiB": 5.1,
+     "peakWorkerHeapMiB": 0.5,
+     "peakRssMiB": 415.4,
+     "rssBeforeMiB": 255,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.6,
+      "rssMiB": 254.2
+     },
+     "workerSamples": 37,
+     "detail": {
+      "fileBytes": 134221151
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 9.8,
+     "peakPageHeapMiB": 6.1,
+     "peakWorkerHeapMiB": 33.2,
+     "peakRssMiB": 355.3,
+     "rssBeforeMiB": 153.2,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.2,
+      "rssMiB": 167.7
+     },
+     "workerSamples": 80,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 4,
+     "peakPageHeapMiB": 6.4,
+     "peakWorkerHeapMiB": 0.6,
+     "peakRssMiB": 257.3,
+     "rssBeforeMiB": 167.8,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.4,
+      "rssMiB": 171.3
+     },
+     "workerSamples": 15,
+     "detail": {
+      "restored": 6,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 9.2,
+     "peakPageHeapMiB": 7,
+     "peakWorkerHeapMiB": 33.2,
+     "peakRssMiB": 422.6,
+     "rssBeforeMiB": 171.3,
+     "afterIdle3s": {
+      "pageHeapMiB": 7,
+      "rssMiB": 174.9
+     },
+     "workerSamples": 76,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.2,
+     "peakPageHeapMiB": 7.2,
+     "peakWorkerHeapMiB": 0.4,
+     "peakRssMiB": 177.1,
+     "rssBeforeMiB": 175,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.4,
+      "rssMiB": 160.8
+     },
+     "workerSamples": 2,
+     "detail": {
+      "restored": 6,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378612911,
+    "page": 50071464,
+    "worker": null,
+    "rss": 327340032
+   },
+   "baselineB": {
+    "t": 1793378633432,
+    "page": 5995532,
+    "worker": null,
+    "rss": 159776768
+   }
+  },
+  {
+   "label": "big-3",
+   "records": 6,
+   "mibPerRecord": 16,
+   "teacherReviews": false,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 6.8,
+     "peakPageHeapMiB": 32.5,
+     "peakWorkerHeapMiB": 0.5,
+     "peakRssMiB": 464.4,
+     "rssBeforeMiB": 299.1,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.5,
+      "rssMiB": 256.4
+     },
+     "workerSamples": 39,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 7.5,
+     "peakPageHeapMiB": 5.1,
+     "peakWorkerHeapMiB": 0.5,
+     "peakRssMiB": 431.8,
+     "rssBeforeMiB": 256.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.6,
+      "rssMiB": 252.8
+     },
+     "workerSamples": 40,
+     "detail": {
+      "fileBytes": 134221151
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 9.4,
+     "peakPageHeapMiB": 6.1,
+     "peakWorkerHeapMiB": 33.2,
+     "peakRssMiB": 366.5,
+     "rssBeforeMiB": 151.8,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.2,
+      "rssMiB": 166.4
+     },
+     "workerSamples": 79,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 3.9,
+     "peakPageHeapMiB": 6.3,
+     "peakWorkerHeapMiB": 0.6,
+     "peakRssMiB": 278.9,
+     "rssBeforeMiB": 166.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.4,
+      "rssMiB": 170.3
+     },
+     "workerSamples": 15,
+     "detail": {
+      "restored": 6,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 9.6,
+     "peakPageHeapMiB": 7,
+     "peakWorkerHeapMiB": 33.2,
+     "peakRssMiB": 419.4,
+     "rssBeforeMiB": 170.3,
+     "afterIdle3s": {
+      "pageHeapMiB": 7,
+      "rssMiB": 173.6
+     },
+     "workerSamples": 78,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.2,
+     "peakPageHeapMiB": 7.2,
+     "peakWorkerHeapMiB": 0.4,
+     "peakRssMiB": 175.7,
+     "rssBeforeMiB": 173.7,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.4,
+      "rssMiB": 159.6
+     },
+     "workerSamples": 2,
+     "detail": {
+      "restored": 6,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378816979,
+    "page": 33290212,
+    "worker": null,
+    "rss": 313090048
+   },
+   "baselineB": {
+    "t": 1793378837544,
+    "page": 5995532,
+    "worker": null,
+    "rss": 158695424
+   }
+  },
+  {
+   "label": "small-1",
+   "records": 96,
+   "mibPerRecord": 1,
+   "teacherReviews": false,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 7.3,
+     "peakPageHeapMiB": 21.3,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 372.6,
+     "rssBeforeMiB": 243.3,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.7,
+      "rssMiB": 250.4
+     },
+     "workerSamples": 65,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 8.5,
+     "peakPageHeapMiB": 6.8,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 372.7,
+     "rssBeforeMiB": 250.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.8,
+      "rssMiB": 244
+     },
+     "workerSamples": 74,
+     "detail": {
+      "fileBytes": 134261350
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 9.4,
+     "peakPageHeapMiB": 6.4,
+     "peakWorkerHeapMiB": 9.5,
+     "peakRssMiB": 252.3,
+     "rssBeforeMiB": 152.1,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.4,
+      "rssMiB": 168.9
+     },
+     "workerSamples": 118,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 4.2,
+     "peakPageHeapMiB": 6.8,
+     "peakWorkerHeapMiB": 0.7,
+     "peakRssMiB": 241.1,
+     "rssBeforeMiB": 168.9,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.8,
+      "rssMiB": 173.2
+     },
+     "workerSamples": 23,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 10,
+     "peakPageHeapMiB": 7.6,
+     "peakWorkerHeapMiB": 13.5,
+     "peakRssMiB": 266.8,
+     "rssBeforeMiB": 173.2,
+     "afterIdle3s": {
+      "pageHeapMiB": 7,
+      "rssMiB": 175.7
+     },
+     "workerSamples": 129,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.3,
+     "peakPageHeapMiB": 7.5,
+     "peakWorkerHeapMiB": 0.4,
+     "peakRssMiB": 177.8,
+     "rssBeforeMiB": 175.7,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.5,
+      "rssMiB": 161.2
+     },
+     "workerSamples": 2,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378473271,
+    "page": 19964068,
+    "worker": null,
+    "rss": 254722048
+   },
+   "baselineB": {
+    "t": 1793378495090,
+    "page": 6122136,
+    "worker": null,
+    "rss": 159367168
+   }
+  },
+  {
+   "label": "small-2",
+   "records": 96,
+   "mibPerRecord": 1,
+   "teacherReviews": false,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 7.8,
+     "peakPageHeapMiB": 21.3,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 376.3,
+     "rssBeforeMiB": 244.7,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.7,
+      "rssMiB": 250.4
+     },
+     "workerSamples": 73,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 8.1,
+     "peakPageHeapMiB": 6.8,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 372.9,
+     "rssBeforeMiB": 250.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.8,
+      "rssMiB": 244.8
+     },
+     "workerSamples": 68,
+     "detail": {
+      "fileBytes": 134261350
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 9.7,
+     "peakPageHeapMiB": 6.3,
+     "peakWorkerHeapMiB": 10.5,
+     "peakRssMiB": 256.2,
+     "rssBeforeMiB": 151.8,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.4,
+      "rssMiB": 168.6
+     },
+     "workerSamples": 123,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 4.4,
+     "peakPageHeapMiB": 6.9,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 274.2,
+     "rssBeforeMiB": 168.7,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.8,
+      "rssMiB": 173
+     },
+     "workerSamples": 26,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 9.5,
+     "peakPageHeapMiB": 7.2,
+     "peakWorkerHeapMiB": 12.5,
+     "peakRssMiB": 265.6,
+     "rssBeforeMiB": 173,
+     "afterIdle3s": {
+      "pageHeapMiB": 7,
+      "rssMiB": 175
+     },
+     "workerSamples": 121,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.2,
+     "peakPageHeapMiB": 7.2,
+     "peakWorkerHeapMiB": 0.4,
+     "peakRssMiB": 176.5,
+     "rssBeforeMiB": 175.1,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.5,
+      "rssMiB": 160.4
+     },
+     "workerSamples": 2,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378677218,
+    "page": 19968516,
+    "worker": null,
+    "rss": 256307200
+   },
+   "baselineB": {
+    "t": 1793378699076,
+    "page": 6122136,
+    "worker": null,
+    "rss": 159191040
+   }
+  },
+  {
+   "label": "small-3",
+   "records": 96,
+   "mibPerRecord": 1,
+   "teacherReviews": false,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 7.8,
+     "peakPageHeapMiB": 21.5,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 375.5,
+     "rssBeforeMiB": 243.7,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.7,
+      "rssMiB": 250.4
+     },
+     "workerSamples": 73,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 8.5,
+     "peakPageHeapMiB": 6.8,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 372,
+     "rssBeforeMiB": 250.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.8,
+      "rssMiB": 244.4
+     },
+     "workerSamples": 74,
+     "detail": {
+      "fileBytes": 134261350
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 10.2,
+     "peakPageHeapMiB": 6.2,
+     "peakWorkerHeapMiB": 9.5,
+     "peakRssMiB": 253,
+     "rssBeforeMiB": 152.3,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.2,
+      "rssMiB": 168.9
+     },
+     "workerSamples": 134,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 4.3,
+     "peakPageHeapMiB": 6.7,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 275.8,
+     "rssBeforeMiB": 168.9,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.7,
+      "rssMiB": 173
+     },
+     "workerSamples": 25,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 9.9,
+     "peakPageHeapMiB": 7.4,
+     "peakWorkerHeapMiB": 12.5,
+     "peakRssMiB": 265.9,
+     "rssBeforeMiB": 173,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.6,
+      "rssMiB": 165.7
+     },
+     "workerSamples": 126,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.2,
+     "peakPageHeapMiB": 5.3,
+     "peakWorkerHeapMiB": 0.5,
+     "peakRssMiB": 168,
+     "rssBeforeMiB": 165.7,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.5,
+      "rssMiB": 160.6
+     },
+     "workerSamples": 2,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378881458,
+    "page": 20218180,
+    "worker": null,
+    "rss": 255197184
+   },
+   "baselineB": {
+    "t": 1793378904084,
+    "page": 5995532,
+    "worker": null,
+    "rss": 159662080
+   }
+  },
+  {
+   "label": "teacher-1",
+   "records": 48,
+   "mibPerRecord": 1,
+   "teacherReviews": true,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 7.8,
+     "peakPageHeapMiB": 22.5,
+     "peakWorkerHeapMiB": 0.9,
+     "peakRssMiB": 374.6,
+     "rssBeforeMiB": 248.2,
+     "afterIdle3s": {
+      "pageHeapMiB": 5,
+      "rssMiB": 251.3
+     },
+     "workerSamples": 73,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 9.2,
+     "peakPageHeapMiB": 7,
+     "peakWorkerHeapMiB": 1,
+     "peakRssMiB": 373.6,
+     "rssBeforeMiB": 251.3,
+     "afterIdle3s": {
+      "pageHeapMiB": 5.1,
+      "rssMiB": 245.2
+     },
+     "workerSamples": 83,
+     "detail": {
+      "fileBytes": 134293013
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 11.7,
+     "peakPageHeapMiB": 6.2,
+     "peakWorkerHeapMiB": 30.7,
+     "peakRssMiB": 289.5,
+     "rssBeforeMiB": 152,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.3,
+      "rssMiB": 217.5
+     },
+     "workerSamples": 170,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 4.4,
+     "peakPageHeapMiB": 7,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 287.8,
+     "rssBeforeMiB": 217.5,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.9,
+      "rssMiB": 221.9
+     },
+     "workerSamples": 27,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 11.3,
+     "peakPageHeapMiB": 7.6,
+     "peakWorkerHeapMiB": 38.7,
+     "peakRssMiB": 304.1,
+     "rssBeforeMiB": 221.9,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.6,
+      "rssMiB": 207.1
+     },
+     "workerSamples": 163,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.4,
+     "peakPageHeapMiB": 5.4,
+     "peakWorkerHeapMiB": 0.4,
+     "peakRssMiB": 209.2,
+     "rssBeforeMiB": 207.1,
+     "afterIdle3s": {
+      "pageHeapMiB": 5.4,
+      "rssMiB": 208.8
+     },
+     "workerSamples": 3,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378542475,
+    "page": 21250336,
+    "worker": null,
+    "rss": 260206592
+   },
+   "baselineB": {
+    "t": 1793378565689,
+    "page": 5993300,
+    "worker": null,
+    "rss": 159395840
+   }
+  },
+  {
+   "label": "teacher-2",
+   "records": 48,
+   "mibPerRecord": 1,
+   "teacherReviews": true,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 7.8,
+     "peakPageHeapMiB": 22.5,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 381.3,
+     "rssBeforeMiB": 250.8,
+     "afterIdle3s": {
+      "pageHeapMiB": 5,
+      "rssMiB": 253.5
+     },
+     "workerSamples": 70,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 8.6,
+     "peakPageHeapMiB": 7.1,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 374.5,
+     "rssBeforeMiB": 253.5,
+     "afterIdle3s": {
+      "pageHeapMiB": 5,
+      "rssMiB": 247.4
+     },
+     "workerSamples": 75,
+     "detail": {
+      "fileBytes": 134293013
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 11.4,
+     "peakPageHeapMiB": 6.3,
+     "peakWorkerHeapMiB": 31.4,
+     "peakRssMiB": 285.3,
+     "rssBeforeMiB": 152.8,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.4,
+      "rssMiB": 217.4
+     },
+     "workerSamples": 164,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 4.4,
+     "peakPageHeapMiB": 7.1,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 318.1,
+     "rssBeforeMiB": 217.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 7,
+      "rssMiB": 221.4
+     },
+     "workerSamples": 26,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 11.1,
+     "peakPageHeapMiB": 7.2,
+     "peakWorkerHeapMiB": 39,
+     "peakRssMiB": 307,
+     "rssBeforeMiB": 221.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.6,
+      "rssMiB": 206.9
+     },
+     "workerSamples": 158,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.3,
+     "peakPageHeapMiB": 5.4,
+     "peakWorkerHeapMiB": 0.6,
+     "peakRssMiB": 209.1,
+     "rssBeforeMiB": 206.9,
+     "afterIdle3s": {
+      "pageHeapMiB": 5.4,
+      "rssMiB": 208.5
+     },
+     "workerSamples": 4,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378746837,
+    "page": 21248720,
+    "worker": null,
+    "rss": 262926336
+   },
+   "baselineB": {
+    "t": 1793378769431,
+    "page": 6119264,
+    "worker": null,
+    "rss": 159850496
+   }
+  },
+  {
+   "label": "teacher-3",
+   "records": 48,
+   "mibPerRecord": 1,
+   "teacherReviews": true,
+   "phases": [
+    {
+     "phase": "export-1",
+     "seconds": 7.8,
+     "peakPageHeapMiB": 36.3,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 397.6,
+     "rssBeforeMiB": 271.1,
+     "afterIdle3s": {
+      "pageHeapMiB": 5.1,
+      "rssMiB": 263.5
+     },
+     "workerSamples": 73,
+     "detail": {
+      "fileBytes": null
+     }
+    },
+    {
+     "phase": "export-2",
+     "seconds": 8.5,
+     "peakPageHeapMiB": 7,
+     "peakWorkerHeapMiB": 1,
+     "peakRssMiB": 375.7,
+     "rssBeforeMiB": 263.5,
+     "afterIdle3s": {
+      "pageHeapMiB": 5.2,
+      "rssMiB": 258.7
+     },
+     "workerSamples": 77,
+     "detail": {
+      "fileBytes": 134293013
+     }
+    },
+    {
+     "phase": "restore-read-1",
+     "seconds": 11.4,
+     "peakPageHeapMiB": 6.2,
+     "peakWorkerHeapMiB": 31.8,
+     "peakRssMiB": 288.3,
+     "rssBeforeMiB": 152,
+     "afterIdle3s": {
+      "pageHeapMiB": 6.3,
+      "rssMiB": 217.3
+     },
+     "workerSamples": 159,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-1",
+     "seconds": 4.6,
+     "peakPageHeapMiB": 7,
+     "peakWorkerHeapMiB": 0.8,
+     "peakRssMiB": 325.7,
+     "rssBeforeMiB": 217.3,
+     "afterIdle3s": {
+      "pageHeapMiB": 7,
+      "rssMiB": 221.4
+     },
+     "workerSamples": 31,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-read-2",
+     "seconds": 10.8,
+     "peakPageHeapMiB": 7.2,
+     "peakWorkerHeapMiB": 42.2,
+     "peakRssMiB": 310,
+     "rssBeforeMiB": 221.4,
+     "afterIdle3s": {
+      "pageHeapMiB": 4.6,
+      "rssMiB": 207.2
+     },
+     "workerSamples": 150,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "restore-commit-2",
+     "seconds": 3.4,
+     "peakPageHeapMiB": 5.4,
+     "peakWorkerHeapMiB": 0.4,
+     "peakRssMiB": 209.5,
+     "rssBeforeMiB": 207.2,
+     "afterIdle3s": {
+      "pageHeapMiB": 5.4,
+      "rssMiB": 208.9
+     },
+     "workerSamples": 3,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ],
+   "baselineA": {
+    "t": 1793378952159,
+    "page": 35749196,
+    "worker": null,
+    "rss": 284229632
+   },
+   "baselineB": {
+    "t": 1793378974658,
+    "page": 5995532,
+    "worker": null,
+    "rss": 159059968
+   }
+  }
+ ]
+}

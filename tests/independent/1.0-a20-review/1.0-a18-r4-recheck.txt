@@ -1,0 +1,34 @@
+{
+  "root": "/workspace/scratch/f98e046021cd/nov",
+  "results": [
+    {
+      "name": "F01 notKnown future manual appointment must be excluded from recent as well as cycle",
+      "pass": true
+    },
+    {
+      "name": "F02 second-generation retest must not enter memorized ledger",
+      "pass": true
+    },
+    {
+      "name": "C01 full-surah known judgement releases direct retest; revoked same judgement excludes it again",
+      "pass": true
+    },
+    {
+      "name": "C02 rejected known judgement cannot release excluded retest",
+      "pass": true
+    },
+    {
+      "name": "C03 long notKnown appointment retains part progress and never certifies",
+      "pass": true,
+      "details": {
+        "parts": 3
+      }
+    },
+    {
+      "name": "C04 ordinary lessons after again still enter ledger",
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

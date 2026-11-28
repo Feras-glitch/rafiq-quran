@@ -1,0 +1,152 @@
+{
+ "flow": "open_device",
+ "results": [
+  {
+   "check": "signed in with the password and «ابقَ مفتوحًا للأطفال»: the adults home offers to set a short number",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "a number the children would guess (1234) is refused",
+   "ok": true,
+   "detail": "اختر رقمًا لا يخمّنه الأطفال: لا أرقامًا متكررة ولا متتالية."
+  },
+  {
+   "check": "setting the number asks for the account password: a wrong one sets nothing and locks the space",
+   "ok": true,
+   "detail": {
+    "child": true,
+    "pin": false
+   }
+  },
+  {
+   "check": "the number is saved; «فتح التطبيق للأطفال» says this device is open for them",
+   "ok": true,
+   "detail": {
+    "pin": true,
+    "dev": true,
+    "panel": "فتح التطبيق للأطفال\n\nهذا الجهاز يفتح الحساب للأطفال دون كلمة: يختار كل طفل اسمه ويبدأ درسه. مساحة الكبار تبقى مقفلة.\n\nالبيانات تبقى مشفرة، ومفتاحها محفوظ في هذا الجهاز وحده. من يحمل الجهاز مفتوحًا يرى مساحة الأطفال؛ احمِ الجهاز بقفل الشاشة. كلمة الحساب ورمز الاستعادة يفتحان الحساب كما كانا.\n\nاطلب كلمة الحساب عند كل فتح"
+   }
+  },
+  {
+   "check": "reopening the app: no password; «من أنت؟» with the three children; the adults space locked",
+   "ok": true,
+   "detail": {
+    "entry": false,
+    "who": [
+     "سلمى",
+     "زيد",
+     "ماجد"
+    ],
+    "child": true,
+    "locked": true,
+    "pw": 0
+   }
+  },
+  {
+   "check": "no child page opens before he says who he is",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Ziyad taps her name: her own home and lesson, with no adult",
+   "ok": true,
+   "detail": {
+    "name": "زيد",
+    "title": "زيد",
+    "who": false,
+    "home": "✧\n\nالسلام عليكم يا زيد لستُ زيد\n\nخطوة جميلة مع القرآن\n\nنستمع، نتدرّب، ثم نسمع صوتنا.\n\nجلسة اليوم\n● درسي الجديد: سورة الن"
+   }
+  },
+  {
+   "check": "her portion follows her age (8 → 8 lines)",
+   "ok": true,
+   "detail": {
+    "quota": "8",
+    "sid": true
+   }
+  },
+  {
+   "check": "«لستُ زيد» → Majid: his home, his portion (6 → 4 lines)",
+   "ok": true,
+   "detail": {
+    "name": "ماجد",
+    "quota": "4"
+   }
+  },
+  {
+   "check": "a child cannot switch to a profile that is not in the account",
+   "ok": true,
+   "detail": "تعديل ملفات الطلاب والأدوار يحتاج فتح مساحة الكبار."
+  },
+  {
+   "check": "«مساحة الكبار» asks for the number, on a numeric keypad",
+   "ok": true,
+   "detail": {
+    "pin": true,
+    "mode": "numeric"
+   }
+  },
+  {
+   "check": "a wrong number does not open it",
+   "ok": true,
+   "detail": {
+    "err": "الرقم غير صحيح.",
+    "child": true
+   }
+  },
+  {
+   "check": "the right number (typed in Arabic digits) opens the adults space on «من ينتظر أن أسمعه؟»",
+   "ok": true,
+   "detail": {
+    "child": false,
+    "role": "family",
+    "waiting": true
+   }
+  },
+  {
+   "check": "«نسيت الرقم؟»: the account password still opens the adults space",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "on disk the account rows and the number stay sealed; the device slot holds a non-extractable key",
+   "ok": true,
+   "detail": {
+    "rows": {
+     "sealed": 2,
+     "clear": 0,
+     "pinSealed": true
+    },
+    "slot": [
+     {
+      "ex": false,
+      "type": "secret",
+      "native": false,
+      "len": 64
+     }
+    ]
+   }
+  },
+  {
+   "check": "«اطلب كلمة الحساب عند كل فتح»: the next opening shows the accounts and asks for the password",
+   "ok": true,
+   "detail": "۞ رفيق القرآن\nمَن سيستخدم رفيق القرآن؟\n\nاختر حسابك. الحساب المفتوح على هذا الجهاز يدخل مباشرة إلى مساحة الأطفال.\n\nأ\nأسرة"
+  },
+  {
+   "check": "the account card opens the password form again",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "«تبديل الحساب» stays on the accounts screen (the card says «مفتوح للأطفال»); one tap opens the children space",
+   "ok": true,
+   "detail": "۞ رفيق القرآن\nمَن سيستخدم رفيق القرآن؟\n\nاختر حسابك. الحساب المفتوح على هذا الجهاز يدخل مباشرة إلى مساحة الأطفال.\n\nأ\nأسرة اختبار\nأسرة · مفتوح للأطفال\n＋\nمستخدم جد"
+  },
+  {
+   "check": "tapping the open account goes straight to «من أنت؟»",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

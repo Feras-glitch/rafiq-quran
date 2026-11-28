@@ -1,0 +1,136 @@
+{
+ "flow": "b7",
+ "results": [
+  {
+   "check": "«من أنت؟» → زيد: the first time she is asked to choose a picture among twelve; nothing opens yet",
+   "ok": true,
+   "detail": {
+    "title": "اختر صورة لك يا زيد",
+    "n": 12,
+    "child": true,
+    "name": "سلمى"
+   }
+  },
+  {
+   "check": "she may choose again before confirming; confirmed, the picture is hers and her home opens",
+   "ok": true,
+   "detail": {
+    "name": "زيد",
+    "pic": "star",
+    "who": false,
+    "confirm": "هذه صورتك يا فرح؟\n\n⭐\n\nستدخل بها كل مرة. تذكّرها، ولا تخبر به"
+   }
+  },
+  {
+   "check": "next time: «اختر صورتك»; a wrong picture says «ليست صورتك» and the order changes",
+   "ok": true,
+   "detail": {
+    "note": "ليست صورتك. حاول مرة أخرى.",
+    "o2": "moon,lion,ball,star,bee,tree,rocket,apple,flower,turtle,camel,butterfly",
+    "who": true
+   }
+  },
+  {
+   "check": "three wrong pictures: back to the names, «اطلب من الكبار أن يذكّروك بصورتك»",
+   "ok": true,
+   "detail": {
+    "names": 3,
+    "note": "اطلب من الكبار أن يذكّروك بصورتك."
+   }
+  },
+  {
+   "check": "her own picture opens her home",
+   "ok": true,
+   "detail": {
+    "name": "زيد",
+    "who": false
+   }
+  },
+  {
+   "check": "the header offers no other child to a child",
+   "ok": true,
+   "detail": [
+    "زيد"
+   ]
+  },
+  {
+   "check": "a child cannot change a chosen picture",
+   "ok": true,
+   "detail": "تعديل ملفات الطلاب والأدوار يحتاج فتح مساحة الكبار."
+  },
+  {
+   "check": "the students page: زيد «صورة دخوله ⭐», the others «يختار صورته عند أول دخول»",
+   "ok": true,
+   "detail": [
+    "١٠ سنوات · يختار صورته عند أول دخول",
+    "٨ سنوات · صورة دخوله ⭐",
+    "٦ سنوات · يختار صورته عند أول دخول"
+   ]
+  },
+  {
+   "check": "«يختار صورة جديدة» clears it",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "check": "the portion picker for a six-year-old offers 4, 5, 6, 7 lines and up (ت4)",
+   "ok": true,
+   "detail": [
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "10",
+    "15",
+    "pages2"
+   ]
+  },
+  {
+   "check": "an 8 MB recording is saved and read back with no main-thread task over 150 ms (the worker seals and opens it)",
+   "ok": true,
+   "detail": {
+    "longs": [],
+    "chars": 10666691
+   }
+  },
+  {
+   "check": "«ماذا بعدها؟» (ت6; build 8, say then reveal): a repeated ayah of Al-Kafirun, nothing to pick from; revealing shows the ayah that follows here",
+   "ok": true,
+   "detail": {
+    "q": "١ من ٢\n\nسورة الكافرون · تتكرر مرتين\n\n(٢) لَآ أَعۡبُدُ مَا تَعۡبُدُونَ\n\n(٣) وَلَآ أَنتُمۡ عَٰبِدُونَ مَآ أَعۡبُدُ\n\nقلها بصوتك، ثم اكشف.\n\nقلتها، أرني ←",
+    "a": "(٤) وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ",
+    "right": "وَلَآ أَنَا۠ عَابِدٞ مَّا عَبَدتُّمۡ"
+   }
+  },
+  {
+   "check": "after saving a corrected proposal the workshop counts it: «صحّحت ١ من ٢ كلمة» (م13)",
+   "ok": true,
+   "detail": "دقة الاقتراح الآلي حتى الآن: صحّحت ١ من ٢ كلمة (٥٠٪) في ١ آية. يظهر الحكم بعد ١٠ آيات. أوقف الاقتراح الآلي"
+  },
+  {
+   "check": "switched off: an ayah with no timing opens without a proposal",
+   "ok": true,
+   "detail": {
+    "off": "0",
+    "rows": 0
+   }
+  },
+  {
+   "check": "«حزم كل التلاوات المنزّلة» makes ordinary packs; two packs come in at once and nothing already there is saved twice (م16)",
+   "ok": true,
+   "detail": {
+    "status": "الحزمة ١ من ٣ · عبد الرحمن العوسي · ملف واحد. احفظها، ثم الحزمة التالية ←",
+    "import": "حزمتان · عبد الرحمن العوسي · ملفان صوتية · ٠ جديد. تحقّق من المرسل قبل الحفظ.\nتأكيد حفظ الصوتإلغاء"
+   }
+  },
+  {
+   "check": "the password change offers «اطلب كلمة الحساب عند كل فتح»; chosen, this device no longer opens without it",
+   "ok": true,
+   "detail": {
+    "box": 1,
+    "deviceOpen": false
+   }
+  }
+ ]
+}

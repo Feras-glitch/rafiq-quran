@@ -1,0 +1,91 @@
+{
+ "flow": "minimum_extra",
+ "results": [
+  {
+   "check": "the minimum by age replaces a smaller stored choice; the picker offers only the minimum and above",
+   "ok": true,
+   "detail": {
+    "6": {
+     "study": "4",
+     "options": [
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "10",
+      "15",
+      "pages2"
+     ]
+    },
+    "8": {
+     "study": "8",
+     "options": [
+      "8",
+      "10",
+      "15",
+      "pages2"
+     ]
+    },
+    "11": {
+     "study": "15",
+     "options": [
+      "15",
+      "pages2"
+     ]
+    }
+   }
+  },
+  {
+   "check": "after the first portion, with no review due, «أكمل مقطعًا آخر» is offered",
+   "ok": true,
+   "detail": {
+    "btn": "✦ أكمل مقطعًا آخر ←",
+    "review": 0
+   }
+  },
+  {
+   "check": "the next portion starts after the first, and after it another is still offered (no ceiling)",
+   "ok": true,
+   "detail": {
+    "first": [
+     77705,
+     77800
+    ],
+    "second": [
+     77801,
+     77892
+    ],
+    "btn": "✦ أكمل مقطعًا آخر ←"
+   }
+  },
+  {
+   "check": "light day: the child cannot pick it (asks the adults); the adult page has the toggle",
+   "ok": true,
+   "detail": {
+    "toggle": false,
+    "text": true
+   }
+  },
+  {
+   "check": "the adult turns on a light day: one ayah for a new portion today, the one already recorded stays; the adult page states the daily portion and that he may go on",
+   "ok": true,
+   "detail": {
+    "toggle": 1,
+    "minline": true,
+    "next": "ayah",
+    "kept": true,
+    "study": "8"
+   }
+  },
+  {
+   "check": "with a review due today, the second portion waits for the review (review before new)",
+   "ok": true,
+   "detail": {
+    "due": 1,
+    "btn": false,
+    "text": true
+   }
+  }
+ ]
+}

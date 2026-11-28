@@ -1,0 +1,50 @@
+{
+  "version": "0.35-test",
+  "versionCode": 35,
+  "productionReady": false,
+  "tests": {
+    "node": 400,
+    "python": 5,
+    "javaExport": 18,
+    "total": 423
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 67,
+    "standaloneScriptsParse": true,
+    "standaloneScriptCount": 50,
+    "desktopArchivesAssetsMatch": true,
+    "sourceAndFontAudit": true,
+    "shellAssetsPinned": 67,
+    "sameAndroidCertificate": true,
+    "physicalDeviceTested": false,
+    "realHTTPSLoginTested": false,
+    "desktopUILaunched": false,
+    "browserVoicePlaybackFixtureOnly": true,
+    "nodeRealSignatureTamperTests": true,
+    "awsiAllWordsComplete": false
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "files": [
+    {
+      "filename": "rafiq-quran-0.35-test.apk",
+      "bytes": 701703,
+      "sha256": "79db1d5d954150e0026321e935e402758c2047e503edd9b6a4aaecf9af60aff0"
+    },
+    {
+      "filename": "rafiq-quran-0.35-offline.html",
+      "bytes": 1928636,
+      "sha256": "b3c85b809aa3fb71499232dbc6097fb222fafc1a5c624e1d4c78726fb82f7197"
+    },
+    {
+      "filename": "Rafiq-Quran-0.35-win32-x64.zip",
+      "bytes": 158904351,
+      "sha256": "5426f8e749360a5cf79e5f6a69935102d056c567ec59098ac15595769ce87ad5"
+    },
+    {
+      "filename": "Rafiq-Quran-0.35-x86_64.AppImage",
+      "bytes": 116623864,
+      "sha256": "bbedee7e4685431492e651aeae21113bcae3faea3d759375ffe7387098dc56c6"
+    }
+  ]
+}

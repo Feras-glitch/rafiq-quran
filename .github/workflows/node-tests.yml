@@ -1,0 +1,24 @@
+# Review 1.0 (10 Nov 2026): the Node suite runs on every push, under UTC and under Cairo time, instead of only when someone remembers to run it.
+name: node-tests
+on:
+  push:
+    branches-ignore: ['ci-results-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Node tests (UTC)
+        run: node --test tests/*.test.cjs
+      - name: Node tests (Africa/Cairo)
+        run: TZ=Africa/Cairo node --test tests/*.test.cjs
+      - name: Source is formatted (Prettier 3.8.1, .prettierrc.json)
+        run: npx --yes prettier@3.8.1 --check "dist/*.js"
+      - name: Shell pins are current
+        run: python3 scripts/pin_shell.py && git diff --exit-code dist/sw.js

@@ -1,0 +1,15 @@
+{
+  "sourceUrl": "https://github.com/cpfair/quran-align/releases/tag/release-2016-11-24",
+  "archiveSha256": "5eeb045d8a7895208c94d2d7ec243567f8f550728835411527c4ffa1e789c9b7",
+  "originalTimingSha256": "4ccb674446203398531a5cc034ac2ca35e3c4632a2b881c16562fa7b185e7d2a",
+  "checksumUrl": "https://everyayah.com/data/Husary_64kbps/000_checksum.md5",
+  "checksumSha256": "1537f32e701c09964b13d31576fd5ea4e114f31c27ac0d32daa154feb5ef25bb",
+  "derivedSha256": "809ec6de57b473367c95c4047bd96de99752f98494de403ac13436b256f7e9b8",
+  "includedVerses": 939,
+  "excludedVerses": 56,
+  "excludedReasons": {
+    "alignment-flags": 51,
+    "text-map": 5
+  },
+  "limitations": "Machine-generated 2016 alignment; structural and current-file checksum checks only, no full human listening review. MD5 is used for source-file compatibility, not authentication. No child/teacher audio alignment."
+}

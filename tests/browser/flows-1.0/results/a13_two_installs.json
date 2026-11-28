@@ -1,0 +1,97 @@
+{
+ "flow": "two_installs",
+ "results": [
+  {
+   "check": "setup A: a recorded lesson, a second child and a home voice",
+   "ok": true,
+   "detail": {
+    "students": [
+     "طالب جديد",
+     "مريم"
+    ],
+    "events": [
+     "8e15f80b8a2da2b967d1f2ad6a1a8e3c",
+     "c7785b1ec6c90d4ee78c251c062b73e6"
+    ]
+   }
+  },
+  {
+   "check": "export: one header line (format rafiq-backup v1) then sealed records; no names or audio in clear",
+   "ok": true,
+   "detail": {
+    "bytes": 72454,
+    "lines": 6
+   }
+  },
+  {
+   "check": "restore on the second install through the transfer page",
+   "ok": true,
+   "detail": "OK::راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ٢٠‏/١٠‏/٢٠٢٦ ٩:٠٠:٢٩ ص\n\nملفات طلاب جديدة: ٢\nسجلات جديدة: ٢\nمسودات جديدة غير معتمدة: ٠\nتوقيتات كلمات جديدة: ٠\nأصوات البيت: ١ جديدة\nتوقيت كلمات العوسي وتقسيمات الأطفال: ٠ جديدة\n\nطلاب النسخة: طالب جديد، مريم\n\nالمسودات تبقى مسودات حتى يعتمدها صاحبها. بصمات ا"
+  },
+  {
+   "check": "B keeps all its own records and children (merge, nothing replaced)",
+   "ok": true,
+   "detail": {
+    "mine": {
+     "students": [
+      "طالب جديد",
+      "ليلى"
+     ],
+     "events": [
+      "77c5bf027d278415b7d87a4d87839b58",
+      "87a46feb6f9fcdf335f724ff7a007297"
+     ]
+    },
+    "after": {
+     "students": [
+      "طالب جديد",
+      "طالب جديد",
+      "ليلى",
+      "مريم"
+     ],
+     "events": [
+      "77c5bf027d278415b7d87a4d87839b58",
+      "87a46feb6f9fcdf335f724ff7a007297",
+      "8e15f80b8a2da2b967d1f2ad6a1a8e3c",
+      "c7785b1ec6c90d4ee78c251c062b73e6"
+     ],
+     "voice": true
+    }
+   }
+  },
+  {
+   "check": "B gains every record, child and the home voice of A",
+   "ok": true,
+   "detail": {
+    "students": [
+     "طالب جديد",
+     "طالب جديد",
+     "ليلى",
+     "مريم"
+    ],
+    "events": [
+     "77c5bf027d278415b7d87a4d87839b58",
+     "87a46feb6f9fcdf335f724ff7a007297",
+     "8e15f80b8a2da2b967d1f2ad6a1a8e3c",
+     "c7785b1ec6c90d4ee78c251c062b73e6"
+    ],
+    "voice": true
+   }
+  },
+  {
+   "check": "no staged rows remain after the commit",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the restored data survives reopening the account",
+   "ok": true,
+   "detail": 4
+  },
+  {
+   "check": "restoring the same file again adds nothing",
+   "ok": true,
+   "detail": "OK::راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ٢٠‏/١٠‏/٢٠٢٦ ٩:٠٠:٢٩ ص\n\nملفات طلاب جديدة: ٠\nسجلات جديدة: ٠ · موجودة سابقًا: ٢\nمسودات جديدة غير معتمدة: ٠\nتوقيتات كلمات جديدة: ٠\nأصوات البيت: ٠ جديدة · ١ ت"
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+COMPLETION_EVIDENCE [{"day":"2026-10-23","complete":true,"knownWords":363,"all":5,"selected":2},{"day":"2026-10-30","complete":true,"knownWords":363,"all":5,"selected":2},{"day":"2026-11-22","complete":true,"knownWords":363,"all":5,"selected":2},{"day":"2027-01-21","complete":true,"knownWords":363,"all":5,"selected":2}]
+FORECAST_EVIDENCE [{"day":"2026-10-20","parts":[1]},{"day":"2026-10-21","parts":[2]},{"day":"2026-10-22","parts":[3]},{"day":"2026-10-23","parts":[]},{"day":"2026-10-24","parts":[]},{"day":"2026-10-25","parts":[]},{"day":"2026-10-26","parts":[]}]
+{
+  "root": "/workspace/scratch/f98e046021cd/nov",
+  "results": [
+    {
+      "name": "R2: all 48 surahs, 9 budgets, complete coverage and valid recording targets",
+      "pass": true,
+      "details": {
+        "cases": 432
+      }
+    },
+    {
+      "name": "R2: partial exclusions preserve valid boundaries, no overlap and no unrecited loss",
+      "pass": true,
+      "details": {
+        "cases": 112
+      }
+    },
+    {
+      "name": "R3: repeated range counts once and both attempts remain",
+      "pass": true
+    },
+    {
+      "name": "Budget changes preserve the exact remaining words",
+      "pass": true
+    },
+    {
+      "name": "Reload: actual activeChildReviewContext restores the selected part",
+      "pass": true
+    },
+    {
+      "name": "N-A08-R2-01: completed appointment returns every memorized word to future review",
+      "pass": true
+    },
+    {
+      "name": "N-A08-R2-02: seven-day forecast simulates finishing consecutive parts",
+      "pass": true
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}

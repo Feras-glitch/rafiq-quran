@@ -1,0 +1,36 @@
+✔ C20-01: form 2 is independently computed from canonical metadata and sound SHA256; every changed field loses the signature (97.579158ms)
+✔ C20-02: real signature cannot transfer between record IDs, or certify a forged surah after clean backup restore (96.052813ms)
+✔ C20-03: both backup orders and distinct form-2 pruning timestamps preserve the local sound choice (293.760453ms)
+✔ C20-04: late form-1 review aborts whole teacher pack on marker 2; marker 1 only waits; modern control passes (9.814614ms)
+✔ C20-05: marker-1 backup does not certify via legacy or modern signature after correct authority construction (143.973441ms)
+✖ F20-01: valid unpaired form-1 review arriving during preparation must not lose its only verifiable recording (18.427803ms)
+✔ C20-06: pre-existing unpaired legacy signature is preserved; newly arrived trusted legacy is preserved; modern signature survives (21.006369ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 859.164375
+
+✖ failing tests:
+
+test at tests/independent/build20-recheck.cjs:88:1
+✖ F20-01: valid unpaired form-1 review arriving during preparation must not lose its only verifiable recording (18.427803ms)
+  AssertionError [ERR_ASSERTION]: a newly arrived real legacy signature must stay verifiable; trust can be paired later
+  + actual - expected
+  
+  + 'context-mismatch'
+  - 'valid'
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/b20/tests/independent/build20-recheck.cjs:89:132)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'context-mismatch',
+    expected: 'valid',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

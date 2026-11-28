@@ -1,0 +1,39 @@
+{
+ "flow": "backup_voices",
+ "results": [
+  {
+   "check": "recorded a home voice",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "the full backup carries the home voice",
+   "ok": true,
+   "detail": {
+    "students": [
+     "8efd9a7d03d52595ac170cd59b1701f6"
+    ],
+    "events": [],
+    "studentsOfEvents": [],
+    "drafts": 0,
+    "timings": 0,
+    "voices": 1
+   }
+  },
+  {
+   "check": "voice deleted locally",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "restore preview counts the voice as new",
+   "ok": true,
+   "detail": "OK::راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ٢٠‏/١٠‏/٢٠٢٦ ٩:٠٠:٠٩ ص\n\nملفات طلاب جديدة: ٠\nسجلات جديدة: ٠\nمسودات جديدة غير معتمدة: ٠\nتوقيتات كلمات جديدة: ٠\nأصوات البيت: ١ جديدة\nتوقيت كلمات العوسي وتقسيمات الأطفال: ٠ جديدة\n\nطلاب النسخة: طالب جديد\n\nالمسودات تبقى مسودات حتى يعتمدها صاحبها. بصمات المعلمي"
+  },
+  {
+   "check": "the voice is back after the restore, without reloading",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

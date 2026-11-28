@@ -1,0 +1,99 @@
+{
+ "runtime": "Electron 45.0.0 (Linux runtime, same app bytes as the Windows package)",
+ "sandbox": true,
+ "results": [
+  {
+   "name": "the app opens on its own origin in Electron 45, version 1.0 shown; workers, OPFS and Web Locks available",
+   "ok": true,
+   "detail": {
+    "url": "rafiq://app/index.html",
+    "opfs": true,
+    "worker": true,
+    "locks": true,
+    "ua": "Electron/45.0.0"
+   }
+  },
+  {
+   "name": "a fresh encrypted family account is created",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A19/A18: no assignment → An-Nas (auto), at the age-8 minimum of 8 lines",
+   "ok": true,
+   "detail": {
+    "surah": "الناس",
+    "id": "auto:114",
+    "quota": "8"
+   }
+  },
+  {
+   "name": "recording through the microphone saves the lesson (native permission dialog in the main process)",
+   "ok": true,
+   "detail": [
+    [
+     "الناس",
+     "auto:114"
+    ]
+   ]
+  },
+  {
+   "name": "«أبدأ سورة الفلق» the same day",
+   "ok": true,
+   "detail": "✦ أبدأ سورة الفلق ←"
+  },
+  {
+   "name": "backup export saves a .rqbackup file through Electron's download (rafiq-backup v1 header, nothing readable in clear)",
+   "ok": true,
+   "detail": {
+    "file": "rafiq-desktop-1793594257221-rafiq-backup-1793594256781.rqbackup",
+    "bytes": 86335
+   }
+  },
+  {
+   "name": "after closing and reopening the app, the recording and the progress remain (next task Al-Falaq)",
+   "ok": true,
+   "detail": {
+    "subs": 1,
+    "task": "auto:113"
+   }
+  },
+  {
+   "name": "restore into a second clean install (worker, staging, atomic commit): the child and the recording arrive, nothing lost",
+   "ok": true,
+   "detail": {
+    "students": 2,
+    "subs": 1,
+    "err": ""
+   }
+  },
+  {
+   "name": "the restored recording is byte-identical to the one exported (SHA-256 of the audio before export and after restore)",
+   "ok": true,
+   "detail": {
+    "before": {
+     "id": "21e964b0ca9e04c320fd35ab566a65f6",
+     "chars": 63223,
+     "sha": "9770de5edfc2268b4c0083cf06e619593e2908d1b5ff2ee202d8c380b79a4a16"
+    },
+    "after": {
+     "id": "21e964b0ca9e04c320fd35ab566a65f6",
+     "chars": 63223,
+     "sha": "9770de5edfc2268b4c0083cf06e619593e2908d1b5ff2ee202d8c380b79a4a16"
+    }
+   }
+  },
+  {
+   "name": "run with the production sandbox (no --no-sandbox switch)",
+   "ok": true,
+   "detail": {
+    "noSandboxSwitch": false
+   }
+  },
+  {
+   "name": "deliberate failure (RAFIQ_FORCE_FAIL=1) to prove the exit code",
+   "ok": false,
+   "detail": ""
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+✖ F01: correct teacher-approved partial recitation with memorization unassessed must stay until a whole surah is approved (139.066771ms)
+✖ F02: fallback date for retention must match the app local-day policy at the month threshold (8.851106ms)
+✖ F03: unplayable pruned recording must not remain in the adult queue of recordings waiting to be heard (9.843357ms)
+✖ F04: slower talqin must allow at least the model duration for an uninterrupted 60-second ayah (0.937572ms)
+✔ C01: an actual teacher refusal remains eligible after a week (3.854207ms)
+✔ C02: explicit local studyDay prevents the retention month promotion (5.74563ms)
+✔ C03: short-ayah slow talqin still doubles the available time (0.889371ms)
+✖ F05: normal-size explanatory text in white cards meets WCAG AA contrast 4.5:1 (4.930452ms)
+✔ C04: main dark text clears the contrast threshold (5.477951ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.267313
+
+✖ failing tests:
+
+test at tests/independent/comprehensive-439a043.cjs:14:1
+✖ F01: correct teacher-approved partial recitation with memorization unassessed must stay until a whole surah is approved (139.066771ms)
+  AssertionError [ERR_ASSERTION]: unassessed memorization is not a refusal of a correct recitation
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/audit439/tests/independent/comprehensive-439a043.cjs:20:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/independent/comprehensive-439a043.cjs:23:1
+✖ F02: fallback date for retention must match the app local-day policy at the month threshold (8.851106ms)
+  AssertionError [ERR_ASSERTION]: 29 local days must not become a month because the first record uses its UTC date
+  
+  1 !== 0
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/audit439/tests/independent/comprehensive-439a043.cjs:27:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/independent/comprehensive-439a043.cjs:29:1
+✖ F03: unplayable pruned recording must not remain in the adult queue of recordings waiting to be heard (9.843357ms)
+  AssertionError [ERR_ASSERTION]: cannot be listened to or judged again, so must be shown as archived/unavailable rather than waiting
+  
+  true !== false
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/audit439/tests/independent/comprehensive-439a043.cjs:33:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/independent/comprehensive-439a043.cjs:35:1
+✖ F04: slower talqin must allow at least the model duration for an uninterrupted 60-second ayah (0.937572ms)
+  AssertionError [ERR_ASSERTION]: the slow mode gives 20 seconds then automatically starts the next playback over the child
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/audit439/tests/independent/comprehensive-439a043.cjs:37:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/independent/comprehensive-439a043.cjs:49:1
+✖ F05: normal-size explanatory text in white cards meets WCAG AA contrast 4.5:1 (4.930452ms)
+  AssertionError [ERR_ASSERTION]: muted 12px text on white is 4.149358015005473:1
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/audit439/tests/independent/comprehensive-439a043.cjs:51:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

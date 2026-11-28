@@ -1,0 +1,102 @@
+{
+ "flow": "b6_judge",
+ "results": [
+  {
+   "check": "«سمّعها من حفظه» asks «وكيف كانت تلاوته؟» with three answers; nothing is said about tajweed yet (ح1)",
+   "ok": true,
+   "detail": {
+    "n": 3,
+    "on": [
+     "unchecked"
+    ],
+    "text": "وكيف كانت تلاوته؟ الشهادة لا تُمنح إلا مع «صحيحة بلا أخطاء».\n\nصحيحة بلا أخطاء\nفيها أخطاء في النطق أو الأحكام\n● لم أنتبه لها",
+    "crit": {
+     "accuracy": 0,
+     "fluency": 0,
+     "recall": 3
+    }
+   }
+  },
+  {
+   "check": "An-Nas, recorded by the child alone, is held provisionally: «حفظ مؤقت، ينتظر السرد المباشر» (build 11)",
+   "ok": true,
+   "detail": {
+    "st": [
+     [
+      114,
+      "provisional"
+     ]
+    ],
+    "page": "حفظ مؤقت، ينتظر السرد المباشر\n\nسُمّعت من الحفظ في تسجيل الطفل وحده، ففُتح له ما بعدها. الحفظ يثبت بسرد السورة كاملة أمامك أو أمام الشيخ من «تسميع مباشر»، والشهادة بالختمين: الحفظ والتلاوة.\n\nسورة الناس\n«أحفظها من قبل»\n\nتسميع السورة كاملة من الحفظ. «سمّعها من حفظه»: تدخل المراجعة ويتخطاها الدرس الجديد، والشهادة إن اكتمل الحكم. «بمساعدة قليلة»: تدخل المراجعة قريبًا ويتخطاها الدرس، والشهادة بعد تسميع لاحق يُعتمد. «نعيدها غدًا»: تُحفظ في الدرس بالمقاطع، والتسجيل محفوظ.\n\nسورة الناس · يحفظها"
+   }
+  },
+  {
+   "check": "«صحيحة بلا أخطاء»: the recitation is approved and the badge says both; the certificate still waits for the direct recital (build 11)",
+   "ok": true,
+   "detail": {
+    "st": [
+     [
+      114,
+      "provisional"
+     ]
+    ],
+    "badge": "حكم الأسرة: ✓ سمّعها من حفظه · التلاوة: صحيحة بلا أخطاء"
+   }
+  },
+  {
+   "check": "«تحقق من نسخة» reads the whole backup and changes nothing (م14)",
+   "ok": true,
+   "detail": {
+    "text": "✓ النسخة سليمة\n\nفُتحت كاملة بهذه العبارة، وتحققنا من كل سجل فيها. لم يتغير شيء على هذا الجهاز.\n\nأُنشئت في ٢٠‏/١٠‏/٢٠٢٦ ٩:٠٠:٢٩ ص\nالأطفال: زيد\nالسجلات: ٣\nالمسودات: ٠ · أصوات البيت: ٠ · توقيت الكلمات: ٠",
+    "staged": 0
+   }
+  },
+  {
+   "check": "a wrong passphrase is told plainly",
+   "ok": true,
+   "detail": "عبارة المرور غير صحيحة، أو الملف تالف."
+  },
+  {
+   "check": "«افحص تسجيلات هذا الجهاز»: all sound (ت9)",
+   "ok": true,
+   "detail": "فحصنا ٣ سجلات؛ كلها سليمة."
+  },
+  {
+   "check": "the birth month is saved and the age follows it (م5)",
+   "ok": true,
+   "detail": {
+    "born": "2016-05",
+    "age": 10,
+    "text": "١٠ سنوات · من شهر الميلاد · يختار صورته عند أول دخول"
+   }
+  },
+  {
+   "check": "a name with «<» is refused (ت2)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "at 320 px a mushaf line is one or two rows, never three (م8)",
+   "ok": true,
+   "detail": [
+    [
+     26,
+     2
+    ],
+    [
+     26,
+     2
+    ],
+    [
+     26,
+     1
+    ]
+   ]
+  },
+  {
+   "check": "a WebView without Object.hasOwn says what to update (م6)",
+   "ok": true,
+   "detail": "يحتاج هذا الجهاز تحديثًا قبل رفيق القرآن\n\nحدّث المتصفح إلى إصدار حديث، ثم افتح الصفحة من جديد.\n\nبياناتك المحفوظة على الجهاز لم تُمس."
+  }
+ ]
+}

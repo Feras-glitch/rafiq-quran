@@ -1,0 +1,121 @@
+{
+ "flow": "appointment_parts",
+ "results": [
+  {
+   "check": "adult panel explains the split appointment and its progress",
+   "ok": true,
+   "detail": "موعد المعلم في سورة الملك أطول من مقدار اليوم؛ يُراجَع على ٣ أجزاء متتابعة، أُنجز منها ٠.\n\nاليوم: ١٥ من ١٥ سطرًا، تشمل م"
+  },
+  {
+   "check": "child board offers part 1 of N of the teacher appointment, and says parts are not a full recital",
+   "ok": true,
+   "detail": "نثبّت ما تعلّمناه\nماذا أراجع اليوم؟\n\nموعد حدده معلمك · ١ مقطع في نحو ٥ دقائق\n\nسورة الملك\n\nص ٥٦٢ س ٣ — ص ٥٦٣ س ٢ · الآيات ١–١٤ · جزء من موعد المعلم · حفظ من الذاكرة\n\nموعد معلمك أطول من مقدار اليوم، فنقسمه: هذا الجزء ١ من ٣. إكمال الأجزاء ليس تسميعًا للسورة كاملة.\n\nخطوتي: سمّع السورة على مهل\n\n🎙 أسمّع "
+  },
+  {
+   "check": "N-A08-R2-02: the week forecast walks the parts in order, one per day",
+   "ok": true,
+   "detail": [
+    1,
+    2,
+    3,
+    null,
+    null,
+    null,
+    null
+   ]
+  },
+  {
+   "check": "the lesson opens on the first part only (not the whole surah)",
+   "ok": true,
+   "detail": {
+    "from": 1,
+    "to": 14,
+    "rev": true,
+    "words": 161
+   }
+  },
+  {
+   "check": "after a reload inside the part (before recording) the same part is restored",
+   "ok": true,
+   "detail": {
+    "from": 1,
+    "to": 14,
+    "rev": true,
+    "words": 161
+   }
+  },
+  {
+   "check": "the attempt is stored as an ordinary submission for the part, pointing at the real review",
+   "ok": true,
+   "detail": [
+    [
+     1,
+     14
+    ]
+   ]
+  },
+  {
+   "check": "after part 1 the board does not offer the appointment again today",
+   "ok": true,
+   "detail": "نثبّت ما تعلّمناه\nماذا أراجع اليوم؟\n\nانتهت جلسة اليوم. نكمل على مهلك في جلسة قادمة.\n\nراجعت اليوم مقطعًا واحدًا. انتهت مراجعة اليوم. تدور بقية السور في الأيام القادمة."
+  },
+  {
+   "check": "next day: part 2 of N is offered, from where part 1 ended",
+   "ok": true,
+   "detail": "نثبّت ما تعلّمناه\nماذا أراجع اليوم؟\n\nموعد حدده معلمك · ١ مقطع في نحو ٥ دقائق\n\nسورة الملك\n\nص ٥٦٣ س ٢ — ص ٥٦٣ س ١٥ · الآيات ١٥–٢٦ · جزء من موعد المعلم · حفظ من الذاكرة\n\nموعد معلمك أطول من مقدار اليوم، ف"
+  },
+  {
+   "check": "part 2 starts right after part 1",
+   "ok": true,
+   "detail": {
+    "part1To": 14,
+    "part2From": 15
+   }
+  },
+  {
+   "check": "two recordings of part 1 still count as one finished part (both kept in the record)",
+   "ok": true,
+   "detail": {
+    "attempts": 2,
+    "done": 1,
+    "parts": 3,
+    "index": 2,
+    "total": 3
+   }
+  },
+  {
+   "check": "a longer budget re-splits only the remainder: fewer parts, part 1 still counted done",
+   "ok": true,
+   "detail": {
+    "parts": 1,
+    "done": 1,
+    "from": 15
+   }
+  },
+  {
+   "check": "after export and restore on a clean second install, the appointment resumes at part 2 with part 1 done",
+   "ok": true,
+   "detail": {
+    "restore": "OK::راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ٢١‏/١٠‏/٢٠٢٦ ٩",
+    "ok": true,
+    "parts": 1,
+    "done": 1,
+    "index": 2,
+    "from": 15,
+    "appt": true
+   }
+  },
+  {
+   "check": "N-A08-R2-01: after the last part the appointment is complete and the whole surah is back in the automatic cycle (363 words known, no parts left)",
+   "ok": true,
+   "detail": {
+    "complete": true,
+    "auto": 5,
+    "words": 363,
+    "known": 363,
+    "parts": 0,
+    "attempts": 3
+   }
+  }
+ ]
+}

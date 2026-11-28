@@ -1,0 +1,170 @@
+[
+  {
+    "path": "ACCEPTANCE_1.0_AR.md",
+    "sha": "af377a0ecc40e94afabcdd4af94873653fdf5183"
+  },
+  {
+    "path": "dist/access-core.js",
+    "sha": "22a6c256677c7e349f62520db36782e12335e57e"
+  },
+  {
+    "path": "dist/access.js",
+    "sha": "c9ba8b7a375c8f5a05cd87c4234bff6fd54c9d84"
+  },
+  {
+    "path": "dist/accounts-core.js",
+    "sha": "92dae13a508e8554badcbb21201325ae9abec9dc"
+  },
+  {
+    "path": "dist/activity-core.js",
+    "sha": "4bb50f69a2c82506b88b06baef13a7bb5e311ad2"
+  },
+  {
+    "path": "dist/app.js",
+    "sha": "553766e1c7cb5bc87d26d600c368be720a5b637e"
+  },
+  {
+    "path": "dist/audio-core.js",
+    "sha": "4aa94dc94cff7968a79583175b98665de5d6d55e"
+  },
+  {
+    "path": "dist/backup-core.js",
+    "sha": "9ef0b89bb527b37d34b425c13ceae8c971299941"
+  },
+  {
+    "path": "dist/backup-stream-core.js",
+    "sha": "43c18c225dfaf8def0366382a3061a0b0368a7aa"
+  },
+  {
+    "path": "dist/backup-stream.js",
+    "sha": "d15a95828acc268b82f9fd9d506bb5a5f34554b6"
+  },
+  {
+    "path": "dist/backup-worker.js",
+    "sha": "3ee2bd09b2dd76aa5681afe3f634b86a7d1d0858"
+  },
+  {
+    "path": "dist/core.js",
+    "sha": "700a7b590a2c5417fd7ec7a669a0e297b63b0356"
+  },
+  {
+    "path": "dist/cumulative-core.js",
+    "sha": "bb1a2f200d8e578985ac3e5c4ab82e2b9a505e85"
+  },
+  {
+    "path": "dist/data/awsi-ayah-segments.json",
+    "sha": "126f035430eaeaff9c9aab25959fdfe541bb5956"
+  },
+  {
+    "path": "dist/data/mushaf.json",
+    "sha": "2b1203785a029cc2a9af9580bfd48f89409a2e06"
+  },
+  {
+    "path": "dist/journey-core.js",
+    "sha": "0bf70cf422eed28989ec0c90932f8437cfeac02e"
+  },
+  {
+    "path": "dist/journey.js",
+    "sha": "f0a299b1e6cd8270868c81c6bebd9db0e4f0015b"
+  },
+  {
+    "path": "dist/learning-core.js",
+    "sha": "3b3225a324430e13a9862cf24fbb32c4ed024153"
+  },
+  {
+    "path": "dist/learning.js",
+    "sha": "90e5eca18b0ad13af8e412b7c706dcca32bf8218"
+  },
+  {
+    "path": "dist/manual-timing-core.js",
+    "sha": "7838d58a4c715744a3b84594757d5d2baffab0da"
+  },
+  {
+    "path": "dist/mushaf-core.js",
+    "sha": "ccd4e5815943a94a1bc7c8e9f4a5ec119ab946a2"
+  },
+  {
+    "path": "dist/mushaf.js",
+    "sha": "ac974861c6c2306a8a73be979f83b2f05e99a6c9"
+  },
+  {
+    "path": "dist/native-export-core.js",
+    "sha": "c825be373ab1879e6db882121c680d80a18cf301"
+  },
+  {
+    "path": "dist/qr-core.js",
+    "sha": "38bdc10a719812ad81ad19cdcef8c9e400a96ebf"
+  },
+  {
+    "path": "dist/reciter-timing-core.js",
+    "sha": "222a0fcf07e731a45c55f1fc9365ac8f703204f7"
+  },
+  {
+    "path": "dist/reciter-timing.js",
+    "sha": "c79545b231197f50f4566ccacae61464053f68aa"
+  },
+  {
+    "path": "dist/recorder-core.js",
+    "sha": "c9ab1415f521360274819ceec659d185471cc60a"
+  },
+  {
+    "path": "dist/revision-core.js",
+    "sha": "4f724241ed9ce336dde58a53cc35507b94c2c65b"
+  },
+  {
+    "path": "dist/segment-core.js",
+    "sha": "27ed4e0aaa1ef60f8b5165100adb074bef959793"
+  },
+  {
+    "path": "dist/storage.js",
+    "sha": "e0a618e592f41d248666cdf0e0a81ce7ca04a0a8"
+  },
+  {
+    "path": "dist/talqin-core.js",
+    "sha": "c38609f58bcce6ccfb3a93a043c490723f36ef42"
+  },
+  {
+    "path": "dist/timing-core.js",
+    "sha": "8016a70a9826ca1404f4f5786f45318c71732d3c"
+  },
+  {
+    "path": "dist/trust-core.js",
+    "sha": "5504e8cccaaf2ac948b291d6ed6d601487164ec4"
+  },
+  {
+    "path": "dist/vault-core.js",
+    "sha": "2434171fe2485fe8be8609d914cb922f809efccb"
+  },
+  {
+    "path": "dist/voice-mushaf-core.js",
+    "sha": "a96652bd993f077b8726bfc878b72d63dc2c8246"
+  },
+  {
+    "path": "tests/awsi-taps.test.cjs",
+    "sha": "5e9251f3f3ef18a01e83b9126a6d751c5a03406f"
+  },
+  {
+    "path": "tests/independent/1.0-a08-r2-independent.cjs",
+    "sha": "33e8082ff2e241cc0456e23d9f36c7ae7e7ad803"
+  },
+  {
+    "path": "tests/independent/1.0-a18-independent.cjs",
+    "sha": "3eb50f2ca0817715f039ed4ec74c91fbed0850f1"
+  },
+  {
+    "path": "tests/independent/1.0-a18-r3-recheck.cjs",
+    "sha": "3d8bb4545817d8d5dd995b2be037f111cc56788f"
+  },
+  {
+    "path": "tests/independent/1.0-a18-r4-recheck.cjs",
+    "sha": "a98ae9db8251f0d8644c7138f19145cac89c1203"
+  },
+  {
+    "path": "tests/independent/1.0-a19-review.cjs",
+    "sha": "a0c7260bf8970bedbb3eebf66436d5799ac44e5a"
+  },
+  {
+    "path": "tests/storage-memory.cjs",
+    "sha": "193fb2d6c6a8296a11e4e4aa1f49d83342eac3c8"
+  }
+]

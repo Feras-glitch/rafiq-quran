@@ -1,0 +1,43 @@
+{
+  "version": "0.33-test",
+  "startedAt": "2026-10-21T23:55:56.451Z",
+  "finishedAt": "2026-10-21T23:56:05.089Z",
+  "environment": "Chrome 155 Linux cloud, HTTP preview, one run",
+  "sizeDefinition": "MiB synthetic base64 text, one MiB per event",
+  "cases": [
+    {
+      "sizeMiB": 2,
+      "buildMs": 5.8,
+      "restoreMs": 23.8,
+      "largestSampledHeapBytes": 12088310,
+      "timerDelayMs": 152,
+      "status": "pass",
+      "cleanup": true
+    },
+    {
+      "sizeMiB": 32,
+      "buildMs": 209.8,
+      "restoreMs": 251.6,
+      "largestSampledHeapBytes": 170154111,
+      "timerDelayMs": 3270,
+      "status": "pass",
+      "cleanup": true
+    },
+    {
+      "sizeMiB": 96,
+      "buildMs": 151.6,
+      "restoreMs": 638.5,
+      "largestSampledHeapBytes": 642199835,
+      "timerDelayMs": 1517,
+      "status": "pass",
+      "cleanup": true
+    }
+  ],
+  "encryptedBrowserCases": "unavailable: insecure preview has no WebCrypto subtle",
+  "physicalDeviceMeasured": false,
+  "limits": [
+    "Heap samples are not peak, controlled allocation, or phone memory",
+    "UI and other activity may affect timings; no speed guarantee or statistically controlled improvement claimed",
+    "Backup and restore still collect full audio temporarily; not streaming"
+  ]
+}

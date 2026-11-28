@@ -1,0 +1,41 @@
+{
+  "version": "0.12-test",
+  "versionCode": 12,
+  "date": "2026-10-21",
+  "timezone": "Africa/Cairo",
+  "productionReady": false,
+  "tests": {
+    "node": 134,
+    "python": 5,
+    "total": 139
+  },
+  "checks": {
+    "apkSignatureMatchesPrevious": true,
+    "apkAlignment": true,
+    "apkAssetsMatch": true,
+    "standaloneScriptSyntax": true,
+    "sourceAndFontAudit": true,
+    "nodeCryptoIndependentSignatureVerification": true,
+    "physicalDeviceTrustWorkflow": false,
+    "fullBrowserCryptoWorkflow": false
+  },
+  "browserVerificationLimit": "HTTP preview has no WebCrypto; checked UI and explicit unsupported-context message. Crypto and UI guard behavior tested in Node. Android/HTTPS pairing remains a field-test gate.",
+  "userConfirmedRecording": {
+    "version": "0.11-test",
+    "scope": [
+      "recording",
+      "playback",
+      "approval",
+      "persistence after reopening"
+    ],
+    "reporter": "Feras",
+    "deviceDetails": "not confirmed"
+  },
+  "signatureScope": "Entire review event plus SHA-256 of its exact submission; no automatic trust import; local pairing per student required",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.12-test.apk",
+    "bytes": 473669,
+    "sha256": "d6c3d30a2823179ef7401c6af927886cf49add521eeae8fe35eeac9eebc44e27"
+  }
+}

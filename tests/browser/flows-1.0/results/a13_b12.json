@@ -1,0 +1,188 @@
+{
+ "flow": "b12",
+ "results": [
+  {
+   "check": "«تسميع مباشر» lists the sard units: two juz', four hizbs, sixteen quarters, each with its bounds and the number of its parts",
+   "ok": true,
+   "detail": {
+    "n": 22,
+    "rub240": [
+     [
+      "unit:rub:240",
+      "سرد الربع ٤ من الحزب ٦٠ (سورة العاديات من الآية ٩ إلى سورة الناس) · ١٥ مقاطع متتالية"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "choosing the quarter lists its fifteen parts in order before the sitting starts",
+   "ok": true,
+   "detail": [
+    "سورة العاديات · الآيات ٩–١١",
+    "سورة القارعة",
+    "سورة التكاثر"
+   ]
+  },
+  {
+   "check": "the sitting starts with the part of Al-Adiyat where the quarter begins, and says what comes next",
+   "ok": true,
+   "detail": {
+    "phase": "recording",
+    "now": "● سرد الربع ٤ من الحزب ٦٠ (سورة العاديات من الآية ٩ إلى سورة الناس) · المقطع ١ من ١٥: سورة العاديات · الآيات ٩–١١",
+    "done": "■ انتهى هذا المقطع ← التالي: سورة القارعة",
+    "active": true,
+    "subs": 0,
+    "box": false
+   }
+  },
+  {
+   "check": "each «انتهى هذا المقطع» saves a recording and starts the next at once — no judgement between the parts of one sitting",
+   "ok": true,
+   "detail": {
+    "subs": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "last": "● سرد الربع ٤ من الحزب ٦٠ (سورة العاديات من الآية ٩ إلى سورة الناس) · المقطع ١٥ من ١٥: سورة الناس"
+   }
+  },
+  {
+   "check": "after the last part: fifteen recordings of one session, each a direct recital with its place in the sard; one judgement box; the sard waits for the judgement",
+   "ok": true,
+   "detail": {
+    "n": 15,
+    "sessions": 1,
+    "parts": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14
+    ],
+    "witnessed": true,
+    "purposes": [
+     "surah-recital"
+    ],
+    "first": [
+     "sard",
+     "العاديات",
+     9,
+     11
+    ],
+    "audio": true,
+    "unit": {
+     "est": false,
+     "waiting": true,
+     "n": 15
+    },
+    "phase": "sard-judge"
+   }
+  },
+  {
+   "check": "one «سمّعها من حفظه» is written on all fifteen: «ثبت سرد الربع ٤ من الحزب ٦٠»; the hizb is not recited by its quarter",
+   "ok": true,
+   "detail": {
+    "reviews": 15,
+    "done": "✓ ثبت سرد الربع ٤ من الحزب ٦٠ (سورة العاديات من الآية ٩ إلى سورة الناس).",
+    "unit": {
+     "est": true,
+     "waiting": false,
+     "n": 15
+    },
+    "hizb": {
+     "est": false,
+     "waiting": false,
+     "n": 28
+    }
+   }
+  },
+  {
+   "check": "the fourteen whole surahs of the sitting are established by it (Al-Adiyat, recited in part, is not)",
+   "ok": true,
+   "detail": [
+    [
+     101,
+     "memorized",
+     "established"
+    ],
+    [
+     102,
+     "memorized",
+     "established"
+    ],
+    [
+     103,
+     "memorized",
+     "established"
+    ]
+   ]
+  },
+  {
+   "check": "the adults see «السرد»: «جزء عمّ: سُرد منه ربع واحد من ثمانية», the quarter ticked with its day; the juz' is not counted memorized",
+   "ok": true,
+   "detail": {
+    "done": [
+     "rub:240"
+    ],
+    "rows": 22,
+    "text": "السرد\n\nالسرد جلسة واحدة أمام من يسمع، تُسجَّل من «تسميع مباشر»: السورة، ثم الربع، ثم الحزب، ثم الجزء. يُعدّ الجزء محفوظًا حين يُسرد كاملًا.\n\nجزء عمّ: سُرد منه ر"
+   }
+  },
+  {
+   "check": "«أوقف السرد» after two of seven parts: the two recordings stay as recordings; there is no sard, and nothing waits as one",
+   "ok": true,
+   "detail": {
+    "phase": "idle",
+    "toast": "أُوقف السرد. ما سُجّل منه بقي تسجيلات منفردة، ولا يُحسب سردًا.",
+    "subs": 17,
+    "active": false,
+    "draft": false,
+    "unit": {
+     "est": false,
+     "waiting": false,
+     "n": 7
+    }
+   }
+  },
+  {
+   "check": "a quarter that is one surah (Al-Qalam) is a sitting of one part; «بمساعدة قليلة» does not establish it, and the page says so",
+   "ok": true,
+   "detail": {
+    "now": "● سرد الربع ٢ من الحزب ٥٧ (سورة القلم) · المقطع ١ من ١: سورة القلم",
+    "unit": {
+     "est": false,
+     "waiting": false,
+     "n": 1
+    },
+    "note": "لم يثبت السرد بهذا الحكم: يثبت حين يُسرد كله من الحفظ في جلسة واحدة."
+   }
+  },
+  {
+   "check": "the child reads in her garden: «سردتَ في جلسة واحدة: الربع ٤ من الحزب ٦٠»",
+   "ok": true,
+   "detail": "✓ سردتَ في جلسة واحدة: الربع ٤ من الحزب ٦٠."
+  }
+ ]
+}

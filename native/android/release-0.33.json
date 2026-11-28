@@ -1,0 +1,45 @@
+{
+  "version": "0.33-test",
+  "versionCode": 33,
+  "productionReady": false,
+  "tests": {
+    "node": 381,
+    "python": 5,
+    "javaExport": 18,
+    "total": 404,
+    "browserIndexedDB": 23
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 63,
+    "standaloneScriptsParse": true,
+    "standaloneScriptCount": 46,
+    "sameAndroidCertificate": true,
+    "sourceAndFontAudit": true,
+    "shellAssetsPinned": 63,
+    "narrowText32px": true,
+    "physicalDeviceTested": false,
+    "realHTTPSLoginTested": false,
+    "realBrowserSRIUpgradeTested": false
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "files": [
+    {
+      "bytes": 689113,
+      "sha256": "d06665ee8a7d82932d03054e01e8a44c6aae533deee10ba7a8157e505c904711",
+      "filename": "rafiq-quran-0.33-test.apk"
+    },
+    {
+      "bytes": 1896724,
+      "sha256": "a5e0ec660c7a3e03888be5bbd936d37c7cb0a440de4878adc6e627490a644690",
+      "filename": "rafiq-quran-0.33-offline.html"
+    }
+  ],
+  "limitations": [
+    "Human content and rights review pending",
+    "Independent security and device QA pending",
+    "Full audio remains temporarily in backup memory",
+    "Before-help rating is self-report; teacher must observe first recall for longer intervals",
+    "Existing v0.32 worker behavior cannot be changed retroactively in an open page"
+  ]
+}

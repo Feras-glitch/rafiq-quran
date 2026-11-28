@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<title>قياس أداء السجلات الاصطناعية</title>
+<h1>قياس أداء التخزين والنسخ</h1>
+<p>قواعد اختبار مستقلة تُحذف عند انتهاء كل حالة. لا تُفتح حسابات التطبيق. الصوت بيانات اصطناعية غير صالحة للاستماع. عند توفر WebCrypto، يقاس AES-GCM الفعلي؛ وإلا تسجل حالة التشفير كغير متاحة. حجم الحالة هو حجم نصوص الصوت قبل التشفير، وليس حجم التسجيل الخام أو قاعدة البيانات.</p>
+<p>لا يمثل هذا اختبار جهاز فعلي أو قياس ذروة الذاكرة. عند إغلاق الصفحة مبكرًا، أعد فتحها واضغط تنظيف قواعد الاختبار.</p>
+<label>أحجام بالميغابايت <input id="sizes" value="2,8,32" aria-label="أحجام الحالات"></label>
+<button id="run">بدء القياس</button>
+<button id="clean">تنظيف قواعد الاختبار</button>
+<button id="download" disabled>حفظ نتيجة JSON</button>
+<pre id="result" role="status"></pre>
+<script src="revision-core.js"></script><script src="trust-core.js"></script>
+<script src="core.js"></script><script src="storage.js"></script>
+<script src="access-core.js"></script><script src="vault-core.js"></script>
+<script src="vault-storage.js"></script><script src="manual-timing-core.js"></script>
+<script src="backup-core.js"></script>
+<script>
+'use strict';
+const PREFIX='rq-storage-benchmark-',MiB=1024*1024;
+let report=null;
+const output=document.getElementById('result'),run=document.getElementById('run'),clean=document.getElementById('clean'),download=document.getElementById('download');
+function assert(value,message){if(!value)throw Error(message);}
+function remove(name){return new Promise((ok,no)=>{const r=indexedDB.deleteDatabase(name);r.onsuccess=()=>ok();r.onerror=()=>no(r.error);r.onblocked=()=>no(Error('قاعدة الاختبار ما زالت مفتوحة: '+name));});}
+clean.onclick=async()=>{try{if(!indexedDB.databases)throw Error('المتصفح لا يدعم سرد القواعد؛ استخدم قائمة أسماء القواعد في تقرير القياس.');const rows=await indexedDB.databases();for(const row of rows)if(row.name?.startsWith(PREFIX))await remove(row.name);output.textContent='اكتمل تنظيف قواعد القياس فقط.';}catch(e){output.textContent=e.message;}};
+download.onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='rafiq-storage-benchmark.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+function show(){output.textContent=JSON.stringify(report,null,2);}
+async function measure(row,label,fn){
+ const before=performance.memory?.usedJSHeapSize??null,start=performance.now();
+ const value=await fn();
+ row.steps.push({name:label,ms:Math.round((performance.now()-start)*10)/10,heapBefore:before,heapAfter:performance.memory?.usedJSHeapSize??null});show();return value;
+}
+// Count reads of historical event values, independently of timing measurements.
+function observe(database,counters){return {transaction(...args){const tx=database.transaction(...args);return new Proxy(tx,{get(t,k){if(k==='objectStore')return name=>{const store=t.objectStore(name);if(name!=='events')return store;return new Proxy(store,{get(s,p){const value=Reflect.get(s,p,s);if(['get','getAll','openCursor'].includes(p))return(...a)=>{counters[p]=(counters[p]||0)+1;return value.apply(s,a);};return typeof value==='function'?value.bind(s):value;}});};const value=Reflect.get(t,k,t);return typeof value==='function'?value.bind(t):value;},set(t,k,v){t[k]=v;return true;}});}};}
+async function scenario(size,sealed){
+ const name=PREFIX+Date.now()+'-'+Math.random().toString(36).slice(2),row={sizeMiB:size,mode:sealed?'aes-gcm':'plain',database:name,steps:[],checks:{},cleanup:false};report.cases.push(row);show();
+ let raw,targetRaw,timer;const counters={},targetName=name+'-restore';let last=performance.now(),maxDelay=0;
+ timer=setInterval(()=>{const now=performance.now();maxDelay=Math.max(maxDelay,now-last-25);last=now;},25);
+ try{
+  raw=await RQStorage.open(indexedDB,name);let database=raw;
+  if(sealed){const f=await measure(row,'create-key',()=>RQVault.create('b'.repeat(32),'synthetic-benchmark-passphrase'));await RQVaultStorage.commitHeader(raw,null,f.header);const h=await RQVaultStorage.migrate(raw,f.header,f.key);database=RQVaultStorage.wrap(raw,h,f.key);}
+  // One MiB of base64 text per event; different suffixes prevent one shared string
+  // from making the history look smaller in the JS heap. No real audio is read.
+  let events=Array.from({length:size},(_,i)=>({id:'benchmark-'+i,type:'submission',studentId:'demo-student-001',createdAt:'2026-10-22T00:00:00Z',payload:{surah:'الإخلاص',range:'١–٤',fromAyah:1,toAyah:4,note:'',kind:'memorization',audio:'data:audio/wav;base64,'+'AAAA'.repeat((MiB-4)/4)+String(i).padStart(4,'A')}}));
+  await measure(row,'seed-records',()=>RQStorage.change(database,s=>({next:{...s,events}})));events=null;
+  const monitored=observe(database,counters);
+  let view=await measure(row,'open-light-index',()=>RQStorage.readView(monitored));
+  row.checks.openReadsNoHistoricalValues=Object.values(counters).every(n=>n===0);assert(row.checks.openReadsNoHistoricalValues,'قراءة صوت تاريخي عند فتح الفهرس');
+  const saved=await measure(row,'change-settings',()=>RQStorage.settings(monitored,view.events,s=>({next:{...s,readerSize:40}})));view=saved.state;
+  row.checks.settingsReuseIndex=saved.reusedEvents&&Object.values(counters).every(n=>n===0);assert(row.checks.settingsReuseIndex,'الإعدادات أعادت تحميل الصوت');
+  let event=await measure(row,'resolve-one-record',()=>RQStorage.resolveEvent(database,view.events[0]));assert(event.id==='benchmark-0'&&event.payload.audio.length===MiB+22,'تغير أصل التسجيل');event=null;
+  let rows=await measure(row,'read-backup-rows',()=>RQStorage.rows(database));
+  let captured=await measure(row,'capture-restore-guard',()=>RQBackup.captureRows(rows));
+  row.checks.guardMatches=await measure(row,'compare-restore-guard',()=>RQBackup.sameRows(captured,rows));assert(row.checks.guardMatches,'فشل مقارنة اللقطة');captured=null;
+  let pack=await measure(row,'build-validated-backup',()=>RQBackup.build(rows.find(r=>r.key==='state').value,rows,'benchmark-pack','2026-10-22T00:00:00Z'));rows=null;
+  let text=await measure(row,'serialize-backup',()=>JSON.stringify(pack));pack=null;row.serializedBytes=new Blob([text]).size;
+  pack=await measure(row,'parse-backup',()=>JSON.parse(text));text=null;
+  targetRaw=await RQStorage.open(indexedDB,targetName);let target=targetRaw;
+  if(sealed){const f=await RQVault.create('c'.repeat(32),'synthetic-benchmark-target');await RQVaultStorage.commitHeader(targetRaw,null,f.header);const h=await RQVaultStorage.migrate(targetRaw,f.header,f.key);target=RQVaultStorage.wrap(targetRaw,h,f.key);}
+  await measure(row,'validate-merge-and-restore',()=>RQStorage.change(target,(s,extras,currentRows)=>{const merged=RQBackup.merge(s,currentRows,pack);return {next:merged.next,writes:merged.writes};},{rows:true}));pack=null;
+  const restored=await measure(row,'reopen-restored-index',()=>RQStorage.readView(target));assert(restored.events.length===size,'عدد سجلات مستعادة مختلف');
+  const restoredEvent=await RQStorage.resolveEvent(target,restored.events.find(e=>e.id==='benchmark-'+(size-1)));row.checks.restorePreservesLastAudio=restoredEvent.payload.audio===('data:audio/wav;base64,'+'AAAA'.repeat((MiB-4)/4)+String(size-1).padStart(4,'A'));assert(row.checks.restorePreservesLastAudio,'تغير صوت الاستعادة');row.status='pass';
+ }catch(e){row.status='fail';row.error=e.name+': '+e.message;}
+ finally{clearInterval(timer);row.maxTimerDelayMs=Math.round(Math.max(0,maxDelay));raw?.close();targetRaw?.close();try{await remove(name);await remove(targetName);row.cleanup=true;}catch(e){row.cleanupError=e.message;}show();}
+}
+run.onclick=async()=>{
+ const sizes=document.getElementById('sizes').value.split(',').map(v=>Number(v.trim()));if(!sizes.length||sizes.length>5||sizes.some(n=>!Number.isInteger(n)||n<1||n>128)){output.textContent='اختر من حجم إلى خمسة أحجام صحيحة بين 1 و128 ميغابايت.';return;}
+ run.disabled=clean.disabled=download.disabled=true;
+ report={format:'rafiq-storage-benchmark-v1',startedAt:new Date().toISOString(),userAgent:navigator.userAgent,hardwareConcurrency:navigator.hardwareConcurrency??null,deviceMemoryGiB:navigator.deviceMemory??null,secureContext:isSecureContext,crypto:'WebCrypto AES-GCM; no fixture',heapMetric:'Optional Chromium usedJSHeapSize samples; not peak, process memory, or portable evidence',timerMetric:'25ms interval excess delay, approximate; includes fixture setup and checks',cases:[]};
+ try{for(const size of sizes){await scenario(size,false);if(isSecureContext&&crypto.subtle)await scenario(size,true);else report.cases.push({sizeMiB:size,mode:'aes-gcm',status:'unavailable',reason:'WebCrypto requires a secure context; no crypto fixture or weakened browser setting is used.'});}}catch(e){report.error=e.message;}
+ finally{report.finishedAt=new Date().toISOString();report.passedAvailableCases=report.cases.filter(c=>c.status!=='unavailable').every(c=>c.status==='pass'&&c.cleanup)&&!report.error;report.allModesMeasured=report.cases.length===sizes.length*2&&report.cases.every(c=>c.status==='pass');show();run.disabled=clean.disabled=false;download.disabled=false;}
+};
+</script>
+</html>

@@ -1,0 +1,22 @@
+{
+  "version": "0.13-test",
+  "versionCode": 13,
+  "productionReady": false,
+  "tests": {
+    "node": 138,
+    "python": 5,
+    "total": 143
+  },
+  "readers": {
+    "husary-128": "ayah",
+    "ayman-64": "ayah",
+    "awsi-surah": "whole-surah"
+  },
+  "physicalDeviceQA": false,
+  "browserQA": "Reader selection and persistence; both readers reached readyState 4 with advancing time. Awsi download, local Blob playback, package creation and reader-isolated statistics passed.",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "sha256": "9ee46cd09ca20282e596bf49fef9bd424f3d74d4215e808ab103ecb9d3e41f28",
+    "bytes": 477765
+  }
+}

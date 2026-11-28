@@ -1,0 +1,14 @@
+--- 1.0-a18-build11-rule.cjs
+
++++ 1.0-a18-build14-tz.cjs
+
+@@ -1 +1,2 @@
+
++// F04 fixture only: construct local 00:30 instead of hard-coding Cairo UTC offset. All comparisons unchanged.
+ // Owner rule adaptation: C01, C04, C11 expect provisional for a solo recording; no other assertion changed.
+@@ -29,3 +30,3 @@
+
+ await check('F03: no unlimited extra new work while due review is blocked with unused daily budget',()=>{const a=part(),today=part('النبأ','2026-10-21'),st=state([a,today]),p=plan(st,'2026-10-21'),rt=fn('learning.js','reviewToday',{state:{...st,activeStudentId:sid},cumulativePlan:()=>p,RQRevision:S,localDay:()=> '2026-10-21'})();const load=J.continueLoad(st.events,sid,'2026-10-21',rt.remaining);assert.equal(load.remaining,0,JSON.stringify({due:p.due.length,deferred:p.diagnostics.deferredCount,linesUsed:p.lines,remaining:rt.remaining,newRemaining:String(load.remaining)}));});
+-await check('F04: missing studyDay at local 00:30 must not trigger same-day automatic review',()=>{const a=part('الكوثر','2026-11-01','4');delete a.payload.studyDay;a.createdAt='2026-10-31T22:30:00Z';assert.equal(J.localDay(a.createdAt),'2026-11-01');const p=plan(state([a]),'2026-11-01');assert.equal(p.selected.length,0,JSON.stringify({local:J.localDay(a.createdAt),eventDay:S.eventDay(a),selected:p.selected.length}));});
++await check('F04: missing studyDay at local 00:30 must not trigger same-day automatic review',()=>{const a=part('الكوثر','2026-11-01','4');delete a.payload.studyDay;a.createdAt=new Date(2026,10,1,0,30,0).toISOString();assert.equal(J.localDay(a.createdAt),'2026-11-01');const p=plan(state([a]),'2026-11-01');assert.equal(p.selected.length,0,JSON.stringify({local:J.localDay(a.createdAt),eventDay:S.eventDay(a),selected:p.selected.length}));});
+ await check('F05: ordinary review done today must reappear in future forecast when actually due',()=>{const a=part('الكوثر','2026-10-01','3'),st=state([a]),today='2026-10-20',item=plan(st,today).selected[0],ctx=L.reviewContext(item,st.students[0]),attempt={id:id(),type:'submission',studentId:sid,createdAt:today+'T15:00:00Z',payload:{...ctx.assignment,kind:ctx.kind,studyDay:today,audio:a.payload.audio}};st.events.push(attempt);const p=plan(st,today),tomorrow=plan(st,'2026-10-21');assert.ok(tomorrow.selected.length>0);assert.ok(p.forecast[1].items.length>0,JSON.stringify({forecast:p.forecast.map(x=>x.items.length),actualTomorrow:tomorrow.selected.length}));});

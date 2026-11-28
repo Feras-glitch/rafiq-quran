@@ -1,0 +1,18 @@
+{
+ "flow": "export_cancel",
+ "results": [
+  {
+   "check": "export cancel: no file is offered, a clear message, the account unchanged",
+   "ok": true,
+   "detail": {
+    "link": false,
+    "toast": "أُلغي تجهيز النسخة؛ لم يُحفظ شيء."
+   }
+  },
+  {
+   "check": "restore cancel while reading: the dialog closes, staged rows are removed, the account unchanged",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

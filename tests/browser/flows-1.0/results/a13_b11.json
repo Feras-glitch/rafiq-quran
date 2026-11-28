@@ -1,0 +1,101 @@
+{
+ "flow": "b11",
+ "results": [
+  {
+   "check": "the child recites An-Nas whole in a recording of her own; the family says «سمّعها من حفظه»: the surah is held provisionally, and the box says why",
+   "ok": true,
+   "detail": {
+    "solo": {
+     "id": "03dbdfb43dcb0cabf520dc297c2ecd8b",
+     "purpose": "surah-recital",
+     "witnessed": false,
+     "phase": "cold-recall"
+    },
+    "st": {
+     "status": "provisional",
+     "level": "provisional",
+     "mem": "03dbdfb43dcb0cabf520dc297c2ecd8b",
+     "rec": null
+    },
+    "note": "تسجيل الطفل وحده: هذا حفظ مؤقت، يفتح له ما بعده. يثبت حين يسرد أمامك أو أمام الشيخ من «تسميع مباشر»."
+   }
+  },
+  {
+   "check": "provisional memorization opens what comes next (Al-Falaq) and gives no certificate: «حفظ مؤقت، ينتظر السرد المباشر»",
+   "ok": true,
+   "detail": {
+    "next": "الفلق",
+    "certs": "حفظ مؤقت، ينتظر السرد المباشر\n\nسُمّعت من الحفظ في تسجيل الطفل وحده، ففُتح له ما بعدها. الحفظ يثبت بسرد السورة كاملة أمام"
+   }
+  },
+  {
+   "check": "«صحيحة بلا أخطاء»: the recitation stamp is given and the recording enters her voice mushaf; the certificate still waits for the direct recital",
+   "ok": true,
+   "detail": {
+    "st": {
+     "status": "provisional",
+     "level": "provisional",
+     "mem": "03dbdfb43dcb0cabf520dc297c2ecd8b",
+     "rec": "03dbdfb43dcb0cabf520dc297c2ecd8b"
+    },
+    "voice": [
+     [
+      1,
+      6,
+      "family",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "check": "«تسميع مباشر» offers «سرد مباشر: سورة الناس كاملة (حفظها مؤقت)»; what is recorded there is marked a direct recital",
+   "ok": true,
+   "detail": {
+    "opt": [
+     [
+      "sard:114",
+      "سرد مباشر: سورة الناس كاملة (حفظها مؤقت)"
+     ]
+    ],
+    "live": {
+     "id": "5d64ebf042f6297ad7a01af0cb2370d4",
+     "witnessed": true,
+     "purpose": "surah-recital",
+     "note": false
+    }
+   }
+  },
+  {
+   "check": "whoever heard it says «سمّعها من حفظه»: the memorization is established, with no provisional note — and the certificate is complete, its two stamps from two recordings",
+   "ok": true,
+   "detail": {
+    "st": {
+     "status": "certified",
+     "level": "established",
+     "mem": "5d64ebf042f6297ad7a01af0cb2370d4",
+     "rec": "03dbdfb43dcb0cabf520dc297c2ecd8b"
+    },
+    "note": false
+   }
+  },
+  {
+   "check": "the certificate: «الحفظ: سرد مباشر أمام أحد الأهل» and «التلاوة: اعتمده الأهل», each with its day",
+   "ok": true,
+   "detail": "ورة الناس\n\nقُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ\n\n٦ آيات · سردها كاملة من حفظه · ٢٠ أكتوبر ٢٠٢٦\n\nبارك الله فيك، وجعل القرآن ربيع قلبك.\n\nالحفظ: سرد مباشر أمام أحد الأهل · ٢٠ أكتوبر\nالتلاوة: اعتمده الأهل · ٢٠ أكتوبر\n· شهادة تشجيعية، ليست إجازة قرآنية"
+  },
+  {
+   "check": "the child: An-Nas flowers (🌸) in her garden, and is among «سور أتممتها»",
+   "ok": true,
+   "detail": {
+    "g": [
+     [
+      "certified",
+      "🌸 الناس"
+     ]
+    ],
+    "certs": "✧ سور أتممتها\n\nسمّعت كل سورة منها كاملة أمام أحد الكبار.\n\n✧ سورة الناس\n📖 سور أحف"
+   }
+  }
+ ]
+}

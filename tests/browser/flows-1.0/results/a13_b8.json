@@ -1,0 +1,322 @@
+{
+ "flow": "b8",
+ "results": [
+  {
+   "check": "first morning: «جلسة اليوم» has one step, the new lesson of Al-Mulk, and one green button",
+   "ok": true,
+   "detail": {
+    "steps": [
+     [
+      "current",
+      "● درسي الجديد: سورة الملك"
+     ]
+    ],
+    "next": "new",
+    "review": null,
+    "text": "جلسة اليوم\n● درسي الجديد: سورة الملك\nأبدأ درسي الجديد ←"
+   }
+  },
+  {
+   "check": "«حديقة سوري» is empty before the first surah and says so; «قسّم آية مع العوسي» is still there under «المزيد»",
+   "ok": true,
+   "detail": {
+    "plants": 0,
+    "text": "حديقة سوري\nتبدأ مع أول سورة\n\nكل سورة تبدأ حفظها تصير نبتة هنا، وتكبر حين تحفظها.\n\nالنبتة لا تموت؛ تعطش فقط إن طال تركها. ليست درجة ولا سباقًا مع أحد.",
+    "awsi": true
+   }
+  },
+  {
+   "check": "«أتابع بإصبعي» is on the listening step; the sheikh starts, the mushaf lines appear and the touched words light up",
+   "ok": true,
+   "detail": {
+    "rows": 88,
+    "box": true,
+    "from": 1,
+    "to": 8,
+    "n": 3,
+    "touched": 3,
+    "status": "الآية ١: مرّ بإصبعك على الكلمات مع الشيخ.",
+    "stop": true
+   }
+  },
+  {
+   "check": "at the end: «تابعتَ ٣ من N كلمة في وقتها», saved as a practice record with the count — not a grade",
+   "ok": true,
+   "detail": {
+    "status": "تابعتَ ٣ من ٨٨ كلمة في وقتها. أعدها مرة أخرى على مهلك.",
+    "rec": [
+     [
+      88,
+      3,
+      "الملك"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "build 13 — after recording: the lesson is ticked and the second recital is closed for three hours: «استرح الآن. عُد بعد الساعة ١٢»; its page does not open before then",
+   "ok": true,
+   "detail": {
+    "steps": [
+     [
+      "done",
+      "✓ درسي الجديد: سورة الملك"
+     ],
+     [
+      "",
+      "○ أسمّع درس اليوم مرة ثانية · بعد الساعة ١٢:٠٠ م"
+     ]
+    ],
+    "next": null,
+    "review": null,
+    "text": "جلسة اليوم\n✓ درسي الجديد: سورة الملك\n○ أسمّع درس اليوم مرة ثانية · بعد الساعة ١٢:٠٠ م\n\n✓ أحسنت. استرح الآن.\n\nعُد بعد الساعة ١٢:٠٠ م لتسمّع درس اليوم مرة ثانية من حفظك: ما يُسمَّع بعد فاصل يثبت أكثر.",
+    "rest": "جلسة اليوم\n✓ درسي الجديد: سورة الملك\n○ أسمّع درس اليوم مرة ثانية · بعد الساعة ١٢:٠٠ م\n\n✓ أحسنت. استرح الآن.\n\nعُد بعد الساعة ١٢:٠٠ م لتسمّع درس اليوم مرة ثانية من حفظك: ما يُسمَّع بعد فاصل يثبت أكثر.",
+    "early": 0
+   }
+  },
+  {
+   "check": "three hours later: «أسمّع درس اليوم مرة ثانية» is the next step",
+   "ok": true,
+   "detail": {
+    "steps": [
+     [
+      "done",
+      "✓ درسي الجديد: سورة الملك"
+     ],
+     [
+      "current",
+      "● أسمّع درس اليوم مرة ثانية"
+     ]
+    ],
+    "next": "second",
+    "review": null,
+    "text": "جلسة اليوم\n✓ درسي الجديد: سورة الملك\n● أسمّع درس اليوم مرة ثانية\nأسمّع درس اليوم مرة ثانية ←"
+   }
+  },
+  {
+   "check": "the garden has its first plant: Al-Mulk, a seedling (still being memorized), and it can be seen",
+   "ok": true,
+   "detail": [
+    [
+     "garden-surah is-progress",
+     "🌱 الملك",
+     54
+    ]
+   ]
+  },
+  {
+   "check": "the second recital: the ayat stay hidden until he has recited, then he checks himself",
+   "ok": true,
+   "detail": {
+    "page": true,
+    "hidden": false,
+    "head": "سمّع درس اليوم مرة ثانية\n\nسورة الملك · الآيات ١–٨\n\nسمّعه الآن من حفظك، بصوتك، دون أن تنظر. ثم اكشف الآيات وتحقّق.\n\nسمّعته، أكشف الآيات ←\n→ أعود إلى رحلتي",
+    "words": 96
+   }
+  },
+  {
+   "check": "«سمّعته وحدي» is saved as practice, and the session closes: «انتهت جلسة اليوم»",
+   "ok": true,
+   "detail": {
+    "rec": [
+     [
+      "alone",
+      "الملك",
+      1
+     ]
+    ],
+    "steps": [
+     [
+      "done",
+      "✓ درسي الجديد: سورة الملك"
+     ],
+     [
+      "done",
+      "✓ أسمّع درس اليوم مرة ثانية"
+     ]
+    ],
+    "next": null,
+    "review": null,
+    "text": "جلسة اليوم\n✓ درسي الجديد: سورة الملك\n✓ أسمّع درس اليوم مرة ثانية\n\n✓ انتهت جلسة اليوم. بارك الله فيك!\n\nقبل النوم: سمّع درس اليوم مرة لأحد من أهلك."
+   }
+  },
+  {
+   "check": "«من سمعه؟ المعلمة»: the judgement is saved as «حكم المعلمة (أدخله الأهل)»",
+   "ok": true,
+   "detail": {
+    "relay": "teacher",
+    "text": "حكم المعلمة (أدخله الأهل): ◐ بمساعدة قليلة · يمكنك تحديثه"
+   }
+  },
+  {
+   "check": "the family's own judgement does not replace the teacher's: «حكمها هو المرجع»",
+   "ok": true,
+   "detail": {
+    "j": "little-help",
+    "relay": "teacher",
+    "toast": "حكمت عليه المعلمة، وحكمها هو المرجع. لتعديله اختر «المعلمة أو الشيخ» في «من سمعه؟»."
+   }
+  },
+  {
+   "check": "the family marks the two words he stumbled on, kept with the teacher's judgement",
+   "ok": true,
+   "detail": {
+    "marks": [
+     77706,
+     77707
+    ],
+    "relay": "teacher",
+    "j": "little-help"
+   }
+  },
+  {
+   "check": "«هل يثبت الحفظ؟» before any judged cold recital: no number is invented; the finger-follow trend is shown",
+   "ok": true,
+   "detail": "هل يثبت الحفظ؟\n\nبعد أسبوع: لا تسميع محكوم بعد · بعد شهر: لا تسميع محكوم بعد\n\nمن كل تسميع بارد حكمتَ عليه أو حكمت المعلمة: كم مرة سمّع من حفظه بلا مساعدة، بعد أسبوع وبعد شهر من أول تسجيل للمادة. قليل الأحكام لا يعطي رقمًا يُعتمد.\n\nالمتابعة بالإصبع (آخر سجل واحد): ٣٪\n\nتقرير الأسبوع لمن يسمعه"
+  },
+  {
+   "check": "«تقرير الأسبوع»: one page with the new portion, the teacher's judgement, the stumbling words and the retention line",
+   "ok": true,
+   "detail": "الجديد (١)\nسورة الملك · الآيات ١–٨ · ٢٠ أكتوبر · حكم المعلمة (أدخله الأهل): ◐ بمساعدة قليلة · موضعين معلَّمة\nالمراجعة (٠)\n\nلا مراجعة مسجّلة.\n\nمواضع التعثر الآن (١)\nسورة الملك · الآية ١: ٱلَّذِي، بِيَدِهِ\nالثبات\n\nبعد أسبوع: لا تسميع محكوم بعد · بعد شهر: لا تسميع محكوم بعد\n\nينتظر حكمًا: ٠ من تسجيلات الأسبوع. التقرير من سجلات التطبيق على هذا الجهاز؛ الحكم لمن سمع الطفل."
+  },
+  {
+   "check": "«مواضعي الصعبة (١)» on his home: the ayah with the two words hidden; he says it, then sees them marked",
+   "ok": true,
+   "detail": {
+    "btn": "✎ مواضعي الصعبة (١)",
+    "mode": "hard",
+    "masks": 2,
+    "answer": false,
+    "shown": [
+     "ٱلَّذِي",
+     "بِيَدِهِ"
+    ],
+    "want": [
+     "ٱلَّذِي",
+     "بِيَدِهِ"
+    ]
+   }
+  },
+  {
+   "check": "the activity list has no «رتّب الآيات» and no «أنا المعلم الصغير»",
+   "ok": true,
+   "detail": [
+    "next",
+    "continue",
+    "curtain",
+    "peer",
+    "hard",
+    "bridge",
+    "starts",
+    "echo",
+    "similar",
+    "repeat"
+   ]
+  },
+  {
+   "check": "«سمّع لأخيك»: ماجد listens and taps one word; it is practice under زيد's name, no recording and no judgement, and it joins «مواضعي الصعبة»",
+   "ok": true,
+   "detail": {
+    "rec": [
+     [
+      true,
+      true,
+      1
+     ]
+    ],
+    "text": "✧ بارك الله فيكما\n\nعُلّمت موضع واحد؛ تجدها في «مواضعي الصعبة».\n\nمرة أخرى\nأعود إلى رحلتي",
+    "hard": 2,
+    "subs": 1,
+    "reviews": 2,
+    "who": [
+     "ماجد"
+    ]
+   }
+  },
+  {
+   "check": "An-Nas, recited whole in a recording of her own and judged from memory, has leaves (🌿) beside the Al-Mulk seedling; the flower waits for the direct recital (build 11)",
+   "ok": true,
+   "detail": [
+    [
+     "progress",
+     "🌱 الملك"
+    ],
+    [
+     "memorized",
+     "🌿 الناس"
+    ]
+   ]
+  },
+  {
+   "check": "next morning: what he held before today comes first («أسمّع ما حفظته قبل اليوم»), then the new lesson",
+   "ok": true,
+   "detail": {
+    "steps": [
+     [
+      "current",
+      "● أسمّع ما حفظته قبل اليوم (٣)"
+     ],
+     [
+      "",
+      "○ درسي الجديد: سورة الملك"
+     ]
+    ],
+    "next": "prev",
+    "review": "auto_words_77705_77714",
+    "text": "جلسة اليوم\n● أسمّع ما حفظته قبل اليوم (٣)\n○ درسي الجديد: سورة الملك\nأسمّع ما حفظته قبل اليوم (٣) ←"
+   }
+  },
+  {
+   "check": "eleven days on: An-Nas is thirsty (💧) and the garden says to recite it; the seedling is not blamed, nothing died",
+   "ok": true,
+   "detail": {
+    "g": [
+     [
+      "progress",
+      "🌱 الملك"
+     ],
+     [
+      "memorized thirsty",
+      "🌿💧 الناس"
+     ]
+    ],
+    "t": "💧 سورة الناس عطشى: لم تسمّعها منذ أكثر من ١٠ أيام. اسقِها بتسميعها في مراجعتك."
+   }
+  },
+  {
+   "check": "the cycle brings the thirsty surah; recited cold eleven days after it was first recorded and judged «سمّعها من حفظه»: «بعد أسبوع: ١ من ١»",
+   "ok": true,
+   "detail": {
+    "id": "a63e3f4e5ffa933d59ebcdadc709a9f5",
+    "surah": "الناس",
+    "phase": "cold-recall",
+    "r": {
+     "week": {
+      "total": 1,
+      "held": 1
+     },
+     "month": {
+      "total": 0,
+      "held": 0
+     }
+    },
+    "n": "هل يثبت الحفظ؟\n\nبعد أسبوع: ١ من ١ · بعد شهر: لا تسميع محكوم بعد\n\nمن كل تسميع بارد حكمتَ عليه أو حكمت المعلمة: كم مرة سمّ",
+    "inCycle": true
+   }
+  },
+  {
+   "check": "reciting it watered it: An-Nas is no longer thirsty",
+   "ok": true,
+   "detail": [
+    [
+     "progress",
+     "🌱 الملك"
+    ],
+    [
+     "memorized",
+     "🌿 الناس"
+    ]
+   ]
+  }
+ ]
+}

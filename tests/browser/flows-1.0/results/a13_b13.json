@@ -1,0 +1,178 @@
+{
+ "flow": "b13",
+ "results": [
+  {
+   "check": "«السورة كاملة فقط»: the lesson of Al-Mulk judged «صحيحة بلا أخطاء» is approved and kept, and is not of the mushaf: no surah in it, one portion waiting",
+   "ok": true,
+   "detail": {
+    "voice": "approved-recording",
+    "whole": 0,
+    "waiting": 1,
+    "clips": 0,
+    "portions": [
+     [
+      1,
+      8,
+      "family"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "«مصحفي بصوتي» opens on Al-Mulk: «لم تدخل مصحفك بعد… حين تسجّلها كاملة»; «مقاطع معتمدة تنتظر تسجيل السورة كاملة (١)» is open and the portion plays",
+   "ok": true,
+   "detail": {
+    "sel": "الملك · مقاطع تنتظر",
+    "state": "لم تدخل مصحفك بعد: تدخله حين تسجّلها كاملة في تسجيل واحد وتُعتمد تلاوتها. مقاطعها المعتمدة محفوظة أدناه.",
+    "count": "يبدأ مصحفك بأول سورة كاملة معتمدة. هذا وصف للتسجيلات بتاريخ اعتمادها؛ متابعة الحفظ اليوم تبقى مع المشرف.",
+    "tracks": 0,
+    "open": true,
+    "sum": "مقاطع معتمدة تنتظر تسجيل السورة كاملة (١)",
+    "n": 1,
+    "status": "تستمع إلى تسجيلك المعتمد. أوقفه متى شئت.",
+    "src": "data:"
+   }
+  },
+  {
+   "check": "An-Nas recited whole and judged correct enters: «الناس ✓», «في مصحفك سورة واحدة», «سورة واحدة اعتمدها الأهل»; Al-Mulk still waits",
+   "ok": true,
+   "detail": {
+    "sel": "الناس ✓",
+    "state": "✧ هذه السورة في مصحفك بصوتك: تسجيل واحد كامل معتمد.",
+    "count": "في مصحفك سورة واحدة من سور جزأي تبارك وعمّ السبع والأربعين. هذا وصف للتسجيلات بتاريخ اعتمادها؛ متابعة الحفظ اليوم تبقى مع المشرف.",
+    "tiers": "سورة واحدة اعتمدها الأهل",
+    "track": "▶ سورة الناس كاملة · الآيات ١–٦",
+    "mulk": "الملك · مقاطع تنتظر",
+    "whole": 1
+   }
+  },
+  {
+   "check": "the child reads on his home: «في مصحفك بصوتك سورة واحدة»",
+   "ok": true,
+   "detail": "صوتي يكبر معيمصحفي بصوتيفي مصحفك بصوتك سورة واحدة.أفتح مصحفي بصوتي ←"
+  },
+  {
+   "check": "«أكمل من هنا»: an ayah from what he recorded, without the name of its surah; he says what follows, then the answer names the surah and shows the next ayat",
+   "ok": true,
+   "detail": {
+    "title": "أكمل من هنا",
+    "mode": "continue",
+    "count": "١ من ٣",
+    "prompt": "إِلَٰهِ ٱلنَّاسِ …",
+    "answer": false,
+    "n": 3,
+    "head": "سورة الناس، بعد الآية ٣:",
+    "next": 3
+   }
+  },
+  {
+   "check": "the round ends «قلتها كلها من حفظك»; it is practice of the tongue: nothing is recorded or judged",
+   "ok": true,
+   "detail": {
+    "text": "✧ أكملت الجولة\n\nقلتها كلها من حفظك.\n\nجولة أخرى\nأعود إلى رحلتي",
+    "events": 8
+   }
+  },
+  {
+   "check": "one day of lessons: no show is due; four days: «حان عرض الأسبوع», Al-Mulk then Al-Qalam in the order of the mushaf, each part within one recording",
+   "ok": true,
+   "detail": {
+    "before": {
+     "days": 1,
+     "due": false,
+     "last": null,
+     "id": "week:20261020",
+     "segs": [
+      [
+       67,
+       1,
+       8
+      ]
+     ]
+    },
+    "after": {
+     "days": 4,
+     "due": true,
+     "last": null,
+     "id": "week:20261020",
+     "segs": [
+      [
+       67,
+       1,
+       8
+      ],
+      [
+       68,
+       1,
+       33
+      ]
+     ]
+    },
+    "due": "حان عرض الأسبوع لـسلمان: دروس ٤ أيام لم تُسمَّع متصلةً بعد. من «أسمعه الآن»."
+   }
+  },
+  {
+   "check": "the child reads «حان عرض الأسبوع» on his session card; «تسميع مباشر» offers «عرض الأسبوع… دروس ٤ أيام» and lists its parts",
+   "ok": true,
+   "detail": {
+    "child": "✧ حان عرض الأسبوع: تسمّع جديدك الذي لم تعرضه متصلًا أمام من يسمعك.",
+    "opt": [
+     [
+      "unit:week:20261020",
+      "عرض الأسبوع: جديده الذي لم يُعرض، متصلًا في جلسة واحدة · دروس ٤ أيام · ٢ مقاطع متتالية"
+     ]
+    ],
+    "parts": [
+     "سورة الملك · الآيات ١–٨",
+     "سورة القلم · الآيات ١–٣٣"
+    ]
+   }
+  },
+  {
+   "check": "the show is one sitting: its parts recorded one after another, each a direct recital marked with the week",
+   "ok": true,
+   "detail": {
+    "now": "● عرض جديد الأسبوع (سورة الملك إلى سورة القلم حتى الآية ٣٣) · المقطع ١ من ٢: سورة الملك · الآيات ١–٨",
+    "phase": "sard-judge",
+    "n": 2,
+    "units": [
+     "week:20261020"
+    ],
+    "sessions": 1,
+    "witnessed": true,
+    "ranges": [
+     [
+      "الملك",
+      1,
+      8
+     ],
+     [
+      "القلم",
+      1,
+      33
+     ]
+    ],
+    "head": "✓ سُجّل عرض جديد الأسبوع (سورة الملك إلى سورة القلم حتى الآية ٣٣) في جلسة واحدة: ٢ مقاطع."
+   }
+  },
+  {
+   "check": "one «سمّعها من حفظه» on the whole show: «ثبت عرض جديد الأسبوع»; the week is closed — nothing is due and nothing is asked again",
+   "ok": true,
+   "detail": {
+    "done": "✓ ثبت عرض جديد الأسبوع (سورة الملك إلى سورة القلم حتى الآية ٣٣).",
+    "week": {
+     "days": 0,
+     "due": false,
+     "last": "2026-10-20",
+     "id": null,
+     "segs": []
+    }
+   }
+  },
+  {
+   "check": "the child's card no longer asks for the show",
+   "ok": true,
+   "detail": 0
+  }
+ ]
+}

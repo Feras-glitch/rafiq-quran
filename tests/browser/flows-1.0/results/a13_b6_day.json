@@ -1,0 +1,96 @@
+{
+ "flow": "b6_day",
+ "results": [
+  {
+   "check": "build 8: the five-readings counter is gone from the practice step (a tap proved nothing)",
+   "ok": true,
+   "detail": {
+    "box": false,
+    "btn": false,
+    "finger": false
+   }
+  },
+  {
+   "check": "after recording, the home says today is done, with the same portion (م1)",
+   "ok": true,
+   "detail": {
+    "badge": "✓ أتممتَ درس اليوم · حفظ من الذاكرة",
+    "done": "✓ سجّلت درس اليوم. أحسنت!",
+    "btn": "أعيد درس اليوم للتدريب ←",
+    "range": "الآيات ١–٨",
+    "portion": "الآيات ١–٨"
+   }
+  },
+  {
+   "check": "the adults change the amount the same day: today's recorded portion is not cut again (م4)",
+   "ok": true,
+   "detail": {
+    "range": "الآيات ١–٨",
+    "done": true
+   }
+  },
+  {
+   "check": "the next day plans the next portion; the linking hint names yesterday's last ayah (م12)",
+   "ok": true,
+   "detail": {
+    "range": "الآيات ٩–١٢",
+    "done": false,
+    "from": 9,
+    "hint": "🔗 الربط: اقرأ الآية ٨ من درس أمس، ثم أكمل درس اليوم دون توقف."
+   }
+  },
+  {
+   "check": "recorded on day two: the home keeps day two's portion (it fell back to the start of the surah before build 6)",
+   "ok": true,
+   "detail": {
+    "range": "الآيات ٩–١٢",
+    "done": true
+   }
+  },
+  {
+   "check": "approving with the clock 40 days behind saves nothing and keeps the draft (م2)",
+   "ok": true,
+   "detail": {
+    "toast": "تاريخ هذا الجهاز متأخر ٤١ يومًا عن آخر ما حُفظ في التطبيق. اضبط التاريخ والوقت من إعدادات الجهاز ثم أعد المحاولة؛ بقي كل شيء كما هو.",
+    "n": 2,
+    "draft": true
+   }
+  },
+  {
+   "check": "the child sees «تاريخ الجهاز غير مضبوط»",
+   "ok": true,
+   "detail": {
+    "hidden": false,
+    "text": "⏰ تاريخ الجهاز غير مضبوط. اطلب من الكبار ضبطه؛ تحفظ تسجيلاتك بعدها."
+   }
+  },
+  {
+   "check": "the adults see how far behind it is and may confirm the date; the banner goes",
+   "ok": true,
+   "detail": "⏰ تاريخ الجهاز متأخر ٤١ يومًا عن آخر تسجيل. لن يُحفظ تسجيل أو حكم جديد حتى يُضبط التاريخ والوقت من إعدادات الجهاز. التاريخ الآن صحيح؛ تابع"
+  },
+  {
+   "check": "a recording cut off by a reload after 18 seconds comes back as the child's unapproved attempt (م3)",
+   "ok": true,
+   "detail": {
+    "partial": true,
+    "draft": true,
+    "audio": 163475,
+    "toast": "وجدنا تسجيلًا انقطع قبل أن يكتمل، فحفظناه محاولةً لم تُعتمد. استمع إليه، ثم اعتمده أو أعد التسجيل."
+   }
+  },
+  {
+   "check": "the partial row is removed once it became the draft",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "an uncaught error is told and kept in «سجل الأخطاء» on the about page (م7)",
+   "ok": true,
+   "detail": {
+    "text": "سجل الأخطاء على هذا الجهازسجل واحد · آخرها ٢١‏/١٠‏/٢٠٢٦ ١٠:٠٠:٢٤ ص. فيه نص الخطأ ومكانه فقط، بلا أسماء ولا تسجيلات. انسخه وأرسله لمن يصلح التطبيق.اعرض الأخطاءاختبار سجل الأخطاء2026-10-21T07:00:24.277Z · error · lesson · 10017 · Error: اختبار سجل الأخطاء |     at b.onclick (eval at evaluate (:290:30), <anonymous>:1:99)انسخ السجلامسح السجل",
+    "toast": "اختبار سجل الأخطاء"
+   }
+  }
+ ]
+}

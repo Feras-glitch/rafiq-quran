@@ -1,0 +1,60 @@
+{
+ "flow": "awsi_auto",
+ "results": [
+  {
+   "check": "an ayah with no timing opens with a proposal: every word has its bounds, nothing saved yet, «لم يُحفظ بعد»",
+   "ok": true,
+   "detail": [
+    "ٱللَّهُ|7.54–8.78 −٠٫٠٥+٠٫٠٥استمع",
+    "ٱلصَّمَدُ|8.93–10.18 −٠٫٠٥+٠٫٠٥استمع"
+   ]
+  },
+  {
+   "check": "on the test audio the proposed starts fall at the sound (within 80 ms)",
+   "ok": true,
+   "detail": {
+    "starts": [
+     7540,
+     8930
+    ],
+    "expected": [
+     7539,
+     8936
+    ]
+   }
+  },
+  {
+   "check": "«شاهد الأضواء» plays the proposal over the words",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "check": "the proposal is not saved without the listening confirmation",
+   "ok": true,
+   "detail": "راجع حدود الكلمات بالاستماع ثم أكد المراجعة."
+  },
+  {
+   "check": "corrected (+50 ms) and confirmed: saved as the adults timing; «الآية ٣ ←» is offered",
+   "ok": true,
+   "detail": {
+    "origin": "adult-manual",
+    "s1": 8981,
+    "next": "الآية ٣ ←"
+   }
+  },
+  {
+   "check": "the next ayah opens with its own proposal",
+   "ok": true,
+   "detail": {
+    "title": "ورشة العوسي · سورة الإخلاص · آية ٣",
+    "rows": 4,
+    "note": "اقتراح آلي (نفَس واحد): شاهد الأضواء، وصحّح بالأزرار أو أعد الضغط، ثم أكّد. لم يُحفظ بعد."
+   }
+  },
+  {
+   "check": "a saved ayah opens with its saved timing, not a new proposal",
+   "ok": true,
+   "detail": "الاقتراح تقدير من الصوت وعدد الحروف، لا تعرّف على الكلمات: شاهد الأضواء، وصحّح ب"
+  }
+ ]
+}

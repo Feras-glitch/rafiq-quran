@@ -1,0 +1,18 @@
+{
+  "electronVersion": "v45.0.0",
+  "officialRelease": "https://github.com/electron/electron/releases/tag/v45.0.0",
+  "platforms": {
+    "linux-x64": {
+      "executableSha256": "b36c3ce9b423098a7854f4912f730b0654b41ae183818f887b8f1cd0a90725eb",
+      "runtimeArchiveSha256": "22f6a10bd3f7fef987ddbb379d3375ce664ad0c98a9a50f80c89f1718a0c3e3a"
+    },
+    "win32-x64": {
+      "executableSha256": "8e84549b05d27d444da2957653200d1e0ac287eff0fc5722b92835b9e0821a59",
+      "runtimeArchiveSha256": "ae53887a23bb640369c93dbd38c408a2af5c0deb86f2fa76c6c244cb444b7f47"
+    }
+  },
+  "appImageToolSha256": "95cbe7cce9717fce90c484e34052ee7c7f1d7635b33c12525b4776826a7d29b6",
+  "actualArchiveAssetsMatch": true,
+  "appVersion": "0.35-test",
+  "packagingNote": "Official runtime bytes recovered from checksum-verified 0.34 artifacts; shared app assets replaced with 0.35 source."
+}

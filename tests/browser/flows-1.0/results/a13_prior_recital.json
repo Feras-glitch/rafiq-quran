@@ -1,0 +1,82 @@
+{
+ "flow": "prior_recital",
+ "results": [
+  {
+   "check": "child home offers «سور أحفظها من قبل», with both juz",
+   "ok": true,
+   "detail": "أحفظها\nنثبّت ما تعلّمناه\nماذا أراجع اليوم؟\n\nلا توجد مراجعة مستحقة الآن. يمكنك مت"
+  },
+  {
+   "check": "the button opens a whole-surah recital from memory marked «prior»",
+   "ok": true,
+   "detail": {
+    "origin": "prior",
+    "purpose": "surah-recital",
+    "surah": "النبأ",
+    "quota": "surah"
+   }
+  },
+  {
+   "check": "the recital is saved as an ordinary recording with origin prior, and does not use the day's new memorization",
+   "ok": true,
+   "detail": {
+    "n": 1,
+    "id": "74898f11595068db922746643e5f11dc",
+    "surah": "النبأ",
+    "used": 0
+   }
+  },
+  {
+   "check": "before a judgement: shown as waiting, and today's new lesson in An-Naba is unchanged",
+   "ok": true,
+   "detail": {
+    "pending": true,
+    "lesson": false,
+    "known": "pending"
+   }
+  },
+  {
+   "check": "adult page: An-Naba known, and (owner decision 2 Nov) the lesson has moved on automatically",
+   "ok": true,
+   "detail": "«أحفظها من قبل»\n\nتسميع السورة كاملة من الحفظ. «سمّعها من حفظه»: تدخل المراجعة ويتخطاها الدرس الجديد، والشهادة إن اكتمل الحكم. «بمساعدة قليلة»: تدخل المراجعة قريبًا ويتخطاها الدرس، والشهادة بعد تسميع لاحق يُعتمد. «نعيدها غدًا»: تُحفظ في الدرس بالمقاطع، والتسجيل محفوظ.\n\nسورة النبأ · يحفظها\nلا توجد مرا"
+  },
+  {
+   "check": "«سمّعها من حفظه», then «صحيحة بلا أخطاء», of a recording she made alone: held provisionally with its recitation approved (build 11: the certificate waits for the direct recital), the surah in the review cycle, the new lesson skips it (moves on to the next surah)",
+   "ok": true,
+   "detail": {
+    "lesson": "الناس",
+    "auto": true,
+    "cert": [],
+    "cycle": 3,
+    "priorBtn": false,
+    "held": [
+     [
+      "provisional",
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "check": "«نعيدها غدًا»: not in the review cycle, the recording kept, the child may try again later",
+   "ok": true,
+   "detail": {
+    "status": "again",
+    "cycle": 0,
+    "retry": true,
+    "kept": true
+   }
+  },
+  {
+   "check": "«بمساعدة قليلة»: known, in review within three days, no certificate yet, offered again for the certificate",
+   "ok": true,
+   "detail": {
+    "status": "known",
+    "cycle": 2,
+    "soon": true,
+    "cert": false,
+    "label": "◐ سورة التكوير · تحفظها، سمّعها لتنال شهادتها"
+   }
+  }
+ ]
+}

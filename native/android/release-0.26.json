@@ -1,0 +1,41 @@
+{
+  "version": "0.26-test",
+  "versionCode": 26,
+  "productionReady": false,
+  "tests": {
+    "node": 294,
+    "python": 5,
+    "javaExport": 17,
+    "total": 316,
+    "browserRealAccountIndexedDB": 7
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 57,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 40,
+    "sourceAndFontAudit": true,
+    "accountChooserAndRegistrationForm": true,
+    "realHTTPSLoginInBrowser": false,
+    "physicalDeviceQA": false
+  },
+  "accounts": {
+    "storage": "separate learning database per account; explicit single legacy binding",
+    "role": "fixed family or teacher, child view within account",
+    "localEncryption": false,
+    "automaticRecovery": false,
+    "automaticLogin": false,
+    "accountLimit": 24,
+    "credentials": "PBKDF2-SHA256 600000; shared with adult gate; no plaintext password or persisted session",
+    "directory": "public name, optional rasterized JPEG avatar, role and DB mapping only",
+    "publicReciterAudio": "shared cache",
+    "switch": "close session and reload; unsaved teacher forms discarded after notice"
+  },
+  "awsiWordTiming": "No new matching verified word timing integrated",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.26-test.apk",
+    "bytes": 660021,
+    "sha256": "7c0b6427137ee6fce437ec1bf4381e8567970125889820a500e9c4ca94cffab0"
+  }
+}
