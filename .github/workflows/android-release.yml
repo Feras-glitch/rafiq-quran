@@ -8,7 +8,7 @@ name: android-release
 on:
   push:
     branches: [main]
-    paths: ['dist/**', 'native/android/**', 'scripts/build_android.py', '.github/workflows/android-release.yml']
+    paths: ['dist/**', 'native/android/**', 'native/desktop/**', 'scripts/build_android.py', 'scripts/package_windows.py', '.github/workflows/android-release.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -105,3 +105,22 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "APK ${{ steps.out.outputs.tag }} from $GITHUB_SHA"
           git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:apk-builds
+  windows:
+    # Build 31 (owner, 29 Nov 2026: the children start on Windows computers): the Windows package from the official, checksum-pinned
+    # Electron v45.0.0 zip (scripts/package_windows.py refuses any changed runtime file), added to the same release.
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package for Windows
+        run: |
+          set -e
+          curl -sSfL -o "$RUNNER_TEMP/electron.zip" https://github.com/electron/electron/releases/download/v45.0.0/electron-v45.0.0-win32-x64.zip
+          python3 scripts/package_windows.py --electron-zip "$RUNNER_TEMP/electron.zip" --output out
+      - name: Add to the release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e
+          B=$(tr -d '[:space:]' < native/android/BUILD); V=$(grep -o 'android:versionName="[^"]*"' native/android/AndroidManifest.xml | cut -d'"' -f2)
+          gh release upload "v$V-b$B" out/*.zip out/*.manifest.json --clobber

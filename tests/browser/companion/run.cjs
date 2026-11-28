@@ -149,6 +149,17 @@ const server = http.createServer((req, res) => {
   ok('بعد الجزء الأول: الجزء الثاني في اليوم نفسه، الأعلى ١–٢', part2.surah === 'الأعلى' && part2.from === 1 && part2.to === 2 && !part2.doneToday, part2);
   const part3 = await rec();
   ok('بعد الجزء الثاني: مقطع اليوم منجز', part3.surah === 'الأعلى' && part3.to === 2 && part3.doneToday, part3);
+  // the teacher repeats Sunday's passage on Monday: it starts again from its first part
+  const rep = await page.evaluate(async () => {
+    const S = window.__sim;
+    S.setNow(S.RealDate.parse('2026-12-07T09:00:00+02:00'));
+    window.__down = false; // back online after the offline check
+    window.__rows = [{ child: 'c3', day: '2026-12-07', page: 591, line_from: 7, line_to: 12 }, ...window.__rows];
+    await companionFetch(state.activeStudentId, true);
+    const a = plannedChildContext().assignment;
+    return { surah: a.surah, from: a.fromAyah, to: a.toAyah, doneToday: !!a.doneToday };
+  });
+  ok('مقطع أعادته المعلمة يوماً آخر يبدأ من جزئه الأول (الطارق ١٠–١٧)', rep.surah === 'الطارق' && rep.from === 10 && rep.to === 17 && !rep.doneToday, rep);
   // Thursday: no passage today → yesterday's, marked as the last one
   const thu = await page.evaluate(async () => {
     const S = window.__sim;

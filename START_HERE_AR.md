@@ -2,7 +2,7 @@
 
 مدخل قصير. التفاصيل في الملفات المشار إليها.
 
-- **الحالة:** الإصدار 1.0، البناء ٣٠ (`native/android/BUILD`). المصدر في `dist/` بلا خطوة بناء. الصورة العامة في [README.md](README.md).
+- **الحالة:** الإصدار 1.0، البناء ٣١ (`native/android/BUILD`). المصدر في `dist/` بلا خطوة بناء. الصورة العامة في [README.md](README.md).
 - **ما تغيّر ولماذا:** [CHANGELOG.md](CHANGELOG.md) سطرًا سطرًا، و[سجل 1.0](docs/RELEASE_1.0_AR.md) بالتفصيل، وأحدث قسم في أعلاه.
 - **ما فُحص:** [الفحوص](docs/QA_1.0_AR.md) و[جدول القبول](docs/ACCEPTANCE_1.0_AR.md) و[اختبار الهاتف](docs/PHONE_TEST_1.0_AR.md).
 - **آخر مراجعة مستقلة:** `tests/independent/1.0-cold-review-7b738c0/REVIEW_COMBINED_AR.md` (البناء 28)، وأصلحها البناء 29.
