@@ -1,0 +1,31 @@
+✔ N-R19-01: a teacher's signature on one recording does not carry over to a record whose sound was removed and whose content was changed (141.252458ms)
+✔ N-R19-01: the same with a signature made before build 20 (form 1), with either marker (14.573635ms)
+✔ N-R19-01, backup: the forged record does not pass a restore on a clean install (version 2), or arrives with its signature not counted (version 1) (294.518888ms)
+✔ N-R19-02: the confirmation says approved lessons of a surah whole in the mushaf are offered too, and no longer that approved recordings stay (44.180634ms)
+✔ N-R19-03: a confirmation in a window with an old copy does not remove the sound of a recording another window approved meanwhile (7.949155ms)
+✔ N-R19-03: nor while that window's judgement is saved but not yet in the family's registry (3.4066ms)
+✔ N-R20-01: a form-1 signature by a teacher not linked here, arriving during the preparation, keeps the sound it needs (7.54512ms)
+✔ N-R20-01, controls: the same from a linked teacher keeps the sound; a form-2 signature lets it go and stays valid (15.280059ms)
+✔ N-R21-01: the trust settings change while the removal reads the record: nothing is removed (9.570762ms)
+✔ N-R21-01: the trust settings change while the removal computes the authority: nothing is removed (8.74219ms)
+✔ N-R21-01: the trust settings change while the removal checks the signatures: nothing is removed (10.173418ms)
+✔ C20-01: form 2 is independently computed from canonical metadata and sound SHA256; every changed field loses the signature (132.558179ms)
+✔ C20-02: real signature cannot transfer between record IDs, or certify a forged surah after clean backup restore (118.986399ms)
+✔ C20-03: both backup orders and distinct form-2 pruning timestamps preserve the local sound choice (358.300362ms)
+✔ C20-04: late form-1 review aborts whole teacher pack on marker 2; marker 1 only waits; modern control passes (9.075152ms)
+✔ C20-05: marker-1 backup does not certify via legacy or modern signature after correct authority construction (177.469243ms)
+✔ F20-01: valid unpaired form-1 review arriving during preparation must not lose its only verifiable recording (13.215667ms)
+✔ C20-06: pre-existing unpaired legacy signature is preserved; newly arrived trusted legacy is preserved; modern signature survives (22.763061ms)
+✔ C21-01: signature arriving after the final snapshot but before prune transaction aborts the whole prune (156.902906ms)
+✔ C21-02: signature arriving during cryptographic checking aborts the whole prune (19.360911ms)
+✔ C21-03: stored security revision changed during checking, without refreshing this window, aborts (11.314297ms)
+✔ F21-01: broadcast reload of changed security during checking must not substitute a newer revision for the old eligibility snapshot (17.704105ms)
+✔ C21-04: security change plus reload at the transaction boundary is detected when expected was already captured (19.540596ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 978.02372

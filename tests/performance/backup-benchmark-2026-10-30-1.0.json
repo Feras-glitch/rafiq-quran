@@ -1,0 +1,563 @@
+{
+ "format": "rafiq-backup-benchmark-v1",
+ "date": "2026-10-30",
+ "machine": {
+  "cpus": 2,
+  "browser": "Playwright Chromium (headless)",
+  "os": "Linux-6.18.44-fc-v185-x86_64-with-glibc2.39"
+ },
+ "definition": "records × 1 MiB of base64 audio chars per record (1,048,576 chars = 786,432 audio bytes); \"96 MiB\" = 96 records. Encrypted account (vault) on both sides; second clean browser profile for restore.",
+ "metrics": {
+  "longestLongTaskMs": "PerformanceObserver longtask, max",
+  "longestFrameGapMs": "max gap between requestAnimationFrame callbacks",
+  "peakJsHeapMiB": "CDP Performance.getMetrics JSHeapUsedSize, max, 100 ms samples",
+  "rendererRssBaseMiB": "renderer VmRSS at phase start",
+  "peakRendererRssMiB": "renderer VmRSS max, 50 ms samples (/proc)",
+  "peakBrowserTreeRssMiB": "sum of VmRSS of the whole browser process tree, max"
+ },
+ "runs": [
+  {
+   "version": "0.46",
+   "records": 64,
+   "run": 1,
+   "seeded": 64,
+   "audioBase64Chars": 67110272,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 18.62,
+     "longestLongTaskMs": 418,
+     "longestFrameGapMs": 4916,
+     "timerExcessMs": 4925,
+     "peakJsHeapMiB": 242.7,
+     "rendererRssBaseMiB": 248.9,
+     "peakRendererRssMiB": 1000.9,
+     "peakBrowserTreeRssMiB": 1302.5,
+     "detail": {
+      "fileBytes": 89502160
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 11.53,
+     "longestLongTaskMs": 7911,
+     "longestFrameGapMs": 7900,
+     "timerExcessMs": 7914,
+     "peakJsHeapMiB": 702.7,
+     "rendererRssBaseMiB": 157.2,
+     "peakRendererRssMiB": 1136.8,
+     "peakBrowserTreeRssMiB": 1433.1,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 6.06,
+     "longestLongTaskMs": 4442,
+     "longestFrameGapMs": 4433,
+     "timerExcessMs": 4719,
+     "peakJsHeapMiB": 169.7,
+     "rendererRssBaseMiB": 633.3,
+     "peakRendererRssMiB": 670.5,
+     "peakBrowserTreeRssMiB": 967.8,
+     "detail": {
+      "restored": 64,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "0.46",
+   "records": 64,
+   "run": 2,
+   "seeded": 64,
+   "audioBase64Chars": 67110272,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 19.47,
+     "longestLongTaskMs": 448,
+     "longestFrameGapMs": 5133,
+     "timerExcessMs": 5142,
+     "peakJsHeapMiB": 242.7,
+     "rendererRssBaseMiB": 250.1,
+     "peakRendererRssMiB": 965.8,
+     "peakBrowserTreeRssMiB": 1268.1,
+     "detail": {
+      "fileBytes": 89502160
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 12.44,
+     "longestLongTaskMs": 8553,
+     "longestFrameGapMs": 8533,
+     "timerExcessMs": 8540,
+     "peakJsHeapMiB": 734.1,
+     "rendererRssBaseMiB": 160.2,
+     "peakRendererRssMiB": 1138.3,
+     "peakBrowserTreeRssMiB": 1434.5,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 7.08,
+     "longestLongTaskMs": 5442,
+     "longestFrameGapMs": 5416,
+     "timerExcessMs": 5819,
+     "peakJsHeapMiB": 169.2,
+     "rendererRssBaseMiB": 633.7,
+     "peakRendererRssMiB": 679.1,
+     "peakBrowserTreeRssMiB": 979.6,
+     "detail": {
+      "restored": 64,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "0.46",
+   "records": 64,
+   "run": 3,
+   "seeded": 64,
+   "audioBase64Chars": 67110272,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 19.33,
+     "longestLongTaskMs": 459,
+     "longestFrameGapMs": 5366,
+     "timerExcessMs": 5354,
+     "peakJsHeapMiB": 217.3,
+     "rendererRssBaseMiB": 250.4,
+     "peakRendererRssMiB": 1087.5,
+     "peakBrowserTreeRssMiB": 1387.5,
+     "detail": {
+      "fileBytes": 89502160
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 11.95,
+     "longestLongTaskMs": 8243,
+     "longestFrameGapMs": 8233,
+     "timerExcessMs": 8246,
+     "peakJsHeapMiB": 733.0,
+     "rendererRssBaseMiB": 156.8,
+     "peakRendererRssMiB": 1136.8,
+     "peakBrowserTreeRssMiB": 1433.6,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 6.73,
+     "longestLongTaskMs": 5286,
+     "longestFrameGapMs": 5266,
+     "timerExcessMs": 5574,
+     "peakJsHeapMiB": 173.6,
+     "rendererRssBaseMiB": 633.0,
+     "peakRendererRssMiB": 671.4,
+     "peakBrowserTreeRssMiB": 969.4,
+     "detail": {
+      "restored": 64,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "1.0",
+   "records": 64,
+   "run": 1,
+   "seeded": 64,
+   "audioBase64Chars": 67110272,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 9.14,
+     "longestLongTaskMs": 0,
+     "longestFrameGapMs": 50,
+     "timerExcessMs": 39,
+     "peakJsHeapMiB": 46.2,
+     "rendererRssBaseMiB": 233.1,
+     "peakRendererRssMiB": 342.6,
+     "peakBrowserTreeRssMiB": 639.6,
+     "detail": {
+      "fileBytes": 89507814
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 8.84,
+     "longestLongTaskMs": 121,
+     "longestFrameGapMs": 117,
+     "timerExcessMs": 119,
+     "peakJsHeapMiB": 38.3,
+     "rendererRssBaseMiB": 149.6,
+     "peakRendererRssMiB": 220.4,
+     "peakBrowserTreeRssMiB": 519.5,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 5.07,
+     "longestLongTaskMs": 77,
+     "longestFrameGapMs": 67,
+     "timerExcessMs": 67,
+     "peakJsHeapMiB": 38.0,
+     "rendererRssBaseMiB": 163.0,
+     "peakRendererRssMiB": 240.2,
+     "peakBrowserTreeRssMiB": 600.0,
+     "detail": {
+      "restored": 64,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "1.0",
+   "records": 64,
+   "run": 2,
+   "seeded": 64,
+   "audioBase64Chars": 67110272,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 9.21,
+     "longestLongTaskMs": 0,
+     "longestFrameGapMs": 50,
+     "timerExcessMs": 50,
+     "peakJsHeapMiB": 50.9,
+     "rendererRssBaseMiB": 233.8,
+     "peakRendererRssMiB": 342.1,
+     "peakBrowserTreeRssMiB": 638.1,
+     "detail": {
+      "fileBytes": 89507814
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 8.64,
+     "longestLongTaskMs": 120,
+     "longestFrameGapMs": 117,
+     "timerExcessMs": 133,
+     "peakJsHeapMiB": 38.3,
+     "rendererRssBaseMiB": 148.6,
+     "peakRendererRssMiB": 216.4,
+     "peakBrowserTreeRssMiB": 516.7,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 5.17,
+     "longestLongTaskMs": 92,
+     "longestFrameGapMs": 67,
+     "timerExcessMs": 81,
+     "peakJsHeapMiB": 42.1,
+     "rendererRssBaseMiB": 187.0,
+     "peakRendererRssMiB": 248.7,
+     "peakBrowserTreeRssMiB": 597.0,
+     "detail": {
+      "restored": 64,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "1.0",
+   "records": 64,
+   "run": 3,
+   "seeded": 64,
+   "audioBase64Chars": 67110272,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 9.06,
+     "longestLongTaskMs": 0,
+     "longestFrameGapMs": 50,
+     "timerExcessMs": 46,
+     "peakJsHeapMiB": 51.0,
+     "rendererRssBaseMiB": 231.4,
+     "peakRendererRssMiB": 334.8,
+     "peakBrowserTreeRssMiB": 630.9,
+     "detail": {
+      "fileBytes": 89507814
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 8.21,
+     "longestLongTaskMs": 119,
+     "longestFrameGapMs": 117,
+     "timerExcessMs": 108,
+     "peakJsHeapMiB": 38.3,
+     "rendererRssBaseMiB": 149.6,
+     "peakRendererRssMiB": 225.9,
+     "peakBrowserTreeRssMiB": 524.6,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 5.22,
+     "longestLongTaskMs": 72,
+     "longestFrameGapMs": 67,
+     "timerExcessMs": 76,
+     "peakJsHeapMiB": 38.1,
+     "rendererRssBaseMiB": 162.5,
+     "peakRendererRssMiB": 237.4,
+     "peakBrowserTreeRssMiB": 605.7,
+     "detail": {
+      "restored": 64,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "1.0",
+   "records": 96,
+   "run": 1,
+   "seeded": 96,
+   "audioBase64Chars": 100665408,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 12.44,
+     "longestLongTaskMs": 0,
+     "longestFrameGapMs": 50,
+     "timerExcessMs": 35,
+     "peakJsHeapMiB": 63.1,
+     "rendererRssBaseMiB": 257.9,
+     "peakRendererRssMiB": 346.4,
+     "peakBrowserTreeRssMiB": 644.0,
+     "detail": {
+      "fileBytes": 134261350
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 11.52,
+     "longestLongTaskMs": 111,
+     "longestFrameGapMs": 100,
+     "timerExcessMs": 108,
+     "peakJsHeapMiB": 38.3,
+     "rendererRssBaseMiB": 150.6,
+     "peakRendererRssMiB": 224.0,
+     "peakBrowserTreeRssMiB": 524.0,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 7.57,
+     "longestLongTaskMs": 79,
+     "longestFrameGapMs": 67,
+     "timerExcessMs": 69,
+     "peakJsHeapMiB": 40.8,
+     "rendererRssBaseMiB": 162.0,
+     "peakRendererRssMiB": 229.2,
+     "peakBrowserTreeRssMiB": 648.2,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "1.0",
+   "records": 96,
+   "run": 2,
+   "seeded": 96,
+   "audioBase64Chars": 100665408,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 12.0,
+     "longestLongTaskMs": 0,
+     "longestFrameGapMs": 50,
+     "timerExcessMs": 56,
+     "peakJsHeapMiB": 41.2,
+     "rendererRssBaseMiB": 230.1,
+     "peakRendererRssMiB": 336.3,
+     "peakBrowserTreeRssMiB": 634.8,
+     "detail": {
+      "fileBytes": 134261350
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 11.38,
+     "longestLongTaskMs": 116,
+     "longestFrameGapMs": 100,
+     "timerExcessMs": 110,
+     "peakJsHeapMiB": 42.0,
+     "rendererRssBaseMiB": 150.0,
+     "peakRendererRssMiB": 247.8,
+     "peakBrowserTreeRssMiB": 545.1,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 7.28,
+     "longestLongTaskMs": 95,
+     "longestFrameGapMs": 83,
+     "timerExcessMs": 84,
+     "peakJsHeapMiB": 40.8,
+     "rendererRssBaseMiB": 190.1,
+     "peakRendererRssMiB": 238.3,
+     "peakBrowserTreeRssMiB": 648.9,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "1.0",
+   "records": 96,
+   "run": 3,
+   "seeded": 96,
+   "audioBase64Chars": 100665408,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 12.76,
+     "longestLongTaskMs": 0,
+     "longestFrameGapMs": 50,
+     "timerExcessMs": 33,
+     "peakJsHeapMiB": 58.5,
+     "rendererRssBaseMiB": 260.3,
+     "peakRendererRssMiB": 334.4,
+     "peakBrowserTreeRssMiB": 632.9,
+     "detail": {
+      "fileBytes": 134261350
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 11.55,
+     "longestLongTaskMs": 115,
+     "longestFrameGapMs": 100,
+     "timerExcessMs": 112,
+     "peakJsHeapMiB": 40.0,
+     "rendererRssBaseMiB": 150.0,
+     "peakRendererRssMiB": 232.6,
+     "peakBrowserTreeRssMiB": 530.7,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 7.64,
+     "longestLongTaskMs": 88,
+     "longestFrameGapMs": 83,
+     "timerExcessMs": 74,
+     "peakJsHeapMiB": 38.1,
+     "rendererRssBaseMiB": 160.0,
+     "peakRendererRssMiB": 229.1,
+     "peakBrowserTreeRssMiB": 635.3,
+     "detail": {
+      "restored": 96,
+      "error": ""
+     }
+    }
+   ]
+  },
+  {
+   "version": "0.46",
+   "records": 96,
+   "run": 1,
+   "seeded": 96,
+   "audioBase64Chars": 100665408,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 23.8,
+     "longestLongTaskMs": 675,
+     "longestFrameGapMs": 7166,
+     "timerExcessMs": 7183,
+     "peakJsHeapMiB": 291.6,
+     "rendererRssBaseMiB": 252.1,
+     "peakRendererRssMiB": 1377.5,
+     "peakBrowserTreeRssMiB": 1678.6,
+     "detail": {
+      "error": "الحزمة تتجاوز ٩٦ ميغابايت. اختر النسخة المجزأة الكبيرة أو عددًا أقل من التسجيلات."
+     }
+    }
+   ]
+  },
+  {
+   "version": "1.0",
+   "records": 192,
+   "run": 1,
+   "seeded": 192,
+   "audioBase64Chars": 201330816,
+   "phases": [
+    {
+     "phase": "export",
+     "seconds": 24.19,
+     "longestLongTaskMs": 79,
+     "longestFrameGapMs": 83,
+     "timerExcessMs": 93,
+     "peakJsHeapMiB": 53.0,
+     "rendererRssBaseMiB": 234.4,
+     "peakRendererRssMiB": 336.3,
+     "peakBrowserTreeRssMiB": 637.7,
+     "detail": {
+      "fileBytes": 268522057
+     }
+    },
+    {
+     "phase": "read-preview",
+     "seconds": 23.09,
+     "longestLongTaskMs": 139,
+     "longestFrameGapMs": 133,
+     "timerExcessMs": 127,
+     "peakJsHeapMiB": 38.4,
+     "rendererRssBaseMiB": 150.0,
+     "peakRendererRssMiB": 235.0,
+     "peakBrowserTreeRssMiB": 533.0,
+     "detail": {
+      "error": ""
+     }
+    },
+    {
+     "phase": "commit",
+     "seconds": 13.87,
+     "longestLongTaskMs": 90,
+     "longestFrameGapMs": 83,
+     "timerExcessMs": 69,
+     "peakJsHeapMiB": 40.8,
+     "rendererRssBaseMiB": 192.0,
+     "peakRendererRssMiB": 242.1,
+     "peakBrowserTreeRssMiB": 777.3,
+     "detail": {
+      "restored": 192,
+      "error": ""
+     }
+    }
+   ]
+  }
+ ]
+}

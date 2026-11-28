@@ -1,0 +1,14 @@
+{
+ "flow": "upgrade_orphan",
+ "results": [
+  {
+   "check": "N45-01: reopening moves orphan records to quarantine, and the streamed backup builds without them",
+   "ok": true,
+   "detail": {
+    "left": 0,
+    "q": 2,
+    "events": 0
+   }
+  }
+ ]
+}

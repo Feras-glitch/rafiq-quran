@@ -1,0 +1,33 @@
+{
+  "version": "0.20-test",
+  "versionCode": 20,
+  "productionReady": false,
+  "tests": {
+    "node": 202,
+    "python": 5,
+    "total": 207
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 47,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 30,
+    "sourceAndFontAudit": true,
+    "browserThreeChildReciterNames": true,
+    "browserEditionAndHighlightControls": true,
+    "browserAymanFallbackPlayback": true,
+    "browserBothRequiredFilesDownloaded": true,
+    "browserCachedMixedRangeCompleted": true,
+    "browserMixedAudioExportLinkCreated": true,
+    "browserDownloadCompleted": false,
+    "physicalDeviceQA": false
+  },
+  "reciterUI": "Three child-facing reciter families, edition choices in details, original source IDs and offline keys retained",
+  "aymanFallback": "75:40 uses EveryAyah Ayman64 without word timing; both required files downloaded/exported when selected; mixed rqaudio v2 imports with per-file source and MIME validation",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.20-test.apk",
+    "bytes": 626534,
+    "sha256": "6fb3bbda8be5c0cfc028790a56ba1674b6cd22f3759a3a61de18a97a59aafbe6"
+  }
+}

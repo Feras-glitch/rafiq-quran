@@ -1,0 +1,107 @@
+# Build 30 (owner decision, 29 Nov 2026): the signed APK is built here, with a permanent key made once in GitHub.
+# The key: the repository secret ANDROID_KEY_PASSPHRASE (set by the owner in Settings; it never passes through any chat).
+#   The first build with it makes a 4096-bit key and keeps it encrypted with the secret in native/android/keystore.p12.enc;
+#   every later build signs with that key, so each APK installs over the one before. The key is safe only as long as the secret is long:
+#   a secret shorter than 32 characters stops the build. Without the secret nothing is built.
+# Output: a GitHub release per build and the branch apk-builds (rafiq-quran.apk is always the latest).
+name: android-release
+on:
+  push:
+    branches: [main]
+    paths: ['dist/**', 'native/android/**', 'scripts/build_android.py', '.github/workflows/android-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: android-release, cancel-in-progress: false }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      KEY_PASSPHRASE: ${{ secrets.ANDROID_KEY_PASSPHRASE }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Tests first (UTC and Cairo)
+        run: |
+          node --test tests/*.test.cjs
+          TZ=Africa/Cairo node --test tests/*.test.cjs
+      - name: SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+      - name: Signing key
+        id: key
+        run: |
+          set -e
+          if [ -z "$KEY_PASSPHRASE" ]; then
+            echo "::error::No ANDROID_KEY_PASSPHRASE secret: add it in Settings → Secrets and variables → Actions, then run again."
+            exit 1
+          fi
+          if [ "${#KEY_PASSPHRASE}" -lt 32 ]; then
+            echo "::error::ANDROID_KEY_PASSPHRASE is shorter than 32 characters (${#KEY_PASSPHRASE}). Use a long random text (e.g. 40 characters from a password manager) and run again."
+            exit 1
+          fi
+          KS="$RUNNER_TEMP/release.p12"
+          if [ -f native/android/keystore.p12.enc ]; then
+            openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in native/android/keystore.p12.enc -out "$KS" -pass env:KEY_PASSPHRASE
+          else
+            keytool -genkeypair -storetype PKCS12 -keystore "$KS" -alias rafiq -keyalg RSA -keysize 4096 -validity 36500 \
+              -storepass:env KEY_PASSPHRASE -keypass:env KEY_PASSPHRASE -dname "CN=Rafiq Quran, O=Feras, C=EG"
+            openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -in "$KS" -out native/android/keystore.p12.enc -pass env:KEY_PASSPHRASE
+            echo "new=1" >> "$GITHUB_OUTPUT"
+          fi
+          echo "ks=$KS" >> "$GITHUB_OUTPUT"
+      - name: Build and sign
+        run: |
+          set -e
+          SDK="$ANDROID_HOME"; BT="$(ls -d "$SDK"/build-tools/35.* | sort -V | tail -1)"
+          LAY="$RUNNER_TEMP/rq-sdk"; mkdir -p "$LAY/platform" "$LAY/build"
+          ln -sfn "$SDK/platforms/android-35" "$LAY/platform/android-35"
+          ln -sfn "$BT" "$LAY/build/android-15"
+          ECJ="$RUNNER_TEMP/ecj.jar"; curl -sSfL -o "$ECJ" https://repo1.maven.org/maven2/org/eclipse/jdt/ecj/3.33.0/ecj-3.33.0.jar
+          python3 scripts/build_android.py --sdk-root "$LAY" --ecj "$ECJ" --keystore "${{ steps.key.outputs.ks }}" --alias rafiq --pass-env KEY_PASSPHRASE --output "$RUNNER_TEMP/rafiq-quran.apk" | tee "$RUNNER_TEMP/verify.txt"
+      - name: Remove the decrypted key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.p12"
+      - name: Keep the encrypted key (first build only)
+        if: steps.key.outputs.new == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add native/android/keystore.p12.enc
+          git commit -m "Android: the permanent signing key, encrypted with the repository secret [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Files
+        id: out
+        run: |
+          set -e
+          B=$(tr -d '[:space:]' < native/android/BUILD); V=$(grep -o 'android:versionName="[^"]*"' native/android/AndroidManifest.xml | cut -d'"' -f2)
+          mkdir -p out && cp "$RUNNER_TEMP/rafiq-quran.apk" out/rafiq-quran.apk && cp out/rafiq-quran.apk "out/rafiq-quran-$V-b$B.apk"
+          (cd out && sha256sum *.apk > SHA256SUMS.txt); cp "$RUNNER_TEMP/verify.txt" out/signature.txt
+          echo "tag=v$V-b$B" >> "$GITHUB_OUTPUT"; echo "name=$V (build $B)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: { name: 'rafiq-quran-${{ steps.out.outputs.tag }}', path: out/ }
+      - name: Release
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ steps.out.outputs.tag }}', NAME: '${{ steps.out.outputs.name }}' }
+        run: |
+          set -e
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "رفيق القرآن $NAME" --target "$GITHUB_SHA" \
+            --notes "ثبّت rafiq-quran.apk. التحديث يُثبَّت فوق التطبيق وتبقى البيانات. لا تلغِ التثبيت قبل التحديث: إلغاء التثبيت يمحو بيانات الجهاز."
+          gh release upload "$TAG" out/*.apk out/SHA256SUMS.txt --clobber
+          gh release edit "$TAG" --latest
+      - name: Branch apk-builds (download through git)
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          set -e
+          rm -rf /tmp/apkb && mkdir -p /tmp/apkb && cp out/* /tmp/apkb/ && cd /tmp/apkb
+          git init -q -b apk-builds
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "APK ${{ steps.out.outputs.tag }} from $GITHUB_SHA"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:apk-builds

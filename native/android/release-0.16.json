@@ -1,0 +1,28 @@
+{
+  "version": "0.16-test",
+  "versionCode": 16,
+  "productionReady": false,
+  "tests": {
+    "node": 172,
+    "python": 5,
+    "total": 177
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "sourceAndFontAudit": true,
+    "standaloneSyntax": true,
+    "browserManualEditorSave": true,
+    "browserReloadSavedTimingPlayback": true,
+    "browserTimingImportAndReopen": true,
+    "browserExportLinkCreated": true,
+    "browserDownloadCompleted": false,
+    "physicalDeviceQA": false
+  },
+  "manualTiming": "Optional adult-authored sidecars; student/event/audio binding; no automatic speech recognition, no learning-event mutation, separate transfer from ordinary backup",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.16-test.apk",
+    "bytes": 556270,
+    "sha256": "0c9e01c813b2cc52a5b9a7e2bc35bc9c8375c16d405cb28a73cc467d2aaf5ad7"
+  }
+}

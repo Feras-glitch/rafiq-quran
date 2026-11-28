@@ -1,0 +1,24 @@
+{
+  "version": "0.14-test",
+  "versionCode": 14,
+  "productionReady": false,
+  "tests": {
+    "node": 146,
+    "python": 5,
+    "total": 151
+  },
+  "checks": {
+    "sourceAndFontAudit": true,
+    "apkAssetsMatch": true,
+    "standaloneSyntax": true,
+    "browserActivityWorkflow": true,
+    "physicalDeviceQA": false
+  },
+  "activity": "Optional whole-verse sequence practice; no recorded mastery or review scheduling changes",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.14-test.apk",
+    "bytes": 482004,
+    "sha256": "238ed4f114c6851b83fb1e472ac955d6a72630f8e650be9e4909b6c4af072007"
+  }
+}

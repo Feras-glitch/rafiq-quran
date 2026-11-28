@@ -1,0 +1,10 @@
+
+/native/android/build/
+*.keystore
+*.p12
+*.jks
+
+__pycache__/
+*.pyc
+
+.openai/

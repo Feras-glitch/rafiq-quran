@@ -1,0 +1,43 @@
+{
+  "root": "/workspace/scratch/f98e046021cd/nov",
+  "results": [
+    {
+      "name": "R2-01 forecast transition recent -> cycle",
+      "pass": true
+    },
+    {
+      "name": "R2-02 partial review must not conceal oversized obstruction",
+      "pass": true
+    },
+    {
+      "name": "R2-03 again future manual date must not enter cycle early",
+      "pass": true
+    },
+    {
+      "name": "C01 loan preserves cycle at real budgets",
+      "pass": true,
+      "details": {
+        "cases": 20
+      }
+    },
+    {
+      "name": "C02 exhausted daily budget is not a stall",
+      "pass": true,
+      "details": {
+        "lines": 15,
+        "budget": 15,
+        "parts": 2
+      }
+    },
+    {
+      "name": "C03 day policy in Cairo UTC and Los_Angeles",
+      "pass": true
+    },
+    {
+      "name": "C04 trusted signed teacher again preserves actionable date and parts",
+      "pass": true
+    }
+  ],
+  "passed": 7,
+  "failed": 0
+}

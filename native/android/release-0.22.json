@@ -1,0 +1,42 @@
+{
+  "version": "0.22-test",
+  "versionCode": 22,
+  "productionReady": false,
+  "tests": {
+    "node": 222,
+    "python": 5,
+    "javaExport": 17,
+    "total": 244,
+    "browserRealIndexedDB": 12
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 50,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 33,
+    "sourceAndFontAudit": true,
+    "exactAudioMigration": true,
+    "zeroHistoricalEventWritesForSettings": true,
+    "concurrentConnectionAppend": true,
+    "atomicBackupFailureRollback": true,
+    "signedReviewAfterMigration": true,
+    "failedMigrationRetainsV1": true,
+    "physicalDeviceQA": false,
+    "androidDocumentPickerVerified": false
+  },
+  "storage": {
+    "indexedDBVersion": 2,
+    "historicalEvents": "append-only separate rows",
+    "settings": "metadata and event ID manifest",
+    "migration": "atomic upgrade from v1; abort preserves original",
+    "memoryLimit": "reads still load historical audio in memory",
+    "downgradeLimit": "0.21 cannot open an upgraded v2 database"
+  },
+  "awsiWordTiming": "No new matching verified word timing integrated",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.22-test.apk",
+    "bytes": 634944,
+    "sha256": "4b8d88fdc5c9a5a6abb124309554188ecefbdec6f5561d3f45dc83f5f681f460"
+  }
+}

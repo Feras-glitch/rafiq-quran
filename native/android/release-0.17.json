@@ -1,0 +1,40 @@
+{
+  "version": "0.17-test",
+  "versionCode": 17,
+  "productionReady": false,
+  "tests": {
+    "node": 180,
+    "python": 5,
+    "total": 185
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "sourceAndFontAudit": true,
+    "standaloneSyntax": true,
+    "browserAwsiSelectedRangePlayback": true,
+    "browserAymanPlayback": true,
+    "browserAymanCachedPlayback": true,
+    "browserAymanVisibleWordHighlight": true,
+    "physicalDeviceQA": false
+  },
+  "awsi": {
+    "ayahRanges": 995,
+    "wordTiming": false
+  },
+  "aymanAlternate": {
+    "ayahRanges": 994,
+    "wordVerses": 829,
+    "wordExcluded": 165,
+    "unavailable": [
+      "75:40"
+    ],
+    "automaticTimingsHumanReviewed": false,
+    "rightsReviewBeforePublicRelease": true
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.17-test.apk",
+    "bytes": 618205,
+    "sha256": "e53385b58af476865252609b9466b41d0b41fa14cdbe8356d7a627ad70e10606"
+  }
+}

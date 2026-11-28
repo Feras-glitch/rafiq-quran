@@ -1,0 +1,197 @@
+{
+ "flow": "b9",
+ "results": [
+  {
+   "check": "«سمّعها من حفظه» alone keeps the recording out of the voice mushaf; with «صحيحة بلا أخطاء» it enters, marked «الأهل» (it never entered in a family account before build 9)",
+   "ok": true,
+   "detail": {
+    "before": 0,
+    "after": [
+     [
+      1,
+      6,
+      "family",
+      ""
+     ]
+    ],
+    "tiers": {
+     "signed": 0,
+     "mujaz": 0,
+     "teacher": 0,
+     "family": 6
+    }
+   }
+  },
+  {
+   "check": "adults home → «أسمعه الآن»: the list offers the whole-surah recital that waits, today's lesson, and the surahs he may know from before",
+   "ok": true,
+   "detail": {
+    "phase": "idle",
+    "opts": [
+     "recital:114",
+     "lesson",
+     "unit:juz:29",
+     "unit:hizb:57"
+    ]
+   }
+  },
+  {
+   "check": "«أبدأ التسجيل»: the microphone records while the adult sees the text; «انتهى التسميع» saves it as his cold whole-surah recital and opens the judgement at once",
+   "ok": true,
+   "detail": {
+    "phase": "judge",
+    "active": true,
+    "words": 26,
+    "banner": true,
+    "n": 2,
+    "purpose": "surah-recital",
+    "ev": "cold-recall",
+    "box": true
+   }
+  },
+  {
+   "check": "«ملف معلم أو شيخ جديد» asks for the name (no judgement without it) and the rank",
+   "ok": true,
+   "detail": {
+    "toast": "اكتب اسم من سمعه، أو اختر «بلا اسم».",
+    "r": false
+   }
+  },
+  {
+   "check": "the judgement names who heard: «حكم الشيخ أحمد (مجاز) (أدخله الأهل)»; next time he is in the list",
+   "ok": true,
+   "detail": {
+    "heardBy": {
+     "name": "الشيخ أحمد",
+     "rank": "mujaz"
+    },
+    "who": "حكم الشيخ أحمد (مجاز) (أدخله الأهل): ✓ سمّعها من حفظه · التلاوة: صحيحة بلا أخطاء · يمكنك تحديثه",
+    "sel": "الشيخ أحمد (مجاز)"
+   }
+  },
+  {
+   "check": "recited from memory and judged correct: «دخل هذا التسجيل مصحف زيد بصوته», and the sheikh's approval is the one heard for the same ayat",
+   "ok": true,
+   "detail": {
+    "voice": "♪ دخل هذا التسجيل مصحف زيد بصوته. اعتمده: الشيخ أحمد (مجاز) · كما أدخلته الأسرة.",
+    "nas": [
+     [
+      1,
+      6,
+      "mujaz",
+      "الشيخ أحمد"
+     ]
+    ],
+    "tiers": {
+     "signed": 0,
+     "mujaz": 6,
+     "teacher": 0,
+     "family": 0
+    }
+   }
+  },
+  {
+   "check": "«مصحفي بصوتي»: «سورة واحدة اعتمدها شيخ أو معلم مجاز» (build 13: the mushaf is of surahs), and the recording says «اعتمده: الشيخ أحمد (مجاز) · كما أدخلته الأسرة»",
+   "ok": true,
+   "detail": {
+    "tiers": "سورة واحدة اعتمدها شيخ أو معلم مجاز",
+    "track": "اعتمده: الشيخ أحمد (مجاز) · كما أدخلته الأسرة",
+    "cls": "voice-approval tier-mujaz",
+    "surah": "الناس ✓",
+    "others": 2
+   }
+  },
+  {
+   "check": "the family-approved recording plays (it stopped at «لم تتطابق بصمة التسجيل مع اعتماد المعلم» before)",
+   "ok": true,
+   "detail": {
+    "status": "تستمع إلى تسجيلك المعتمد. أوقفه متى شئت.",
+    "src": "data:audio/"
+   }
+  },
+  {
+   "check": "«احفظه ملفًا صوتيًا»: an ordinary audio file of the recording, byte for byte, named by surah and ayat",
+   "ok": true,
+   "detail": {
+    "name": "rafiq-voice-114-001-006-20261020.webm",
+    "size": 24541,
+    "type": "audio/webm",
+    "want": 24541
+   }
+  },
+  {
+   "check": "a take stopped any other way (the screen, another sound) is not saved as a recital: it stays «محاولة مسجّلة لم تُعتمد»",
+   "ok": true,
+   "detail": {
+    "phase": "idle",
+    "n": 2,
+    "draft": true,
+    "note": "لـفرح محاولة مسجّلة لم تُعتمد: سورة الفلق · السورة كاملة. تسجيل جديد يحلّ محلها.\n\nأحكم على المحاولة المسجّلة"
+   }
+  },
+  {
+   "check": "«أحكم على المحاولة المسجّلة» → judged by the family itself: Al-Falaq enters marked «الأهل»; the sheikh was offered first, since he judged last",
+   "ok": true,
+   "detail": {
+    "pre": "الشيخ أحمد (مجاز)",
+    "falaq": [
+     [
+      1,
+      5,
+      "family",
+      ""
+     ]
+    ],
+    "tiers": {
+     "signed": 0,
+     "mujaz": 6,
+     "teacher": 0,
+     "family": 5
+    }
+   }
+  },
+  {
+   "check": "«المعتمد من معلم أو شيخ مجاز فقط»: Al-Falaq has nothing yet and says so; An-Nas keeps the sheikh's recording; the count names both ranks",
+   "ok": true,
+   "detail": {
+    "tracks": 0,
+    "nas": 1,
+    "tiers": "سورة واحدة اعتمدها شيخ أو معلم مجاز · سورة واحدة اعتمدها الأهل"
+   }
+  },
+  {
+   "check": "«ألغِ هذا التسجيل»: nothing is kept, the microphone is closed",
+   "ok": true,
+   "detail": {
+    "phase": "idle",
+    "n": 3,
+    "draft": false,
+    "active": false,
+    "toast": "أُلغي التسجيل. لم يُحفظ شيء."
+   }
+  },
+  {
+   "check": "the certificate of An-Nas carries the two stamps: «الحفظ: سرد مباشر أمام الشيخ أحمد (مجاز)» and «التلاوة: اعتمده: الشيخ أحمد (مجاز) · كما أدخلته الأسرة» (build 11)",
+   "ok": true,
+   "detail": "ام\nزيد\n\nأتمّ حفظ\n\nسورة الناس\n\nقُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ\n\n٦ آيات · سردها كاملة من حفظه · ٢٠ أكتوبر ٢٠٢٦\n\nبارك الله فيك، وجعل القرآن ربيع قلبك.\n\nالحفظ: سرد مباشر أمام الشيخ أحمد (مجاز) · ٢٠ أكتوبر\nالتلاوة: اعتمده: الشيخ أحمد (مجاز) · كما أدخلته الأسرة · ٢٠ أكتوبر\n· شهادة تشجيعية، ليست إجازة قرآنية"
+  },
+  {
+   "check": "the child cannot open the live page; in his voice mushaf he sees «اعتمده: الشيخ أحمد (مجاز)» and no export",
+   "ok": true,
+   "detail": {
+    "live": false,
+    "nav": [
+     "#home",
+     "#lesson",
+     "#follow",
+     "#activities",
+     "#voiceMushaf",
+     "#witness"
+    ],
+    "approval": "اعتمده: الشيخ أحمد (مجاز)",
+    "exp": 0,
+    "tracks": 1
+   }
+  }
+ ]
+}

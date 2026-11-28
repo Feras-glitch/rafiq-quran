@@ -1,0 +1,44 @@
+{
+  "version": "0.28-test",
+  "versionCode": 28,
+  "productionReady": false,
+  "tests": {
+    "node": 325,
+    "python": 5,
+    "javaExport": 17,
+    "total": 347,
+    "browserRealIndexedDB": 17
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 60,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 43,
+    "sourceAndFontAudit": true,
+    "protectedFamilyAndTeacherAppBootstrapInNode": true,
+    "staleStartupStampRejected": true,
+    "changedStartupPolicyRejected": true,
+    "cachedAppendNoHistoricalValueReads": true,
+    "forgedOrCrossDatabaseCacheRejected": true,
+    "immutableWriteResult": true,
+    "privateAudioMarkupContainsNoAudioBytes": true,
+    "browserWavReadyWithoutError": true,
+    "browserAudioSourcesInitially": 0,
+    "browserAudioSourcesOnDemand": 1,
+    "browserAudioSourcesAfterStop": 0,
+    "physicalDeviceQA": false,
+    "realAuthenticatedBrowserLogin": false
+  },
+  "limitations": {
+    "startupFullEventAudioInMemory": true,
+    "restoreFullEventAudioInMemory": true,
+    "localRecordingEncryption": false,
+    "recoveryPolicyDecisionPending": true
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.28-test.apk",
+    "bytes": 668425,
+    "sha256": "60361ecb949fd69fa570af056f9798770d68bbb1aa870425c124942d211b36d6"
+  }
+}

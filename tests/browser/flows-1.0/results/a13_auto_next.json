@@ -1,0 +1,51 @@
+{
+ "flow": "auto_next",
+ "results": [
+  {
+   "check": "with no assignment the lesson starts at An-Nas (auto)",
+   "ok": true,
+   "detail": {
+    "surah": "الناس",
+    "id": "auto:114",
+    "auto": true
+   }
+  },
+  {
+   "check": "after An-Nas is recorded whole, «أبدأ سورة الفلق» is offered the same day",
+   "ok": true,
+   "detail": "✦ أبدأ سورة الفلق ←"
+  },
+  {
+   "check": "the next lesson is Al-Falaq from its first ayah",
+   "ok": true,
+   "detail": {
+    "surah": "الفلق",
+    "id": "auto:113",
+    "from": 1
+   }
+  },
+  {
+   "check": "Al-Falaq judged «سمّعها من حفظه» → the lesson moves on to Al-Ikhlas",
+   "ok": true,
+   "detail": {
+    "surah": "الإخلاص",
+    "id": "auto:112",
+    "auto": true
+   }
+  },
+  {
+   "check": "the adult page names the automatic task and that their own assignment comes first",
+   "ok": true,
+   "detail": "التكليف الحالي: سورة الإخلاص، انتقل إليها التطبيق تلقائيًا بعد إتمام ما قبلها (عمّ من الناس صعودًا، ثم تبارك بترتيب المص"
+  },
+  {
+   "check": "a teacher assignment takes precedence over the automatic task",
+   "ok": true,
+   "detail": {
+    "surah": "الملك",
+    "id": "c08ce77a35404a0c8625763326fa1cee",
+    "auto": false
+   }
+  }
+ ]
+}

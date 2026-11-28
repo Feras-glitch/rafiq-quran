@@ -1,0 +1,134 @@
+{
+ "flow": "batch1",
+ "results": [
+  {
+   "check": "first run of a family account: «من سيحفظ معنا؟» asks for the children instead of «طالب جديد»",
+   "ok": true,
+   "detail": {
+    "setup": true,
+    "rows": 3,
+    "students": [
+     "طالب جديد"
+    ]
+   }
+  },
+  {
+   "check": "three children saved with their ages; the first keeps the first profile; the setup card is gone",
+   "ok": true,
+   "detail": [
+    [
+     "سلمى",
+     10
+    ],
+    [
+     "زيد",
+     8
+    ],
+    [
+     "ماجد",
+     6
+    ]
+   ]
+  },
+  {
+   "check": "no developer content: no level in the header, no pseudonym warning, «عن التطبيق وحسابي» instead of «خطة المشروع»",
+   "ok": true,
+   "detail": "سلمى"
+  },
+  {
+   "check": "the students page shows names and ages, no level and no hexadecimal id",
+   "ok": true,
+   "detail": "ملفات الطلاب\nملف مستقل لكل طفل مع معرّف ثابت ينتقل معه بين الأجهزة\nالإصدار ١٫٠\nإضافة طالب\nاسم مستعار للطالب\nالعمر\nشهر الميلاد (اختياري)\nإضافة ملف الطالب\nطلاب هذا الجهاز\n♧\nسلمى\n١٠ سنوات · يختار صورته ع"
+  },
+  {
+   "check": "adults home: «من ينتظر أن أسمعه؟», nothing waiting yet",
+   "ok": true,
+   "detail": "من ينتظر أن أسمعه؟\n\n🎙 أسمعه الآن: تسميع مباشر يسمّع أمامك والتطبيق يسجّل، ثم تحكم فورًا.\n\nلا تسجيلات تنتظر الآن. ما يسجّله الأطفال يظهر هنا.\n\nسلمى · لا شيء ينتظر"
+  },
+  {
+   "check": "the child home is about two screens (it was 3.3): the lesson first, the rest under «المزيد» (closed)",
+   "ok": true,
+   "detail": {
+    "h": 1718,
+    "more": true,
+    "open": false,
+    "chooserVisible": false,
+    "start": true,
+    "vh": 844
+   }
+  },
+  {
+   "check": "«المزيد» opens the chooser, the earlier surahs and the Awsi activity",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "every mushaf line of the portion is on one row at phone width, all in one type size not below 17px, nothing cut off",
+   "ok": true,
+   "detail": [
+    {
+     "rows": 1,
+     "font": 21,
+     "over": false
+    },
+    {
+     "rows": 1,
+     "font": 21,
+     "over": false
+    },
+    {
+     "rows": 1,
+     "font": 21,
+     "over": false
+    },
+    {
+     "rows": 1,
+     "font": 21,
+     "over": false
+    }
+   ]
+  },
+  {
+   "check": "activities on An-Nas (too joined to order): opens a working activity, not «أقصر من أن يُرتَّب»",
+   "ok": true,
+   "detail": "تدريب اختياري · على مهلك\nستارة الكلمات\nأختار نشاطًا آخر\n\nسورة الناس\n\nاقرأ المقطع أولًا، ثم اختر ما يناسبك من الإخفاء.\n\nأرى المقطع\nإخفاء قليل\nإخفاء أكثر\nأجرّب من"
+  },
+  {
+   "check": "after the child records: his recording waits on the adults home with listen and the three family buttons",
+   "ok": true,
+   "detail": {
+    "text": "من ينتظر أن أسمعه؟\n\n🎙 أسمعه الآن: تسميع مباشر يسمّع أمامك والتطبيق يسجّل، ثم تحكم فورًا.\n\nسلمى · تسجيل واحد ينتظر\n\nسورة الناس · الآيات ١–٦ · الثلاثاء، ٢٠ أكتوبر\n\n▶ أستمع إلى التسجيل\n\nهل سُمع؟ سجّل الحكم (بلا توقيع؛ يُحتسب في حساب الأسرة هذا فقط):\n\nمن سمعه؟\nملف معلم أو شيخ جديد…\nالمعلمة أو الشيخ (بلا اسم)\nأنا (الأهل)\nعلّم الكلمات التي تعثر فيها\n✓ سمّعها من حفظه\n◐ بمساعدة قليلة\n↻ نعيدها غدًا",
+    "items": 1,
+    "judge": 3,
+    "play": 1
+   }
+  },
+  {
+   "check": "«أستمع إلى التسجيل» loads the recording in place",
+   "ok": true,
+   "detail": {
+    "src": true,
+    "hidden": false
+   }
+  },
+  {
+   "check": "one tap judges it («سمّعها من حفظه»): nothing waits any more",
+   "ok": true,
+   "detail": {
+    "items": 0,
+    "text": "من ينتظر أن أسمعه؟\n\n🎙 أسمعه الآن: تسميع مباشر يسمّع أمامك والتطبيق يسجّل، ثم تحكم فورًا.\n\nلا تسجيلات تنتظر الآن. ما يسجّله الأطفال يظهر هنا.\n\nسلمى · لا شيء ينتظر",
+    "rev": [
+     [
+      "family",
+      "by-heart"
+     ]
+    ]
+   }
+  },
+  {
+   "check": "plan days are written in Arabic, not as ISO dates",
+   "ok": true,
+   "detail": "اليوم\tالمقاطع المقترحة\tالسطور\nالثلاثاء، ٢٠ أكتوبر\tلا يوجد توزيع من القائمة الحالية\t٠\nالأربعاء، ٢١ أكتوبر\tالناس · ما حفظت"
+  }
+ ]
+}

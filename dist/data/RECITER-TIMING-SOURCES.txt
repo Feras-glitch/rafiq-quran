@@ -1,0 +1,36 @@
+Experimental reciter timings — test version, not a recitation assessment.
+
+Abdulrahman Al-Awsi: original, unmodified MP3Quran surah files at
+https://cdn.mp3quran.net/audio/abdulrahman-oosi/r1/
+Ayah boundaries: MP3Quran API v3, read 225, fetched 2026-10-21.
+https://www.mp3quran.net/ar/api
+https://www.mp3quran.net/api/v3/ayat_timing?surah=112&read=225
+Derived metadata contains only ayah number/start/end, file compatibility MD5,
+byte length and ffprobe duration; no page images or polygons copied.
+All 995 ayahs in surahs 67–114 pass structural and duration checks.
+There are no Awsi word timings in this release. Not all boundaries were heard.
+
+Ayman Suwaid: separate experimental Muallim edition; it is NOT the existing
+EveryAyah Ayman_Sowaid_64kbps edition. Never share timing or cache across them.
+Dataset publisher: zaibihassan / Quranic-Recitation-Data on Hugging Face.
+https://huggingface.co/datasets/zaibihassan/Quranic-Recitation-Data
+Pinned revision: 2b942537e5781ab3319a53e2171a61958c9d640f
+Path: Ayman Suwaid (Muallim)/Full Surah/{sss}/{sss}.opus and .json
+Metadata pipeline asr_v15.0, automatic estimates; confidence values are NOT
+proof of correctness. 994 ayah ranges pass checks. 75:40 exceeds actual Opus
+duration and is unavailable in this edition. Since 0.36 the whole of surah 75 plays
+from ordinary Ayman (one voice per surah); since 0.43 its audio packages carry those files.
+829 ayahs have compatible word counts/order/normalized text. Other 165 ayahs
+play without word highlighting. Original Quran text is not changed.
+Timings are not human verified. Clip boundaries add at most 100 ms of silence,
+limited by neighboring words. File MD5 is only compatibility, not authentication.
+Audio is downloaded on demand, not bundled or re-encoded by this application.
+
+Licensing: the dataset's README lists Apache-2.0, but DATA_LICENSE.md separately
+states that the publisher does not own audio/timestamp metadata, credits original
+sources (QUL, Quranicaudio, Quran.com), limits collection use to educational and
+non-commercial purposes and asks reusers to verify rights. Do not represent it
+as independently licensed commercial reciter audio. Rights/provenance and
+specialist auditory review remain release blockers before public/commercial use.
+https://huggingface.co/datasets/zaibihassan/Quranic-Recitation-Data/blob/2b942537e5781ab3319a53e2171a61958c9d640f/DATA_LICENSE.md
+Hashes/exclusions: reciter-segment-audit.json. Build: scripts/build_reciter_segments.py.

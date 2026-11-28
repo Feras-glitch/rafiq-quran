@@ -1,0 +1,40 @@
+Own findings on the code, written 2026-11-27 BEFORE opening any earlier review, QA, acceptance or release document
+(only START_HERE_AR.md, README.md, native/*/README, releases/android/README_AR.md and tests/browser/flows-1.0/README_AR.md had been read, as entry documents).
+
+ORIENTATION
+- 62 files at top level, 61 of them .md + one 431 KB html; README.md is a reverse changelog ending in "Prototype 0.9" text; START_HERE is 13 lines and points to a 217 KB release log and to a document that is not in the repo (claude/rafiq-review-1.0.md).
+- No "how to run" in START_HERE; README's run section is from 0.9 (says 44 tests; there are 751).
+- native/android/README.md says "test edition 0.4 ... No camera, notifications" while the manifest asks CAMERA, POST_NOTIFICATIONS, RECEIVE_BOOT_COMPLETED. native/desktop/README says 0.35. releases/android/README says 0.46 is the newest while the 1.0 apk sits beside it.
+RUN
+- dist serves and loads (61 requests, 1.52 MB, 58 js files, entry screen in 0.37 s; 0.85 s at 4x CPU throttle); service worker caches 126 files.
+- node --test: 751 pass / 0 fail under UTC (70.5 s) and Cairo (67.5 s). Two files take 31 s of that (PBKDF2).
+- prettier --check dist/*.js passes; pin_shell --check passes; no ESLint/type check; CSS/HTML/Java/tests not formatted (style.css max line 8,292 chars, Java max > 1,500).
+- python tests: unittest discover = 6 tests + 1 import error (tests/test_package_windows.py calls sys.exit at import).
+- Browser flows: not runnable as stored (absolute scratch paths, missing clip.mp3, env var for repo, mkbase.py crashes on CSP, prerequisite files made by other flows/gen.cjs). After patching paths they run.
+ARCHITECTURE
+- 61 js files, 23,9xx lines, 784 top-level bindings shared between 58 classic <script> tags (order matters), 255 typeof-guards for cross-file globals.
+- "-core" modules are UMD, pure, testable in Node (good); UI files are global scripts with html template strings (lines up to 4,376 chars), full re-render: render() -> #main.innerHTML -> 20 bind*() calls; 126 render() call sites.
+- app.js 2,792 lines / 160 top-level names; bind() 375 lines; validateEvent 263 lines / 212 branches; 65 functions > 100 lines.
+- Comments: 687, about half carry history tags (269 "build N", 155 finding IDs of 68 kinds, 86 "owner decision"). They do explain why, but the IDs need the 217 KB log.
+- Dead code is low (3 unreferenced top-level names) but leftover editions: build_standalone.py + RQEmbedded* hooks (file: is refused at boot), build_desktop.py/build_appimage.py (0.35), savePackage legacy bridge, backup-core older format.
+- Duplicates: base64 x5, hex x6, PBKDF2 derivation x5, canonical JSON x2, UMD header x~28.
+- 99 silent catches.
+SECURITY
+- Vault: AES-256-GCM per row, AAD binds account/key/role/store/row key; data key wrapped by password (PBKDF2-SHA256 600k) and by recovery secret; header authenticated. Sound.
+- Exchange/backup files use PBKDF2 210k (weaker than the local vault although these files travel); iteration count is hard-pinned on read.
+- Adults' PIN 4-6 digits: lock against children only; delay is wall-clock (clock forward clears it) - demonstrated; max delay 300 s.
+- normalizeCode turns O into 0 then strips 0 (harmless but wrong).
+- Row rollback inside the vault is not detected (no row version in AAD) - low.
+- Output escaping: HTML injected into student name/assignment note via the storage API (data layer accepts < >) was shown as text on all 17 pages in adult and child views; no CSP violations. script-src 'self'.
+- CSP in index.html/Electron allows connect-src/media-src https: (any host); the Android header narrows to 4 hosts.
+- Android bridge: 28 @JavascriptInterface methods, all bounded/validated; only local origin gets the main frame; allowBackup=false; cleartext off; SSL errors cancelled. A() can be null (NPE) in a few methods. setAllowContentAccess(true) unnecessary.
+- Signing: release APK is signed with alias rafiq-test and the public password "android"; key file outside repo. Losing it = no update in place.
+TESTS
+- 92 files / 3,811 lines / 682 KB (avg 179 chars a line, max 1,639): unreadable one-liners. 751 tests, ~3,250 assertion statements, 55,747 assertion calls at run time.
+- Source-text checks: 289 assert.match on source + ~390 includes/test on source at run time, in 32 of 92 files; 153 decl()/between() cuts of functions out of UI files to run them in vm with fake DOM.
+- Test files named after builds (build7..build28, audit-043, a18-r2, review-b5): organised by history, not by feature.
+BUILD
+- Version lives in 8 places (manifest x2, BUILD, index.html footer x2, sw.js CACHE, app.js APP_BUILD + badge, desktop package.json, README heading); a test checks them. sw.js still answers OFFLINE_READY with version '0.37-test'.
+- Released 1.0 APK (10.0 MB; 9.1 MB of it page fonts) matches dist byte for byte (126 files); Windows manifest hashes match dist. Windows zip 168 MB needs a 0.35 package that is not in the repo.
+- 13.7 MB of APKs + 3.7 MB sqlite + 1.4 MB text + screenshots kept in the repo. .gitignore lacks __pycache__ / node_modules.
+- CI: node tests x2 TZ, prettier, pins. No python tests, no browser flows, emulator job only on a side branch and "|| true".

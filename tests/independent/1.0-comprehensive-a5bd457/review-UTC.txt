@@ -1,0 +1,94 @@
+✔ C20-01: form 2 is independently computed from canonical metadata and sound SHA256; every changed field loses the signature (759.961131ms)
+✔ C20-02: real signature cannot transfer between record IDs, or certify a forged surah after clean backup restore (648.84172ms)
+✔ C20-03: both backup orders and distinct form-2 pruning timestamps preserve the local sound choice (1657.865112ms)
+✔ C20-04: late form-1 review aborts whole teacher pack on marker 2; marker 1 only waits; modern control passes (88.795369ms)
+✔ C20-05: marker-1 backup does not certify via legacy or modern signature after correct authority construction (798.260449ms)
+✔ F20-01: valid unpaired form-1 review arriving during preparation must not lose its only verifiable recording (107.895138ms)
+✔ C20-06: pre-existing unpaired legacy signature is preserved; newly arrived trusted legacy is preserved; modern signature survives (145.565303ms)
+✔ C21-01: signature arriving after the final snapshot but before prune transaction aborts the whole prune (577.810489ms)
+✔ C21-02: signature arriving during cryptographic checking aborts the whole prune (135.801829ms)
+✔ C21-03: stored security revision changed during checking, without refreshing this window, aborts (80.167314ms)
+✔ F21-01: broadcast reload of changed security during checking must not substitute a newer revision for the old eligibility snapshot (95.503621ms)
+✔ C21-04: security change plus reload at the transaction boundary is detected when expected was already captured (89.901972ms)
+✔ C22-01: a newer pairing loaded immediately before revision capture is used to recompute eligibility (860.610529ms)
+✔ C22-02: newer security reloaded during the family-registry read cancels everything (22.83803ms)
+✔ C22-03: reloading unchanged security at the same revision is harmless; authorized pruning still works (27.817775ms)
+✔ C22-04: production saveSecurity increments revisions and refuses a stale competing write (9.12413ms)
+✔ C23-01: all 64 valid mixed teacher mark triples: only an explicit 1 or 2 is refusal (626.074392ms)
+✔ C23-02: local midnight and end-of-day at 6/7/29/30 days, with and without mushaf (659.266867ms)
+✔ C23-03: repeated and detached buttons cannot skip a turn after redraw (28.900083ms)
+✔ C23-04: stop, hash navigation, and real switchStudent each invalidate delayed clicks (41.192674ms)
+✔ C23-05: cancellation while the spoken cue is pending never creates a wait or playback later (27.974971ms)
+✔ C23-06: stopping saves ayah start for the original child; restart does not revive the old button (33.158212ms)
+✔ C23-07: redraw without the talqin phase cancels; no stale click resumes (10.792514ms)
+✔ C23-08: normal mode remains timed and cue completion is token guarded (43.605695ms)
+✔ child render routes adult links to home (105.826195ms)
+✖ N-B26-03 full render of same lesson and child preserves the pending turn (5.623727ms)
+✔ leaving lesson clears pending turn (13.640796ms)
+✖ N-B26-01 failed page font must replace encoded glyph with the Arabic source (44.369341ms)
+✖ N-B26-02 corrupt mapping with two swapped valid page glyphs must be rejected (193.65501ms)
+✔ page layout, each cmap and each declared font digest (867.426387ms)
+✔ all retained word texts and positions match the independent word database (153.81347ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 28
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5034.362804
+
+✖ failing tests:
+
+test at tests/independent/comprehensive-a5bd457.cjs:14:1
+✖ N-B26-03 full render of same lesson and child preserves the pending turn (5.623727ms)
+  AssertionError [ERR_ASSERTION]: render → stopAllMedia → stopRecitation cleared the pending turn
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/repo/tests/independent/comprehensive-a5bd457.cjs:14:164)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/independent/mushaf-a5bd457.cjs:3:1
+✖ N-B26-01 failed page font must replace encoded glyph with the Arabic source (44.369341ms)
+  AssertionError [ERR_ASSERTION]: text left in the visible span after the page font failed
+  
+  'ﱁ' !== 'تَبَٰرَكَ'
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/repo/tests/independent/mushaf-a5bd457.cjs:7:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'ﱁ',
+    expected: 'تَبَٰرَكَ',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at tests/independent/mushaf-a5bd457.cjs:9:1
+✖ N-B26-02 corrupt mapping with two swapped valid page glyphs must be rejected (193.65501ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 'ﱂ'
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/repo/tests/independent/mushaf-a5bd457.cjs:11:139)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ﱂ',
+    expected: 'ﱂ',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

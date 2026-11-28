@@ -1,0 +1,83 @@
+{
+  "root": "/workspace/scratch/f98e046021cd/nov",
+  "results": [
+    {
+      "name": "C01: pending -> again -> known, then same-record revocation",
+      "pass": true
+    },
+    {
+      "name": "C02: later separate again does not revoke known",
+      "pass": true
+    },
+    {
+      "name": "C03: rejected / strict unsigned judgements do not establish known",
+      "pass": true
+    },
+    {
+      "name": "C04: actual ECDSA teacher judgement overrides newer family judgement",
+      "pass": true
+    },
+    {
+      "name": "C05: little-help never certifies under normal judgement",
+      "pass": true
+    },
+    {
+      "name": "C06: known manual long recital yields valid A08 recording targets without prior/purpose",
+      "pass": true
+    },
+    {
+      "name": "F01: explicit manual date on again prior recital remains actionable",
+      "pass": true
+    },
+    {
+      "name": "F02: first review tomorrow is available despite recent cap",
+      "pass": true
+    },
+    {
+      "name": "F03: no unlimited extra new work while due review is blocked with unused daily budget",
+      "pass": true
+    },
+    {
+      "name": "F04: missing studyDay at local 00:30 must not trigger same-day automatic review",
+      "pass": true
+    },
+    {
+      "name": "F05: ordinary review done today must reappear in future forecast when actually due",
+      "pass": true
+    },
+    {
+      "name": "C07: unknown origin and non-whole ayah bounds rejected; corrupt word bounds rejected by full validator",
+      "pass": true,
+      "details": "validateEvent alone is structural; validateStudy rejects incomplete words"
+    },
+    {
+      "name": "C08: minimum quota is recalculated for age and stored lower quota",
+      "pass": true
+    },
+    {
+      "name": "C09: child access cannot change age; stored low quota is harmless after effectiveQuota",
+      "pass": true
+    },
+    {
+      "name": "C10: new day resets allowance; missing mushaf blocks extra but permits first by stated policy",
+      "pass": true
+    },
+    {
+      "name": "C11: real encrypted backup stream, clean restore and merge, preserves prior + family authority",
+      "pass": true,
+      "details": {
+        "encryptedBytes": 5695
+      }
+    },
+    {
+      "name": "C12: actual plannedChildContext skips known, preserves pending/again, recalculates age",
+      "pass": true
+    },
+    {
+      "name": "C13: actual light-day handler rejects child before touching storage",
+      "pass": true
+    }
+  ],
+  "passed": 18,
+  "failed": 0
+}

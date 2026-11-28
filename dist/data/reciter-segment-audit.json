@@ -1,0 +1,869 @@
+{
+  "aymanRevision": "2b942537e5781ab3319a53e2171a61958c9d640f",
+  "aymanSource": "https://huggingface.co/datasets/zaibihassan/Quranic-Recitation-Data",
+  "aymanMachinePipeline": "asr_v15.0",
+  "aymanWordVerses": 829,
+  "aymanExcludedWordVerses": [
+    [
+      "67:1",
+      "word-text-or-count"
+    ],
+    [
+      "67:2",
+      "word-text-or-count"
+    ],
+    [
+      "67:3",
+      "word-text-or-count"
+    ],
+    [
+      "67:7",
+      "word-text-or-count"
+    ],
+    [
+      "67:8",
+      "word-text-or-count"
+    ],
+    [
+      "67:9",
+      "word-text-or-count"
+    ],
+    [
+      "67:10",
+      "word-text-or-count"
+    ],
+    [
+      "67:15",
+      "word-text-or-count"
+    ],
+    [
+      "67:16",
+      "word-text-or-count"
+    ],
+    [
+      "67:17",
+      "word-text-or-count"
+    ],
+    [
+      "67:19",
+      "word-text-or-count"
+    ],
+    [
+      "67:20",
+      "word-text-or-count"
+    ],
+    [
+      "67:21",
+      "word-text-or-count"
+    ],
+    [
+      "67:22",
+      "word-text-or-count"
+    ],
+    [
+      "67:23",
+      "word-text-or-count"
+    ],
+    [
+      "67:24",
+      "word-text-or-count"
+    ],
+    [
+      "67:27",
+      "word-text-or-count"
+    ],
+    [
+      "67:28",
+      "word-text-or-count"
+    ],
+    [
+      "67:29",
+      "word-text-or-count"
+    ],
+    [
+      "68:44",
+      "word-text-or-count"
+    ],
+    [
+      "68:45",
+      "word-text-or-count"
+    ],
+    [
+      "69:11",
+      "word-text-or-count"
+    ],
+    [
+      "69:13",
+      "word-text-or-count"
+    ],
+    [
+      "69:16",
+      "word-text-or-count"
+    ],
+    [
+      "69:19",
+      "word-text-or-count"
+    ],
+    [
+      "69:20",
+      "word-text-or-count"
+    ],
+    [
+      "69:21",
+      "word-text-or-count"
+    ],
+    [
+      "69:22",
+      "word-text-or-count"
+    ],
+    [
+      "69:24",
+      "word-text-or-count"
+    ],
+    [
+      "69:25",
+      "word-text-or-count"
+    ],
+    [
+      "69:28",
+      "word-text-or-count"
+    ],
+    [
+      "69:29",
+      "word-text-or-count"
+    ],
+    [
+      "69:32",
+      "word-text-or-count"
+    ],
+    [
+      "70:3",
+      "word-text-or-count"
+    ],
+    [
+      "70:4",
+      "word-text-or-count"
+    ],
+    [
+      "70:11",
+      "word-text-or-count"
+    ],
+    [
+      "70:13",
+      "word-text-or-count"
+    ],
+    [
+      "70:14",
+      "word-text-or-count"
+    ],
+    [
+      "70:24",
+      "word-text-or-count"
+    ],
+    [
+      "70:35",
+      "word-text-or-count"
+    ],
+    [
+      "70:42",
+      "word-text-or-count"
+    ],
+    [
+      "70:44",
+      "word-text-or-count"
+    ],
+    [
+      "71:2",
+      "word-text-or-count"
+    ],
+    [
+      "71:5",
+      "word-text-or-count"
+    ],
+    [
+      "71:6",
+      "word-text-or-count"
+    ],
+    [
+      "71:7",
+      "word-text-or-count"
+    ],
+    [
+      "71:8",
+      "word-text-or-count"
+    ],
+    [
+      "71:9",
+      "word-text-or-count"
+    ],
+    [
+      "71:21",
+      "word-text-or-count"
+    ],
+    [
+      "71:28",
+      "word-text-or-count"
+    ],
+    [
+      "72:1",
+      "word-text-or-count"
+    ],
+    [
+      "72:2",
+      "word-text-or-count"
+    ],
+    [
+      "72:10",
+      "word-text-or-count"
+    ],
+    [
+      "72:12",
+      "word-text-or-count"
+    ],
+    [
+      "72:20",
+      "word-text-or-count"
+    ],
+    [
+      "72:21",
+      "word-text-or-count"
+    ],
+    [
+      "72:22",
+      "word-text-or-count"
+    ],
+    [
+      "72:25",
+      "word-text-or-count"
+    ],
+    [
+      "72:28",
+      "word-text-or-count"
+    ],
+    [
+      "73:5",
+      "word-text-or-count"
+    ],
+    [
+      "73:6",
+      "word-text-or-count"
+    ],
+    [
+      "73:7",
+      "word-text-or-count"
+    ],
+    [
+      "73:11",
+      "word-text-or-count"
+    ],
+    [
+      "73:20",
+      "word-text-or-count"
+    ],
+    [
+      "74:8",
+      "word-text-or-count"
+    ],
+    [
+      "74:11",
+      "word-text-or-count"
+    ],
+    [
+      "74:28",
+      "word-text-or-count"
+    ],
+    [
+      "74:31",
+      "word-text-or-count"
+    ],
+    [
+      "74:40",
+      "word-text-or-count"
+    ],
+    [
+      "74:42",
+      "word-text-or-count"
+    ],
+    [
+      "75:4",
+      "word-text-or-count"
+    ],
+    [
+      "75:26",
+      "word-text-or-count"
+    ],
+    [
+      "75:37",
+      "word-text-or-count"
+    ],
+    [
+      "75:40",
+      "invalid-timing-or-duration"
+    ],
+    [
+      "76:31",
+      "word-text-or-count"
+    ],
+    [
+      "77:12",
+      "word-text-or-count"
+    ],
+    [
+      "77:21",
+      "word-text-or-count"
+    ],
+    [
+      "77:27",
+      "word-text-or-count"
+    ],
+    [
+      "77:30",
+      "word-text-or-count"
+    ],
+    [
+      "77:31",
+      "word-text-or-count"
+    ],
+    [
+      "77:32",
+      "word-text-or-count"
+    ],
+    [
+      "77:41",
+      "word-text-or-count"
+    ],
+    [
+      "77:44",
+      "word-text-or-count"
+    ],
+    [
+      "77:50",
+      "word-text-or-count"
+    ],
+    [
+      "78:3",
+      "word-text-or-count"
+    ],
+    [
+      "78:18",
+      "word-text-or-count"
+    ],
+    [
+      "78:29",
+      "word-text-or-count"
+    ],
+    [
+      "78:40",
+      "word-text-or-count"
+    ],
+    [
+      "79:10",
+      "word-text-or-count"
+    ],
+    [
+      "79:13",
+      "word-text-or-count"
+    ],
+    [
+      "79:26",
+      "word-text-or-count"
+    ],
+    [
+      "79:39",
+      "word-text-or-count"
+    ],
+    [
+      "79:41",
+      "word-text-or-count"
+    ],
+    [
+      "80:13",
+      "word-text-or-count"
+    ],
+    [
+      "80:15",
+      "word-text-or-count"
+    ],
+    [
+      "80:18",
+      "word-text-or-count"
+    ],
+    [
+      "81:9",
+      "word-text-or-count"
+    ],
+    [
+      "81:20",
+      "word-text-or-count"
+    ],
+    [
+      "82:7",
+      "word-text-or-count"
+    ],
+    [
+      "82:8",
+      "word-text-or-count"
+    ],
+    [
+      "82:13",
+      "word-text-or-count"
+    ],
+    [
+      "82:14",
+      "word-text-or-count"
+    ],
+    [
+      "83:7",
+      "word-text-or-count"
+    ],
+    [
+      "83:17",
+      "word-text-or-count"
+    ],
+    [
+      "83:18",
+      "word-text-or-count"
+    ],
+    [
+      "83:22",
+      "word-text-or-count"
+    ],
+    [
+      "83:24",
+      "word-text-or-count"
+    ],
+    [
+      "83:26",
+      "word-text-or-count"
+    ],
+    [
+      "84:7",
+      "word-text-or-count"
+    ],
+    [
+      "84:10",
+      "word-text-or-count"
+    ],
+    [
+      "84:13",
+      "word-text-or-count"
+    ],
+    [
+      "85:9",
+      "word-text-or-count"
+    ],
+    [
+      "85:11",
+      "word-text-or-count"
+    ],
+    [
+      "85:19",
+      "word-text-or-count"
+    ],
+    [
+      "85:22",
+      "word-text-or-count"
+    ],
+    [
+      "87:2",
+      "word-text-or-count"
+    ],
+    [
+      "87:3",
+      "word-text-or-count"
+    ],
+    [
+      "87:4",
+      "word-text-or-count"
+    ],
+    [
+      "87:12",
+      "word-text-or-count"
+    ],
+    [
+      "87:18",
+      "word-text-or-count"
+    ],
+    [
+      "88:7",
+      "word-text-or-count"
+    ],
+    [
+      "88:10",
+      "word-text-or-count"
+    ],
+    [
+      "88:16",
+      "word-text-or-count"
+    ],
+    [
+      "89:5",
+      "word-text-or-count"
+    ],
+    [
+      "89:8",
+      "word-text-or-count"
+    ],
+    [
+      "89:10",
+      "word-text-or-count"
+    ],
+    [
+      "89:11",
+      "word-text-or-count"
+    ],
+    [
+      "89:15",
+      "word-text-or-count"
+    ],
+    [
+      "89:16",
+      "word-text-or-count"
+    ],
+    [
+      "89:23",
+      "word-text-or-count"
+    ],
+    [
+      "89:24",
+      "word-text-or-count"
+    ],
+    [
+      "89:28",
+      "word-text-or-count"
+    ],
+    [
+      "89:29",
+      "word-text-or-count"
+    ],
+    [
+      "89:30",
+      "word-text-or-count"
+    ],
+    [
+      "90:4",
+      "word-text-or-count"
+    ],
+    [
+      "90:14",
+      "word-text-or-count"
+    ],
+    [
+      "92:11",
+      "word-text-or-count"
+    ],
+    [
+      "92:16",
+      "word-text-or-count"
+    ],
+    [
+      "92:18",
+      "word-text-or-count"
+    ],
+    [
+      "94:3",
+      "word-text-or-count"
+    ],
+    [
+      "95:4",
+      "word-text-or-count"
+    ],
+    [
+      "96:1",
+      "word-text-or-count"
+    ],
+    [
+      "96:4",
+      "word-text-or-count"
+    ],
+    [
+      "96:9",
+      "word-text-or-count"
+    ],
+    [
+      "97:1",
+      "word-text-or-count"
+    ],
+    [
+      "97:5",
+      "word-text-or-count"
+    ],
+    [
+      "98:6",
+      "word-text-or-count"
+    ],
+    [
+      "98:8",
+      "word-text-or-count"
+    ],
+    [
+      "100:9",
+      "word-text-or-count"
+    ],
+    [
+      "100:10",
+      "word-text-or-count"
+    ],
+    [
+      "101:7",
+      "word-text-or-count"
+    ],
+    [
+      "103:2",
+      "word-text-or-count"
+    ],
+    [
+      "104:2",
+      "word-text-or-count"
+    ],
+    [
+      "104:4",
+      "word-text-or-count"
+    ],
+    [
+      "104:7",
+      "word-text-or-count"
+    ],
+    [
+      "104:9",
+      "word-text-or-count"
+    ],
+    [
+      "105:2",
+      "word-text-or-count"
+    ],
+    [
+      "106:4",
+      "word-text-or-count"
+    ],
+    [
+      "107:1",
+      "word-text-or-count"
+    ],
+    [
+      "107:2",
+      "word-text-or-count"
+    ],
+    [
+      "109:6",
+      "word-text-or-count"
+    ],
+    [
+      "110:2",
+      "word-text-or-count"
+    ],
+    [
+      "111:1",
+      "word-text-or-count"
+    ],
+    [
+      "111:5",
+      "word-text-or-count"
+    ],
+    [
+      "113:4",
+      "word-text-or-count"
+    ],
+    [
+      "114:5",
+      "word-text-or-count"
+    ]
+  ],
+  "aymanFiles": {
+    "67": {
+      "metadataSha256": "b1d10589e76a638b73409236134a90eacf1ac35624d87400930a50b104274a01",
+      "audioSha256": "ff93e6e482f02b7fde23615b879e72b2eda2040210a9b44b19439f7d513494cd"
+    },
+    "68": {
+      "metadataSha256": "bf82a39e1242ea24de533a263976cc26decd19fd8d9e711b6abca2431a65c2c6",
+      "audioSha256": "0cb8e7920919c3b6a900adb0ad433f037376821f419ec9ecc1a030dc3e52fd51"
+    },
+    "69": {
+      "metadataSha256": "ef561a94961c5505249cc3d3bdea927971b31e7ec449edd1810127c039c919a3",
+      "audioSha256": "ad3282d311289273837ac2959247d694435899925d3ecb290ff8d12ec8005f2b"
+    },
+    "70": {
+      "metadataSha256": "581a82a63bf01396805e7b22111b7aeec1f3fee794dab537b0c149df660928ef",
+      "audioSha256": "415dc6af2cc0dd88ec9f65d24ff8a0dd019cbb2e5181f35594f4324b8fe7c164"
+    },
+    "71": {
+      "metadataSha256": "c56ffb13d4c66a4418e63c3c3e25cd2383aa51482aa4bd402ccfd9793a7f196d",
+      "audioSha256": "08d990fb91af610144b01c9950fac36a3fe6ea2cd7c0a877a8055d92ead1b0df"
+    },
+    "72": {
+      "metadataSha256": "a41badcd345279bf2eb8423ccd0fde5daa41fc304280940b8708877e833651a7",
+      "audioSha256": "ae58002bd7c609240137b68855c14305087370216463a15c44e33fbf2b2c10a4"
+    },
+    "73": {
+      "metadataSha256": "533538a3f2008642326ae0d4d3d993bfd0437d8f9d64276a29394d35713524f1",
+      "audioSha256": "15d1cbda60ecd4d2f78f5c4fc9f965acd99ce57f8a05f08481f568fac5f06c01"
+    },
+    "74": {
+      "metadataSha256": "56ce768423442d0c103171eb2502b4a5668a9835b55d17c337180847d8e8ba5c",
+      "audioSha256": "e9dec29b450e3bd04a96f2e0aec32e563559034e9c37568af69b2b5bafe68a7f"
+    },
+    "75": {
+      "metadataSha256": "e9ba9bb0f71c238b09421f6c31fffb00766a27584e1db619628d037258ee6cd6",
+      "audioSha256": "f4d1d98ece696e04c49f567ed840f7a52884c81c7a0682e25f6af25b19c96072"
+    },
+    "76": {
+      "metadataSha256": "5379045da4d497e2406884e61c81e5e3977c33406a1d6628326f96d85546c7ff",
+      "audioSha256": "7561d0853f6061d04e1f89f53522c8c2cb9a90d8e2a100077ad48d85bb73fa5c"
+    },
+    "77": {
+      "metadataSha256": "fe119f8b39f24d51372703fd61d6e338fc88476d52d3c00d29fce2e8a182ba76",
+      "audioSha256": "03e188d5e581155f02c40936077f4030f2cca9dc7dfbed127e488b01be83ca98"
+    },
+    "78": {
+      "metadataSha256": "233a5939b677c572065f25e52c7a1b23d3ea06b7b1e9ee5117e7113332027e39",
+      "audioSha256": "f9c3c1a4430f0a21e84172406c15345a6b5acded3106ccc64c887d93b638b30e"
+    },
+    "79": {
+      "metadataSha256": "4c532858af7f6eac2319c83389d91d542a7d27fcd6b858382267bbde1fcbc0aa",
+      "audioSha256": "e99bb9ff624a2333621a9991f9753e76188a320c094f9db3d5b593f0e3992e96"
+    },
+    "80": {
+      "metadataSha256": "da6012c4a7f22c536f8563de72c566adee32f587430d127aebe8467712697817",
+      "audioSha256": "c402859a782d5a6d3872b7acd02ae00c840f43c88f1a1ed053f089bac3103fca"
+    },
+    "81": {
+      "metadataSha256": "774adaa444a79317f53452b32bc4b13fb9e10c088bc0db0018a761e2c2febd6d",
+      "audioSha256": "e4dbb3224b330264c924f813b0f36d19467b0db7210eb8cf075350c0803c9fda"
+    },
+    "82": {
+      "metadataSha256": "c2b7a7fd1b3fc59ce24b10956a0dc346c8552a8e3da538cdee6a7d61bdec211c",
+      "audioSha256": "2fd3c01b152c699f7fcb3f30cd857aa2920895f6ab58fe930e6cce4088f72cb8"
+    },
+    "83": {
+      "metadataSha256": "53269ef478c94bb226f4ab6500d72f6fbff1dc99ceb6f47a9492fbf2ca0c003e",
+      "audioSha256": "95b9abb031f3560c26b9a611d10d3afe0a77613e497451c104800bf331f6ab3b"
+    },
+    "84": {
+      "metadataSha256": "94aedae8f382384b940871d3f571a87c3dca767a082792c6046225a5be133728",
+      "audioSha256": "548e623a7cf2f7fba1c186759238e84168f15e4dc00f0a8f497a644fe87509f2"
+    },
+    "85": {
+      "metadataSha256": "1239027054a9a769f681745a63b6483b3ce0aab906a6fb58a328bea543bb6795",
+      "audioSha256": "c4cc86a4e2513b0890bb67b0b834f9c8b83064252218b74094b8626fc9632a75"
+    },
+    "86": {
+      "metadataSha256": "acc39b0478abab6f95a3dd747b4b6ca06f5e19ee77ed563a5c4711896d7e1bbf",
+      "audioSha256": "9d7ab865693154e313272d6492061de6169f479215ddf10bf659e4ba6e02536b"
+    },
+    "87": {
+      "metadataSha256": "4859df482b03e553c12f08782ecba06571141a7c7dcc07e9886facf6104bc813",
+      "audioSha256": "b80a41bd47b42e35e3e137199d2859109269e125f4459078e9b296a042f36650"
+    },
+    "88": {
+      "metadataSha256": "f17ff526b0ee868d263e646dc872258b54b97925fa6c952aad0ea62ce4d47785",
+      "audioSha256": "fc72cafde4e4a366e543dd1c801d6eaa6b73fc97f899404ca5b0a982affe32c2"
+    },
+    "89": {
+      "metadataSha256": "226eb9dfa5d792a702ef7f7366304ed763fdef010dfb8319c6e2fc43ee4d9cf7",
+      "audioSha256": "4a71b3c364844ef9fc2c067a204575199b12f2f34b78b1ee56c3de92b7611a21"
+    },
+    "90": {
+      "metadataSha256": "6815a0fbe7a52db0021873fbb08029738ae52c53e16ba954b190bb6b1397cdd8",
+      "audioSha256": "c54ee9d3796fc604ea455f1771e5bec5042caddcd7ae340ace8343df1986dcab"
+    },
+    "91": {
+      "metadataSha256": "31e20b07b85b3a5ce92194e96ea6edebc7e68212e5b964f71dfdce4ef33bd743",
+      "audioSha256": "f2095fbaa2d4dbe1b7259261047c30692ec6b6f1ce1a7901bc71caaa6b2d1816"
+    },
+    "92": {
+      "metadataSha256": "a9fabf5139eaf3cd992eac5aba05eff12d7bdaf03f18789d302d528ebc9ab578",
+      "audioSha256": "ff869fb68b4e3407a9d09d7317dd0f8ca3d613f552628cfd13a0b9c77c0ec00a"
+    },
+    "93": {
+      "metadataSha256": "aef7176a8b6dd59699dc8bc442786582519bbefd236d80a7e0312e24733277ee",
+      "audioSha256": "1faf368b0e238f7871afdd00c4a5d82dbd379416ffa5908a793dcb9bf43ef5d6"
+    },
+    "94": {
+      "metadataSha256": "0038e6324871e71c17956d1a769716a912805559a5b0336b2dad11915ddf5538",
+      "audioSha256": "be37e84fb9e77f7a9bb7c84cd7a24372e89617bc62032ea814f9fdf0b6d73a68"
+    },
+    "95": {
+      "metadataSha256": "8f2f546ed5e66acba9cb6acaea1f37ddfe87b6f1d8c66f068b450fbcaa6baab5",
+      "audioSha256": "dff87160c1906afa0174e4c5b4544817e389637ffebf49a4deea4fdc3d805478"
+    },
+    "96": {
+      "metadataSha256": "a6c099b3602ef23b59b4d9401b335bf198b76d1291d5c1119c4f7c933809370b",
+      "audioSha256": "4cce88625189ea395520bef096888ea8402414dc64135ec8d8e918087ef981f4"
+    },
+    "97": {
+      "metadataSha256": "88c33beb11f0d8c822a79e0175c7d969adf554435a2b2eb4225039017becd597",
+      "audioSha256": "f3be4df22dfa822d082dfbd2fd09e77595f3690b64130d874dfca211da1b2f6a"
+    },
+    "98": {
+      "metadataSha256": "fe6e7eea3f4f614c86cc2c81214bdea9a66d41839cbb90aa4aa1663b95feda6e",
+      "audioSha256": "2bb6e225a128d7df02af76b3285e1ca13b203ce59343b5998d311bb589a7d64b"
+    },
+    "99": {
+      "metadataSha256": "56a7e566221732ab4346905c1c57fb4255792dd91a48a0c029f1659f7dc861f8",
+      "audioSha256": "03679256b4b079a50417fb273e6abb0cdccea64ab9837f870e74ee8a50fb3b0d"
+    },
+    "100": {
+      "metadataSha256": "0dcd82a161594dbc637102efdd43696823e1c0627d30635475f0768761026136",
+      "audioSha256": "3bc3b38d2ddf285010a0798b07c5815025313fa2a7349ed6a1cf860b3fa5a087"
+    },
+    "101": {
+      "metadataSha256": "1e01ba7dd5f89c4042c9a28cf63ab9c6fdfa61e75953d2c049ea587f1cb305b2",
+      "audioSha256": "1077af7d04f1d8c01cafb24fb8ba537da0613d49daa8fe36ae6a085f84292f93"
+    },
+    "102": {
+      "metadataSha256": "53896ed54f9b04494ef606de108355f6dd50ef0b9e06def599367f1416974a83",
+      "audioSha256": "ec5138e4c3b87bf7ee8e81fd5630a0937e26f8b82934445120402aa7982a4817"
+    },
+    "103": {
+      "metadataSha256": "c5cd0c491f291505a5610077cf2c095f2531658e3f7e13ced46287b999931d8c",
+      "audioSha256": "9b99384c5723b4ed7613211ad2b2255f538e9f30dd22ae265916687796951d1f"
+    },
+    "104": {
+      "metadataSha256": "cab2edd81022e03e5ccdaab56fd3566b9314cca0db6870c0bc83d0d9595561cd",
+      "audioSha256": "d7a05c0b3ff1a9b4dc38d7cbc6992ed999bdfbfcd1d5cba851dc500f67fd8395"
+    },
+    "105": {
+      "metadataSha256": "50abf21213d5ddbaff4bcaa11e0add404017c8351c26fa36da8141547bf5ee0c",
+      "audioSha256": "5d574b42a194311f56eb8ed03786e2c45e65d7c0a72b1f27652a66238d722ca6"
+    },
+    "106": {
+      "metadataSha256": "4477c46e576a27bafd466d204bbd885fc56726b67759e34830deea9fcd9dcaf5",
+      "audioSha256": "b86abf2029689d0a675d9d80c4f61b014ea2ed93bf8c0e92604b088ddbd6b7c6"
+    },
+    "107": {
+      "metadataSha256": "56f839abd69e2221c89e652fcdfda695034f50924901bff36624bff863eab027",
+      "audioSha256": "4505b1eb805c57f0283adf2590c64601831856ace7df37ca8e9b89e7feee8e90"
+    },
+    "108": {
+      "metadataSha256": "10c842d1cf9e6b0f393112ef341533c7b50d905dd4c33e7458935c975747a2c2",
+      "audioSha256": "0023205cfeeb0cbe100291b99bf495430423c03befc926c64aaf9627af28e0cf"
+    },
+    "109": {
+      "metadataSha256": "646f3cab484e458821758a85c53261398bb41722848bc7df5cabc8e7fd3d2fa2",
+      "audioSha256": "ed1f6ee8f720a0975f910f6e9ca1b63cbb78296fbd2cea5a0539581fbebffe87"
+    },
+    "110": {
+      "metadataSha256": "ad651e51f2dc666dc7bd042f62288df3dc3b4e7b99a1d1b6d1e6103a65576171",
+      "audioSha256": "6e7b10e24bb2a41fb0aa5904f875254865e544df245471da37f092e3a9976086"
+    },
+    "111": {
+      "metadataSha256": "08390e9950641fff863c6ad5fc961c42ca1c48c4a2183841f2cc7bccb6d471dd",
+      "audioSha256": "96724405ad5bec1f985fbe8a763c85c2c964849ec96c59cd1382af7b20ea50f0"
+    },
+    "112": {
+      "metadataSha256": "074deda4efc0114ad53ea20cd68a2ba1374b7ac1c518aae0646c5f738375f2ee",
+      "audioSha256": "de06b92febae4f94c85292f3d728f6565fb532710699c971e6d9ef3e0fe6a34a"
+    },
+    "113": {
+      "metadataSha256": "4db79ef696b669e33471b36709c5731078619abd19a241de5878f891ecd53e09",
+      "audioSha256": "4cbc66608f91f5f008fb37a84073328980069ba2147aebcccbf711f57a9df46f"
+    },
+    "114": {
+      "metadataSha256": "fb7b3c89c72741cdcd468cdb471d73c08c38bb70c0454c64c70dd18dc60ca13a",
+      "audioSha256": "4cb65957aa7d6407a2910cd20d1d46ed2a0542b06107616f3a2454f356605abd"
+    }
+  },
+  "awsiSource": "https://www.mp3quran.net/api/v3/ayat_timing?read=225",
+  "awsiManifestSha256": "314bfe05d7e965284a939ee320e18d7d4a4e0205346de76d25c20ed12f051a6e",
+  "humanReviewed": false
+}

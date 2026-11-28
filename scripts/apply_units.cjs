@@ -1,0 +1,18 @@
+#!/usr/bin/env node
+// Owner decision after review 0.37 (23 Oct 2026): adopt the scientific reviewer's units provisionally, marked as not yet reviewed by a certified sheikh.
+// core: the 14 original units after the reviewer's verdicts (kept or revised); required: category A, an ayah that cannot be started on its own;
+// preferred: category B, recorded for the sheikh but not enforced by the planner. Source: reviews/0.37-adversarial/sci_REPORT_AR.md §5.
+// Usage: node scripts/apply_units.cjs   (rewrites dist/data/mushaf.json units only; text, words and lines are untouched)
+const fs=require('fs'),path=require('path'),file=path.join(__dirname,'..','dist','data','mushaf.json');
+const CORE=[[70,19,23,"revised"],[70,29,30,"kept"],[72,21,23,"revised"],[72,26,27,"kept"],[74,38,41,"revised"],[75,26,30,"kept"],[78,21,26,"revised"],[84,24,25,"kept"],[87,6,7,"kept"],[88,22,24,"revised"],[92,17,20,"revised"],[95,1,6,"revised"],[103,1,3,"revised"],[107,4,7,"revised"]],REQUIRED=[[68,1,2],[68,5,6],[68,10,13],[68,14,15],[68,17,18],[68,21,22],[68,23,24],[68,37,38],[69,1,3],[69,13,15],[69,35,37],[69,38,40],[69,44,46],[70,1,3],[70,11,14],[70,15,16],[70,24,25],[70,36,37],[70,40,41],[70,42,43],[71,2,4],[71,10,12],[71,13,14],[71,19,20],[72,1,2],[73,2,4],[73,12,14],[74,8,10],[74,12,13],[74,24,25],[74,27,29],[74,32,35],[74,36,37],[74,46,47],[74,49,51],[75,3,4],[75,7,10],[75,14,15],[75,31,32],[76,5,6],[76,12,14],[76,15,16],[76,17,18],[77,5,6],[77,8,13],[77,21,22],[77,25,26],[77,30,31],[77,41,42],[78,1,2],[78,6,7],[78,14,16],[78,31,34],[78,35,37],[79,8,9],[79,15,16],[79,18,19],[79,32,33],[79,37,39],[79,40,41],[80,1,2],[80,3,4],[80,5,6],[80,8,10],[80,13,16],[80,24,26],[80,27,32],[80,33,37],[80,38,39],[81,15,16],[81,19,21],[81,27,28],[82,1,5],[82,6,8],[82,10,12],[82,17,19],[83,1,3],[83,4,6],[83,7,9],[83,10,13],[83,18,21],[83,22,23],[83,27,28],[83,34,35],[84,1,5],[84,7,8],[84,10,11],[84,16,19],[85,4,7],[85,8,9],[85,17,18],[85,21,22],[86,1,4],[86,6,7],[86,8,9],[86,11,13],[87,18,19],[88,2,3],[88,6,7],[88,8,10],[88,17,20],[89,6,8],[89,9,10],[89,27,28],[90,1,4],[90,8,9],[90,11,16],[92,1,4],[92,5,7],[92,8,10],[93,1,3],[94,2,3],[96,3,5],[96,6,7],[96,9,10],[96,11,12],[96,13,14],[96,15,16],[98,1,3],[99,1,5],[100,9,11],[101,1,3],[101,6,7],[101,8,11],[102,1,2],[104,1,2],[104,5,7],[104,8,9],[106,1,4],[110,1,3],[113,1,5],[114,1,6]],PREFERRED=[[77,1,7],[79,1,5],[85,1,4],[89,1,5],[91,1,10],[100,1,6],[81,1,14],[89,21,23],[68,42,43],[72,26,28],[75,22,25],[101,4,5],[69,21,24],[94,5,6],[102,3,4],[70,29,31],[105,3,4],[111,4,5]];
+const raw=fs.readFileSync(file,'utf8'),data=JSON.parse(raw);
+const items=[...CORE.map(([surah,from,to,origin])=>({surah,from,to,origin})),...REQUIRED.map(([surah,from,to])=>({surah,from,to,origin:'proposed'}))].sort((a,b)=>a.surah-b.surah||a.from-b.from);
+for(let i=1;i<items.length;i++)if(items[i].surah===items[i-1].surah&&items[i].from<=items[i-1].to)throw Error('overlapping units '+JSON.stringify([items[i-1],items[i]]));
+const count=new Map();for(const w of data.words)count.set(w[1],Math.max(count.get(w[1])||0,w[2]));
+for(const u of [...items,...PREFERRED.map(([surah,from,to])=>({surah,from,to}))])if(!(u.from<u.to&&u.to<=count.get(u.surah)))throw Error('unit outside the surah '+JSON.stringify(u));
+data.units={status:'provisional-not-reviewed',decidedBy:'owner',decidedAt:'2026-10-23',source:'review-0.37-sci §5.1–5.3',
+ note:'وحدات متصلة لا تُقطع الحصة داخلها ولا تُعرض آية منها منفردة؛ اعتمدها المالك مؤقتًا من المراجعة العلمية بانتظار مراجعة شيخ مُجاز',
+ items,preferred:PREFERRED.map(([surah,from,to])=>({surah,from,to}))};
+// Keep the file's compact single-line form.
+fs.writeFileSync(file,JSON.stringify(data));
+console.log('units:',items.length,'preferred:',data.units.preferred.length);

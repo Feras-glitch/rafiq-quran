@@ -1,0 +1,119 @@
+{
+ "flow": "rest",
+ "results": [
+  {
+   "check": "a family account: the page is «النسخ الاحتياطي» — a backup and a restore, no package kinds, no teacher steps, no signing",
+   "ok": true,
+   "detail": {
+    "title": "النسخ الاحتياطي",
+    "kindVisible": false,
+    "kind": "backup",
+    "trust": false,
+    "qr": false,
+    "steps": 0,
+    "btn": "تجهيز النسخة الاحتياطية",
+    "toggle": "متقدم: تبادل الملفات مع معلم على جهاز آخر، والتوقيع",
+    "use": "يأخذ التطبيق على هذا الجهاز ١٢ ميغابايت من ١٥١.٢ غيغابايت متاحة له.",
+    "nav": "رحلتي اليوم\nغرفة التعلم\nالمصحف التعليمي\nالصوت والتنزيلات\nخريطة السور\nالنسخ الاحتياطي\nالمتابعة والتقييم\nملفات الطلاب\nعن التطبيق وحسابي\nاستراحة مفيدة\nمصحفي بصوتي\nأصوات البيت\nيسمعني أحد الكبار\nتسميع مباشر"
+   }
+  },
+  {
+   "check": "the page says how much room the app takes on this device",
+   "ok": true,
+   "detail": "يأخذ التطبيق على هذا الجهاز ١٢ ميغابايت من ١٥١.٢ غيغابايت متاحة له."
+  },
+  {
+   "check": "«متقدم» brings the exchange back whole (five kinds, the teacher steps), and can hide it again",
+   "ok": true,
+   "detail": {
+    "kindVisible": true,
+    "steps": 4,
+    "opts": 5,
+    "toggle": "إخفاء التبادل مع معلم والتوقيع"
+   }
+  },
+  {
+   "check": "adults home before any recording: no backup reminder yet; the reminder to record the twelve phrases is there",
+   "ok": true,
+   "detail": {
+    "backup": false,
+    "voice": "الطفل الذي لا يقرأ بعد لا يسمع تعليمات الشاشات حتى تسجّلها بصوتك: ١٢ جملة قصيرة، نحو دقيقتين. أسجّلها الآن ←"
+   }
+  },
+  {
+   "check": "after the child records: «لم تُحفظ نسخة احتياطية بعد» with «انسخ الآن»",
+   "ok": true,
+   "detail": "لم تُحفظ نسخة احتياطية بعد؛ تسجيلات الأطفال على هذا الجهاز وحده. حذف التطبيق أو تلف الجهاز يُضيعها. انسخ الآن ←"
+  },
+  {
+   "check": "after a backup is prepared the reminder goes",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "«أصوات البيت» opens on the first phrase to record; every button is at least 44px high",
+   "ok": true,
+   "detail": {
+    "text": "«السلام عليكم. اليوم نسمع ونردّد ثم نسمع صوتنا.»",
+    "count": "سُجّل ٠ من ١٢",
+    "small": 0
+   }
+  },
+  {
+   "check": "record, stop, and the next phrase appears: two recorded, the third is asked",
+   "ok": true,
+   "detail": {
+    "text": "«دورك: ردّد الآية.»",
+    "count": "سُجّل ٢ من ١٢",
+    "has": [
+     true,
+     true,
+     false
+    ]
+   }
+  },
+  {
+   "check": "the child home now has the 🔊 button with the recorded greeting",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "«أين تختلف؟» (build 8, say then reveal): the shared start «قل أعوذ برب …» of one of his two surahs, no endings to pick from, the answer hidden until he says it",
+   "ok": true,
+   "detail": {
+    "q": "في سورة الفلق، الآية ١",
+    "start": "قُلۡ أَعُوذُ بِرَبِّ …",
+    "choices": 0,
+    "reveal": true,
+    "pos": "١ من ١",
+    "answer": false
+   }
+  },
+  {
+   "check": "revealing shows the two ayat side by side, the shared words muted and the difference marked; he says whether he had it; no score",
+   "ok": true,
+   "detail": {
+    "cards": [
+     "سورة الفلق · الآية ١",
+     "سورة الناس · الآية ١"
+    ],
+    "diff": [
+     "ٱلۡفَلَقِ",
+     "ٱلنَّاسِ"
+    ],
+    "btns": [
+     "right",
+     "wrong"
+    ]
+   }
+  },
+  {
+   "check": "what he missed comes back once at the end of the round, then the round closes",
+   "ok": true,
+   "detail": {
+    "pos": "٢ من ٢",
+    "reveal": true
+   }
+  }
+ ]
+}

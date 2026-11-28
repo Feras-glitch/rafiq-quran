@@ -1,0 +1,40 @@
+✔ C21-01: signature arriving after the final snapshot but before prune transaction aborts the whole prune (100.964994ms)
+✔ C21-02: signature arriving during cryptographic checking aborts the whole prune (17.014153ms)
+✔ C21-03: stored security revision changed during checking, without refreshing this window, aborts (8.90351ms)
+✖ F21-01: broadcast reload of changed security during checking must not substitute a newer revision for the old eligibility snapshot (14.096746ms)
+✔ C21-04: security change plus reload at the transaction boundary is detected when expected was already captured (11.453973ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 312.073217
+
+✖ failing tests:
+
+test at tests/independent/build21-recheck.cjs:73:1
+✖ F21-01: broadcast reload of changed security during checking must not substitute a newer revision for the old eligibility snapshot (14.096746ms)
+  AssertionError [ERR_ASSERTION]: eligibility used revision 0, but prune accepts global revision 1 after broadcast and deletes an approved recording
+  + actual - expected
+  
+  + {
+  +   at: '2026-11-14T06:31:43.299Z',
+  +   audio: 'sha256:dc1eef26504c5bd11d5ad813f73eb503e35e41fcb04dc8b12dc01bcc9251eaba',
+  +   chars: 2023,
+  +   reason: 'refused',
+  +   version: 2
+  + }
+  - undefined
+  
+      at TestContext.<anonymous> (/workspace/scratch/f98e046021cd/b21/tests/independent/build21-recheck.cjs:75:9)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { version: 2, at: '2026-11-14T06:31:43.299Z', audio: 'sha256:dc1eef26504c5bd11d5ad813f73eb503e35e41fcb04dc8b12dc01bcc9251eaba', chars: 2023, reason: 'refused' },
+    expected: undefined,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

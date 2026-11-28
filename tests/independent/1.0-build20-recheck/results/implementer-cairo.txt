@@ -1,0 +1,14 @@
+✔ N-R19-01: a teacher's signature on one recording does not carry over to a record whose sound was removed and whose content was changed (84.309482ms)
+✔ N-R19-01: the same with a signature made before build 20 (form 1), with either marker (5.180341ms)
+✔ N-R19-01, backup: the forged record does not pass a restore on a clean install (version 2), or arrives with its signature not counted (version 1) (229.577089ms)
+✔ N-R19-02: the confirmation says approved lessons of a surah whole in the mushaf are offered too, and no longer that approved recordings stay (23.086124ms)
+✔ N-R19-03: a confirmation in a window with an old copy does not remove the sound of a recording another window approved meanwhile (8.397795ms)
+✔ N-R19-03: nor while that window's judgement is saved but not yet in the family's registry (2.984544ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 441.434212

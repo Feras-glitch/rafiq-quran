@@ -1,0 +1,18 @@
+{
+ "flow": "no_opfs",
+ "results": [
+  {
+   "check": "N100-03: without the private file system a small backup is still offered (from memory, under the limit)",
+   "ok": true,
+   "detail": 761
+  },
+  {
+   "check": "N100-03: without it, a backup over 48 MiB stops with a clear message and no file is offered",
+   "ok": true,
+   "detail": {
+    "link": false,
+    "toast": "هذا المتصفح لا يكتب الملفات الكبيرة تدريجيًا، والنسخة تتجاوز ٤٨ ميغابايت؛ لم يُحفظ شيء. استعمل تطبيق أندرويد، أو متصفحًا حديثًا مثل Chrome أو Edge."
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+KFGQPC Hafs text and unmodified font © King Fahd Glorious Quran Printing Complex.
+Layout and word text distributed by Quranic Universal Library (QUL).
+
+{
+  "edition": "qpc-v2-1421h",
+  "name": "مصحف المدينة · تخطيط طبعة ١٤٢١هـ",
+  "riwayah": "حفص عن عاصم",
+  "calligrapher": "عثمان طه",
+  "pageRange": [
+    562,
+    604
+  ],
+  "wordCount": 5964,
+  "verseCount": 995,
+  "font": "KFGQPC HAFS Uthmanic Script",
+  "fontVersion": "0.18",
+  "fontSha256": "a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a",
+  "sources": [
+    {
+      "resource": "layout",
+      "publisher": "QUL (KFGQPC V2 layout)",
+      "url": "https://qul.tarteel.ai/resources/mushaf-layout/10",
+      "retrievedFrom": "https://raw.githubusercontent.com/blueheron786/quranic-universal-library-mushaf-layouts/5fe1704df9630ec9ed523c34a289ad920a99989e/qpc-v2-15-lines.db.zip",
+      "sha256": "26f1afbe0417bb9a724780a5f6ffb2a19d58a442836fc74b29f88c364667d6cf"
+    },
+    {
+      "resource": "word text",
+      "publisher": "QUL (QPC Hafs word by word)",
+      "retrievedFrom": "https://media.githubusercontent.com/media/manaf/KFGQPC-Madinah-Mushaf/main/qul-data/qpc-hafs-word-by-word.db.zip",
+      "sha256": "e1cf266ed47a56e58100c08f69499f635f84c97233318cc53daf17200fb9048e"
+    },
+    {
+      "resource": "unmodified font",
+      "publisher": "King Fahd Glorious Quran Printing Complex",
+      "retrievedFrom": "https://pub.dev/api/archives/mushaf_text-1.4.0.tar.gz",
+      "member": "assets/mushaf/uthmanic_hafs.ttf",
+      "archiveSha256": "3f98a0472e60dae2ff518c975534c5c104c247e439860dcac8d417de58a3910f"
+    }
+  ],
+  "reviewStatus": "برنامج تجريبي؛ لم تكتمل المراجعة المتخصصة على الأجهزة. ليس تطبيقًا صادرًا عن المجمع أو معتمدًا منه."
+}
+
+Font terms: assets/KFGQPC-LICENSE.txt
+No font conversion, subsetting, normalization, or edits to source word text.
+Original SQLite sources retained under scripts/sources for reproducible checks.
+Line structure follows KFGQPC V2 1421H; Unicode font rendering is not a pixel-identical reproduction of page-glyph fonts.

@@ -1,0 +1,50 @@
+{
+  "version": "0.31-test",
+  "versionCode": 31,
+  "productionReady": false,
+  "tests": {
+    "node": 359,
+    "python": 5,
+    "javaExport": 18,
+    "total": 382,
+    "browserRealIndexedDB": 34
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 63,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 46,
+    "sourceAndFontAudit": true,
+    "lightweightHistoryHasNoAudioBytes": true,
+    "indexedReopeningReadsNoEventValues": true,
+    "encryptedIndexedReopeningDecryptsNoHistoricalEvents": true,
+    "originalAudioLoadedOnRequest": true,
+    "signaturesResolveOriginalContext": true,
+    "exchangeRejectsLocalViewReferences": true,
+    "backupOmitsIndexAndSecurityRows": true,
+    "atomicEventIndexAndDraftRollback": true,
+    "latePlaybackRejectedOnStudentSwitchAndStop": true,
+    "currentStudentDraftOnly": true,
+    "accountCardEditPreservesIdentityRoleRecordsRecovery": true,
+    "restorePolicyCheckedInsideTransaction": true,
+    "browserWavReadyAndReleased": true,
+    "browserVaultUsesDelayedCryptoFixture": true,
+    "physicalDeviceQA": false,
+    "realAuthenticatedBrowserLogin": false
+  },
+  "limitations": {
+    "legacyIndexFirstBuildReadsOriginalsOnce": true,
+    "signedReviewVerificationReadsOriginalPair": true,
+    "restoreFullAudioTemporarilyInMemory": true,
+    "backupFullAudioTemporarilyInMemory": true,
+    "phoneMemoryAndLatencyNotMeasured": true,
+    "localRecordingEncryption": "opt-in after verified recovery-file save",
+    "independentSecurityAndQuranReviewPending": true
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.31-test.apk",
+    "bytes": 680921,
+    "sha256": "8b76fab833ef323fd0c4e96a336496e44cfbf0dc8ab6c8104e17f07ced91e20c"
+  }
+}

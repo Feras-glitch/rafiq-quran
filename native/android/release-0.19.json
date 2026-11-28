@@ -1,0 +1,29 @@
+{
+  "version": "0.19-test",
+  "versionCode": 19,
+  "productionReady": false,
+  "tests": {
+    "node": 197,
+    "python": 5,
+    "total": 202
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 47,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 30,
+    "sourceAndFontAudit": true,
+    "browserWrongChoiceRetry": true,
+    "browserHint": true,
+    "browserExplicitContinuation": true,
+    "browserThreeRoundCompletion": true,
+    "physicalDeviceQA": false
+  },
+  "activity": "Optional next-ayah activity from complete verses in current task; max 3 rounds, no scoring/mastery/review events; immutable source text",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.19-test.apk",
+    "bytes": 622438,
+    "sha256": "08b2c704af429b40b39ed61b3e84c06999f39167a6dbe676e114beec85a66793"
+  }
+}

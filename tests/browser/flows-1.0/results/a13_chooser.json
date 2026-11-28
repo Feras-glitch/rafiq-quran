@@ -1,0 +1,68 @@
+{
+ "flow": "chooser",
+ "results": [
+  {
+   "check": "the chooser lists the surahs in the path order with their status",
+   "ok": true,
+   "detail": [
+    "الناس — لم تبدأها",
+    "الفلق — لم تبدأها",
+    "الإخلاص — لم تبدأها",
+    "المسد — لم تبدأها"
+   ]
+  },
+  {
+   "check": "the child picks Al-Ikhlas from ayah 2 himself: his lesson is Al-Ikhlas from 2",
+   "ok": true,
+   "detail": {
+    "surah": "الإخلاص",
+    "id": "pick:112:2",
+    "auto": false,
+    "from": 2
+   }
+  },
+  {
+   "check": "the adult page says the child chose the lesson",
+   "ok": true,
+   "detail": "خطتك اليوم\nعرض الدرس ←\n١\nسورة الإخلاص\nمن الآية 2 إلى آخر السورة · اختارها الطفل\nتدرّب\n٢\nتسجيل التسميع\nلا تسجيلات بعد\nسجّ"
+  },
+  {
+   "check": "recorded from ayah 2 to the end: the pick is finished, the path resumes, and Al-Ikhlas shows what is left («بقيت الآية ١»)",
+   "ok": true,
+   "detail": {
+    "option": "الإخلاص — بقيت الآية ١",
+    "surah": "الناس",
+    "id": "auto:114",
+    "auto": true
+   }
+  },
+  {
+   "check": "a newer teacher task comes first",
+   "ok": true,
+   "detail": {
+    "surah": "الملك",
+    "id": "4ba9e0fa0cff40ed929fe5d05b7a980b",
+    "auto": false
+   }
+  },
+  {
+   "check": "the child moves to Al-Masad; the unfinished teacher task stays as a notice «تكليف معلمك ينتظرك»",
+   "ok": true,
+   "detail": {
+    "surah": "المسد",
+    "id": "pick:111:1",
+    "auto": false,
+    "notice": "✎ تكليف معلمك ينتظرك: سورة الملك · الآيات ١–٣٠ أعود إليه"
+   }
+  },
+  {
+   "check": "«أعود إليه» returns to the teacher task",
+   "ok": true,
+   "detail": {
+    "surah": "الملك",
+    "id": "4ba9e0fa0cff40ed929fe5d05b7a980b",
+    "auto": false
+   }
+  }
+ ]
+}

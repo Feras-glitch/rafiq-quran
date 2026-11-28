@@ -1,0 +1,52 @@
+{
+ "flow": "delete_restore",
+ "results": [
+  {
+   "check": "N43-02: a backup after deleting a child holds nothing of it",
+   "ok": true,
+   "detail": {
+    "students": [
+     "ef755d6c5bb505340e5447ed1fcb0a93"
+    ],
+    "events": [],
+    "studentsOfEvents": [],
+    "drafts": 0,
+    "timings": 0,
+    "voices": 0
+   }
+  },
+  {
+   "check": "N44-01: restoring the earlier backup through the restore screen brings the deleted child back with its records",
+   "ok": true,
+   "detail": {
+    "back": true,
+    "records": 2,
+    "other": "{\"id\":\"ef755d6c5bb505340e5447ed1fcb0a93\",\"name\":\"مريم\",\"age\":8,\"ageAt\":\"2026-10\",\"level\":\"foundation\"}",
+    "deleted": []
+   }
+  },
+  {
+   "check": "the other child is unchanged through delete and restore",
+   "ok": true,
+   "detail": [
+    "{\"id\":\"ef755d6c5bb505340e5447ed1fcb0a93\",\"name\":\"مريم\",\"age\":8,\"ageAt\":\"2026-10\",\"level\":\"foundation\"}",
+    "{\"id\":\"ef755d6c5bb505340e5447ed1fcb0a93\",\"name\":\"مريم\",\"age\":8,\"ageAt\":\"2026-10\",\"level\":\"foundation\"}"
+   ]
+  },
+  {
+   "check": "the tombstone is lifted by the deliberate restore",
+   "ok": true,
+   "detail": []
+  },
+  {
+   "check": "a backup builds after the restore and holds the child again",
+   "ok": true,
+   "detail": 2
+  },
+  {
+   "check": "the restored child survives reopening",
+   "ok": true,
+   "detail": 2
+  }
+ ]
+}

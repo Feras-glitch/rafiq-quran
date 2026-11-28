@@ -1,0 +1,44 @@
+{
+  "version": "0.32-test",
+  "versionCode": 32,
+  "productionReady": false,
+  "tests": {
+    "node": 371,
+    "python": 5,
+    "javaExport": 18,
+    "total": 394,
+    "browserRealIndexedDB": 23
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 63,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 46,
+    "sourceAndFontAudit": true,
+    "restoreGuardAvoidsFullAudioSerialization": true,
+    "immutableRestoreCapture": true,
+    "shallowFreezeNotTrusted": true,
+    "sameLengthAudioChangesDetected": true,
+    "preAbortedTransactionNotOpened": true,
+    "cancelDuringWriteAndEncryptionRollsBackAllRows": true,
+    "closedOrReplacedImportCannotReopenPreview": true,
+    "oldResultCannotCloseNewPreview": true,
+    "finishedCommitPreservedAfterLateAbort": true,
+    "signatureSerializationUnchanged": true,
+    "browserVaultUsesDelayedCryptoFixture": true,
+    "physicalDeviceQA": false,
+    "realAuthenticatedBrowserLogin": false
+  },
+  "limitations": {
+    "restoreFullAudioTemporarilyInMemory": true,
+    "backupFullAudioTemporarilyInMemory": true,
+    "phoneMemoryAndLatencyNotMeasured": true,
+    "independentSecurityAndQuranReviewPending": true
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.32-test.apk",
+    "bytes": 680921,
+    "sha256": "15cd1036dc0d36a63ba0a1d3bb4f92b918deaf40de62f138ebe37b386d724fc8"
+  }
+}

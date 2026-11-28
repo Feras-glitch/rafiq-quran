@@ -1,0 +1,144 @@
+{
+ "flow": "b14",
+ "results": [
+  {
+   "check": "N-A68: An-Nas recited by «أحفظها من قبل» and not yet judged supplies nothing to «أكمل من هنا»",
+   "ok": true,
+   "detail": {
+    "n": 0,
+    "empty": "حين تسجّل ما حفظت، تُسأل هنا من أي موضع منه. والسورة التي سمّعتها «من قبل» تدخل هنا بعد أن يقول من يسمعك إنك سمّعتها من حفظك.",
+    "nas": false
+   }
+  },
+  {
+   "check": "N-A62: in the child's space a save that claims «سمّع أمام شخص», alone or as a part of a sard, is refused — «يُسجَّل من مساحة الكبار» — and his ordinary lesson is saved",
+   "ok": true,
+   "detail": {
+    "child": true,
+    "witnessed": "التسميع أمام شخص يُسجَّل من مساحة الكبار.",
+    "sard": "التسميع أمام شخص يُسجَّل من مساحة الكبار.",
+    "plain": "saved",
+    "claims": 0,
+    "ikhlas": 1
+   }
+  },
+  {
+   "check": "once the family says «سمّعها من حفظه», An-Nas is asked from",
+   "ok": true,
+   "detail": {
+    "n": 2,
+    "empty": "",
+    "nas": true
+   }
+  },
+  {
+   "check": "N-A69-B13-02: a lesson fifteen days old that was never shown is still due — «ومنها ما مضى عليه أسبوع» — with the newer ones, in the order of the mushaf",
+   "ok": true,
+   "detail": {
+    "week": {
+     "days": 4,
+     "due": true,
+     "overdue": true,
+     "last": null,
+     "id": "week:20261020",
+     "segs": [
+      [
+       67,
+       1,
+       5
+      ],
+      [
+       68,
+       1,
+       20
+      ],
+      [
+       112,
+       1,
+       4
+      ]
+     ]
+    },
+    "due": "حان عرض الأسبوع لـسلمان: دروس ٤ أيام لم تُسمَّع متصلةً بعد، ومنها ما مضى عليه أسبوع. من «أسمعه الآن».",
+    "opt": [
+     "عرض الأسبوع: جديده الذي لم يُعرض، متصلًا في جلسة واحدة · دروس ٤ أيام · ٣ مقاطع متتالية"
+    ]
+   }
+  },
+  {
+   "check": "build 16: all that was due — Al-Mulk, Al-Qalam, Al-Ikhlas — shown in one sitting of three parts and judged «من حفظه»: nothing is left",
+   "ok": true,
+   "detail": {
+    "done": "✓ ثبت عرض جديد الأسبوع (سورة الملك إلى سورة الإخلاص).",
+    "after": {
+     "days": 0,
+     "due": false,
+     "overdue": false,
+     "last": "2026-10-20",
+     "id": null,
+     "segs": []
+    }
+   }
+  },
+  {
+   "check": "N-A69-B13-01: a lesson recorded later the same day, after the show, stays to be shown — the day closes nothing, and the show stands for what it held",
+   "ok": true,
+   "detail": {
+    "days": 1,
+    "due": false,
+    "overdue": false,
+    "last": "2026-10-20",
+    "id": "week:20261020",
+    "segs": [
+     [
+      68,
+      21,
+      33
+     ]
+    ]
+   }
+  },
+  {
+   "check": "N-A69-B15-02: a lesson that arrives afterwards but was recorded before the show (another device): the show did not hold all that was due, so all of it is due again, joined",
+   "ok": true,
+   "detail": {
+    "days": 4,
+    "due": true,
+    "overdue": true,
+    "last": "2026-10-20",
+    "id": "week:20261020",
+    "segs": [
+     [
+      67,
+      1,
+      5
+     ],
+     [
+      68,
+      1,
+      33
+     ],
+     [
+      78,
+      1,
+      5
+     ],
+     [
+      112,
+      1,
+      4
+     ]
+    ]
+   }
+  },
+  {
+   "check": "N-A62 at import: the preview of a file with a new recording that claims a direct recital says «يقول إنه تسميع مباشر أمام شخص… لا يُتحقق منه هنا»",
+   "ok": true,
+   "detail": {
+    "open": true,
+    "note": "في الملف ١ من التسجيلات الجديدة يقول إنه تسميع مباشر أمام شخص. هذا قول الجهاز الذي صدر عنه الملف، ولا يُتحقق منه هنا: لا يثبت به حفظ إلا بحكم «من حفظه» من معلم موثوق أو منكم على التسجيل نفسه.",
+    "text": "راجع الحزمة قبل الاستيراد\n\nالطلاب: سلمان\n\nسجلات جديدة: ١\nملفات طلاب جديدة: ٠\nسجلات موجودة سابقًا: ٠\n\nفي الملف ١ من التسجيلات الجديدة يقول إنه تسميع مباشر أمام شخص. هذا قول الجهاز الذي صدر عنه الملف، و"
+   }
+  }
+ ]
+}

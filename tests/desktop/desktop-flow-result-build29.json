@@ -1,0 +1,100 @@
+{
+ "runtime": "Electron 45.0.0 (Linux runtime, same app bytes as the Windows package)",
+ "sandbox": false,
+ "results": [
+  {
+   "name": "the app opens on its own origin in Electron 45, version 1.0 shown; workers, OPFS and Web Locks available",
+   "ok": true,
+   "detail": {
+    "url": "rafiq://app/index.html",
+    "opfs": true,
+    "worker": true,
+    "locks": true,
+    "ua": "Electron/45.0.0"
+   }
+  },
+  {
+   "name": "a fresh encrypted family account is created",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A19/A18: no assignment → An-Nas (auto), at the age-8 minimum of 8 lines",
+   "ok": true,
+   "detail": {
+    "surah": "الناس",
+    "id": "auto:114",
+    "quota": "8"
+   }
+  },
+  {
+   "name": "recording through the microphone saves the lesson (native permission dialog in the main process)",
+   "ok": true,
+   "detail": [
+    [
+     "الناس",
+     "auto:114"
+    ]
+   ]
+  },
+  {
+   "name": "«أبدأ سورة الفلق» the same day",
+   "ok": true,
+   "detail": "✦ أبدأ سورة الفلق ←"
+  },
+  {
+   "name": "backup export saves a .rqbackup file through Electron's download (rafiq-backup v1 header, nothing readable in clear)",
+   "ok": true,
+   "detail": {
+    "file": "rafiq-desktop-1795785923684-rafiq-backup-1795785923300.rqbackup",
+    "bytes": 42191
+   }
+  },
+  {
+   "name": "after closing and reopening the app it opens in the child's space with no password; the recording and the progress remain (next Al-Falaq, An-Nas waits for its recital)",
+   "ok": true,
+   "detail": {
+    "subs": 1,
+    "task": "auto:113",
+    "child": true,
+    "locked": true,
+    "entry": false,
+    "waiting": [
+     114
+    ]
+   }
+  },
+  {
+   "name": "restore into a second clean install (worker, staging, atomic commit): the child and the recording arrive, nothing lost",
+   "ok": true,
+   "detail": {
+    "students": 2,
+    "subs": 1,
+    "err": ""
+   }
+  },
+  {
+   "name": "the restored recording is byte-identical to the one exported (SHA-256 of the audio before export and after restore)",
+   "ok": true,
+   "detail": {
+    "before": {
+     "id": "079d04ffde516540f35540d159f0d457",
+     "chars": 30107,
+     "sha": "5dded484d9d5fd01f13a19ee4e4eb1f8948b71bfcb02f7bb0f3a2dfe46735196"
+    },
+    "after": {
+     "id": "079d04ffde516540f35540d159f0d457",
+     "chars": 30107,
+     "sha": "5dded484d9d5fd01f13a19ee4e4eb1f8948b71bfcb02f7bb0f3a2dfe46735196"
+    }
+   }
+  },
+  {
+   "name": "run without the sandbox (root test host); see RAFIQ_SANDBOX=1",
+   "ok": true,
+   "detail": {
+    "noSandboxSwitch": true
+   }
+  }
+ ]
+}

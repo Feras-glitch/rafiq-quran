@@ -1,0 +1,42 @@
+{
+  "checkedOn": "2026-10-20",
+  "target": {
+    "publisher": "مجمع الملك فهد لطباعة المصحف الشريف",
+    "page": "https://qurancomplex.gov.sa/quran-dev/",
+    "fontPage": "https://fonts.qurancomplex.gov.sa/hafs-reading/",
+    "packageUpdate": "15.0",
+    "publishedModifiedDate": "2026-09-30",
+    "fontRelease": "3.0",
+    "documentedFontName": "kfgqpc_hafs_v3",
+    "sha256": "227e6b1564d980f2bd09c2c35ebfb0330ac268c79a7c247cd1ab665bc635f245",
+    "evidence": "Publisher pages as returned by search index on the checked date; direct page and archive fetches returned HTTP 503 or timeout."
+  },
+  "status": "awaiting-publisher-archive",
+  "publisherArchiveAcquired": false,
+  "publisherChecksumMatched": false,
+  "textFontLayoutComparison": "pending",
+  "specialistReview": "pending",
+  "activeEdition": {
+    "edition": "qpc-v2-1421h",
+    "fontVersion": "0.18",
+    "fontSha256": "a0636e68e375af9552470d67773936f54d536e6586ce2608311b2fe7f9cbec3a",
+    "isLatestVerified": false,
+    "wordsComparedToRetainedSource": 5964,
+    "lineRecordsComparedToRetainedSource": 645,
+    "ayahCount": 995
+  },
+  "rejectedCandidate": {
+    "repository": "https://github.com/quran-ws/quran-text",
+    "commit": "b7c62daa3ac4c9ec37a398b35b8f246cee5bb217",
+    "package": "UthmanicHafs-v-3.0.zip",
+    "reportedSha256": "cdec7341b7c684e7b8dd469c4b68988914d2784e924c7e6cbb9cb4b57c24f013",
+    "reason": "Repository manifest explicitly records no publisher source URL. This is not a verified copy of developer package update 15.0. Different packages may have different hashes; no corruption claim is made. Not installed."
+  },
+  "releaseGate": [
+    "Acquire archive and match the exact publisher SHA-256 before reading it as the target package.",
+    "Review included font version and redistribution terms without converting or modifying the font.",
+    "Compare the original text, marks, ayah counts and line boundaries for surahs 67–114; record differences without automatic normalization.",
+    "Preserve old edition IDs and recording study ranges; use an explicit new edition if mappings differ.",
+    "Check font glyph coverage and visual rendering on target devices, followed by specialist review."
+  ]
+}

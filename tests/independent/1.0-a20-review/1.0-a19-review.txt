@@ -1,0 +1,30 @@
+{
+  "results": [
+    {
+      "name": "C01 fresh child begins An-Nas; reading remains",
+      "pass": true
+    },
+    {
+      "name": "F01 completed revision assignment must release next task",
+      "pass": true
+    },
+    {
+      "name": "F02 all surahs completed without explicit teacher task must not fall back to introductory Ikhlas",
+      "pass": true
+    },
+    {
+      "name": "F03 authority revocation must invalidate current task cache",
+      "pass": true
+    },
+    {
+      "name": "C02 pending prior recital does not finish current task",
+      "pass": true
+    },
+    {
+      "name": "C03 unjudged complete ordinary coverage advances without certificate",
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "failed": 0
+}

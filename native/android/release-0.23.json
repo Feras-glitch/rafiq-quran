@@ -1,0 +1,49 @@
+{
+  "version": "0.23-test",
+  "versionCode": 23,
+  "productionReady": false,
+  "tests": {
+    "node": 241,
+    "python": 5,
+    "javaExport": 17,
+    "total": 263,
+    "newAccessTests": 19
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 52,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 35,
+    "sourceAndFontAudit": true,
+    "independentPasswordVerifierCheck": true,
+    "realWebCryptoHandlerTestsInNode": true,
+    "backgroundInvalidatesPendingUnlock": true,
+    "passwordNotPersisted": true,
+    "accessPolicyExcludedFromLearningBackup": true,
+    "browserChildQuotaSave": true,
+    "browserChildTransferDeepLinkBlocked": true,
+    "browserDemoRoleSwitch": true,
+    "browserInsecureContextActivationDisabled": true,
+    "browserSecureUnlockCycleVerified": false,
+    "physicalDeviceQA": false
+  },
+  "adultGate": {
+    "enabledByDefault": false,
+    "scope": "local interface only; no account authentication or audio encryption",
+    "minimumCharacters": 12,
+    "maximumCharacters": 128,
+    "sessionMs": 300000,
+    "verifier": "PBKDF2-HMAC-SHA256, 600000 iterations, 128-bit salt and domain separation",
+    "sessionStorage": "memory only",
+    "failedAttemptsDelay": "from fifth attempt: 30 seconds to 5 minutes, stored on device",
+    "backup": "excluded",
+    "recovery": "phrase cannot be recovered; no automatic reset"
+  },
+  "awsiWordTiming": "No new matching verified word timing integrated",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.23-test.apk",
+    "bytes": 639177,
+    "sha256": "547e0295989b0c36983678247a6942600d81fd2938752e94a217ddc915b1e54a"
+  }
+}

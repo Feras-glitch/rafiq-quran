@@ -1,0 +1,26 @@
+{
+ "flow": "teacher_signed",
+ "results": [
+  {
+   "check": "setup: a signed judgement with the teacher voice (valid) and a word timing for that voice only",
+   "ok": true,
+   "detail": {
+    "valid": "valid",
+    "key": "manual-timing:8efd9a7d03d52595ac170cd59b1701f6:review:t_rev"
+   }
+  },
+  {
+   "check": "N100-01/N100-02: the file restores on a clean second install through the transfer page",
+   "ok": true,
+   "detail": "OK::راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ٢٠‏/١٠‏/٢٠٢٦ ٩:٠٠:٠٥ ص\n\nملفات طلاب جديدة: ١\nسجلات جديدة: ٢\nمسودات جديدة غير معتمدة: ٠\nتوقيتات كلمات جديدة: ١\nأصوات البيت: ٠ جديدة\nتوقيت كلمات العوسي وتقسي"
+  },
+  {
+   "check": "the restored judgement still verifies as valid, and the teacher-voice timing arrived",
+   "ok": true,
+   "detail": {
+    "status": "valid",
+    "timing": 1
+   }
+  }
+ ]
+}

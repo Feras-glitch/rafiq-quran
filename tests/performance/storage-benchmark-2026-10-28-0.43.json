@@ -1,0 +1,752 @@
+{
+  "format": "rafiq-storage-benchmark-v1",
+  "startedAt": "2026-10-27T23:28:25.421Z",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/141.0.7390.37 Safari/537.36",
+  "hardwareConcurrency": 2,
+  "deviceMemoryGiB": 8,
+  "secureContext": true,
+  "crypto": "WebCrypto AES-GCM; no fixture",
+  "heapMetric": "Optional Chromium usedJSHeapSize samples; not peak, process memory, or portable evidence",
+  "timerMetric": "25ms interval excess delay, approximate; includes fixture setup and checks",
+  "cases": [
+    {
+      "sizeMiB": 2,
+      "mode": "plain",
+      "database": "rq-storage-benchmark-1793143705422-5nivuen8ijq",
+      "steps": [
+        {
+          "name": "seed-records",
+          "ms": 22.7,
+          "heapBefore": 2762902,
+          "heapAfter": 5732091
+        },
+        {
+          "name": "open-light-index",
+          "ms": 2,
+          "heapBefore": 5733907,
+          "heapAfter": 5750303
+        },
+        {
+          "name": "change-settings",
+          "ms": 1.9,
+          "heapBefore": 5751955,
+          "heapAfter": 5763399
+        },
+        {
+          "name": "resolve-one-record",
+          "ms": 4.5,
+          "heapBefore": 5764995,
+          "heapAfter": 5827591
+        },
+        {
+          "name": "read-backup-rows",
+          "ms": 9.9,
+          "heapBefore": 5829239,
+          "heapAfter": 7935701
+        },
+        {
+          "name": "capture-restore-guard",
+          "ms": 0.3,
+          "heapBefore": 7937493,
+          "heapAfter": 7946401
+        },
+        {
+          "name": "compare-restore-guard",
+          "ms": 0.1,
+          "heapBefore": 7948345,
+          "heapAfter": 7950513
+        },
+        {
+          "name": "build-validated-backup",
+          "ms": 2.8,
+          "heapBefore": 7952701,
+          "heapAfter": 8716473
+        },
+        {
+          "name": "serialize-backup",
+          "ms": 5.6,
+          "heapBefore": 8718805,
+          "heapAfter": 12108485
+        },
+        {
+          "name": "parse-backup",
+          "ms": 4.7,
+          "heapBefore": 12113773,
+          "heapAfter": 14241213
+        },
+        {
+          "name": "validate-merge-and-restore",
+          "ms": 15.8,
+          "heapBefore": 14250517,
+          "heapAfter": 16386797
+        },
+        {
+          "name": "reopen-restored-index",
+          "ms": 1.2,
+          "heapBefore": 16389545,
+          "heapAfter": 16403557
+        }
+      ],
+      "checks": {
+        "openReadsNoHistoricalValues": true,
+        "settingsReuseIndex": true,
+        "guardMatches": true,
+        "restorePreservesLastAudio": true
+      },
+      "cleanup": true,
+      "serializedBytes": 2097962,
+      "status": "pass",
+      "maxTimerDelayMs": 25
+    },
+    {
+      "sizeMiB": 2,
+      "mode": "aes-gcm",
+      "database": "rq-storage-benchmark-1793143705553-2erbc9vdzfy",
+      "steps": [
+        {
+          "name": "create-key",
+          "ms": 264.4,
+          "heapBefore": 18577689,
+          "heapAfter": 18637871
+        },
+        {
+          "name": "seed-records",
+          "ms": 181.2,
+          "heapBefore": 18794233,
+          "heapAfter": 16367296
+        },
+        {
+          "name": "open-light-index",
+          "ms": 3,
+          "heapBefore": 16370840,
+          "heapAfter": 14431718
+        },
+        {
+          "name": "change-settings",
+          "ms": 1.9,
+          "heapBefore": 14435382,
+          "heapAfter": 14553444
+        },
+        {
+          "name": "resolve-one-record",
+          "ms": 110.7,
+          "heapBefore": 15050036,
+          "heapAfter": 39195392
+        },
+        {
+          "name": "read-backup-rows",
+          "ms": 228.2,
+          "heapBefore": 39199436,
+          "heapAfter": 6603385
+        },
+        {
+          "name": "capture-restore-guard",
+          "ms": 0.1,
+          "heapBefore": 6607533,
+          "heapAfter": 6614253
+        },
+        {
+          "name": "compare-restore-guard",
+          "ms": 0,
+          "heapBefore": 6618549,
+          "heapAfter": 6620037
+        },
+        {
+          "name": "build-validated-backup",
+          "ms": 2.1,
+          "heapBefore": 6624481,
+          "heapAfter": 6635509
+        },
+        {
+          "name": "serialize-backup",
+          "ms": 4.6,
+          "heapBefore": 6640133,
+          "heapAfter": 10836349
+        },
+        {
+          "name": "parse-backup",
+          "ms": 4.2,
+          "heapBefore": 10841181,
+          "heapAfter": 12940029
+        },
+        {
+          "name": "validate-merge-and-restore",
+          "ms": 141.7,
+          "heapBefore": 11003936,
+          "heapAfter": 37144954
+        },
+        {
+          "name": "reopen-restored-index",
+          "ms": 4.6,
+          "heapBefore": 37150058,
+          "heapAfter": 37303435
+        }
+      ],
+      "checks": {
+        "openReadsNoHistoricalValues": true,
+        "settingsReuseIndex": true,
+        "guardMatches": true,
+        "restorePreservesLastAudio": true
+      },
+      "cleanup": true,
+      "serializedBytes": 2097962,
+      "status": "pass",
+      "maxTimerDelayMs": 176
+    },
+    {
+      "sizeMiB": 8,
+      "mode": "plain",
+      "database": "rq-storage-benchmark-1793143706920-896wezltq4j",
+      "steps": [
+        {
+          "name": "seed-records",
+          "ms": 35,
+          "heapBefore": 9811270,
+          "heapAfter": 26641428
+        },
+        {
+          "name": "open-light-index",
+          "ms": 5.4,
+          "heapBefore": 26647328,
+          "heapAfter": 26670828
+        },
+        {
+          "name": "change-settings",
+          "ms": 4.8,
+          "heapBefore": 26676700,
+          "heapAfter": 26706842
+        },
+        {
+          "name": "resolve-one-record",
+          "ms": 3.8,
+          "heapBefore": 26712910,
+          "heapAfter": 27766694
+        },
+        {
+          "name": "read-backup-rows",
+          "ms": 21.7,
+          "heapBefore": 27772902,
+          "heapAfter": 36194030
+        },
+        {
+          "name": "capture-restore-guard",
+          "ms": 0,
+          "heapBefore": 36200386,
+          "heapAfter": 36213326
+        },
+        {
+          "name": "compare-restore-guard",
+          "ms": 0,
+          "heapBefore": 36219830,
+          "heapAfter": 36221318
+        },
+        {
+          "name": "build-validated-backup",
+          "ms": 9.9,
+          "heapBefore": 36227970,
+          "heapAfter": 36247898
+        },
+        {
+          "name": "serialize-backup",
+          "ms": 20,
+          "heapBefore": 36254734,
+          "heapAfter": 38218065
+        },
+        {
+          "name": "parse-backup",
+          "ms": 16.3,
+          "heapBefore": 38225109,
+          "heapAfter": 46617185
+        },
+        {
+          "name": "validate-merge-and-restore",
+          "ms": 52.5,
+          "heapBefore": 46640193,
+          "heapAfter": 20356511
+        },
+        {
+          "name": "reopen-restored-index",
+          "ms": 2.3,
+          "heapBefore": 20363827,
+          "heapAfter": 20383615
+        }
+      ],
+      "checks": {
+        "openReadsNoHistoricalValues": true,
+        "settingsReuseIndex": true,
+        "guardMatches": true,
+        "restorePreservesLastAudio": true
+      },
+      "cleanup": true,
+      "serializedBytes": 8390924,
+      "status": "pass",
+      "maxTimerDelayMs": 98
+    },
+    {
+      "sizeMiB": 8,
+      "mode": "aes-gcm",
+      "database": "rq-storage-benchmark-1793143707155-n3jx0mir5os",
+      "steps": [
+        {
+          "name": "create-key",
+          "ms": 268.8,
+          "heapBefore": 22512555,
+          "heapAfter": 22557110
+        },
+        {
+          "name": "seed-records",
+          "ms": 485.5,
+          "heapBefore": 23229444,
+          "heapAfter": 27566407
+        },
+        {
+          "name": "open-light-index",
+          "ms": 22.9,
+          "heapBefore": 27574679,
+          "heapAfter": 11196349
+        },
+        {
+          "name": "change-settings",
+          "ms": 2.3,
+          "heapBefore": 11204581,
+          "heapAfter": 11315831
+        },
+        {
+          "name": "resolve-one-record",
+          "ms": 133.1,
+          "heapBefore": 11324259,
+          "heapAfter": 58864247
+        },
+        {
+          "name": "read-backup-rows",
+          "ms": 1027.6,
+          "heapBefore": 58872815,
+          "heapAfter": 65284562
+        },
+        {
+          "name": "capture-restore-guard",
+          "ms": 0.1,
+          "heapBefore": 65297794,
+          "heapAfter": 65311574
+        },
+        {
+          "name": "compare-restore-guard",
+          "ms": 0,
+          "heapBefore": 65320442,
+          "heapAfter": 65321930
+        },
+        {
+          "name": "build-validated-backup",
+          "ms": 15.5,
+          "heapBefore": 65330950,
+          "heapAfter": 65362090
+        },
+        {
+          "name": "serialize-backup",
+          "ms": 19.7,
+          "heapBefore": 65371290,
+          "heapAfter": 42293406
+        },
+        {
+          "name": "parse-backup",
+          "ms": 15.9,
+          "heapBefore": 42302818,
+          "heapAfter": 50694894
+        },
+        {
+          "name": "validate-merge-and-restore",
+          "ms": 493.4,
+          "heapBefore": 50867795,
+          "heapAfter": 64164526
+        },
+        {
+          "name": "reopen-restored-index",
+          "ms": 4.7,
+          "heapBefore": 64174210,
+          "heapAfter": 64567757
+        }
+      ],
+      "checks": {
+        "openReadsNoHistoricalValues": true,
+        "settingsReuseIndex": true,
+        "guardMatches": true,
+        "restorePreservesLastAudio": true
+      },
+      "cleanup": true,
+      "serializedBytes": 8390924,
+      "status": "pass",
+      "maxTimerDelayMs": 488
+    },
+    {
+      "sizeMiB": 32,
+      "mode": "plain",
+      "database": "rq-storage-benchmark-1793143710110-8gmhlt3yuw3",
+      "steps": [
+        {
+          "name": "seed-records",
+          "ms": 131.9,
+          "heapBefore": 113184677,
+          "heapAfter": 91820793
+        },
+        {
+          "name": "open-light-index",
+          "ms": 7.8,
+          "heapBefore": 91831205,
+          "heapAfter": 91908521
+        },
+        {
+          "name": "change-settings",
+          "ms": 1.2,
+          "heapBefore": 91918981,
+          "heapAfter": 91937361
+        },
+        {
+          "name": "resolve-one-record",
+          "ms": 9.6,
+          "heapBefore": 91948017,
+          "heapAfter": 93022959
+        },
+        {
+          "name": "read-backup-rows",
+          "ms": 80.8,
+          "heapBefore": 93033755,
+          "heapAfter": 55947436
+        },
+        {
+          "name": "capture-restore-guard",
+          "ms": 0.2,
+          "heapBefore": 55958376,
+          "heapAfter": 55998240
+        },
+        {
+          "name": "compare-restore-guard",
+          "ms": 0,
+          "heapBefore": 56009332,
+          "heapAfter": 56010868
+        },
+        {
+          "name": "build-validated-backup",
+          "ms": 35.5,
+          "heapBefore": 56022108,
+          "heapAfter": 56086852
+        },
+        {
+          "name": "serialize-backup",
+          "ms": 76.8,
+          "heapBefore": 56098276,
+          "heapAfter": 123229096
+        },
+        {
+          "name": "parse-backup",
+          "ms": 74.6,
+          "heapBefore": 123240732,
+          "heapAfter": 136675874
+        },
+        {
+          "name": "validate-merge-and-restore",
+          "ms": 180.5,
+          "heapBefore": 136716518,
+          "heapAfter": 170422054
+        },
+        {
+          "name": "reopen-restored-index",
+          "ms": 18.1,
+          "heapBefore": 170433966,
+          "heapAfter": 170524344
+        }
+      ],
+      "checks": {
+        "openReadsNoHistoricalValues": true,
+        "settingsReuseIndex": true,
+        "guardMatches": true,
+        "restorePreservesLastAudio": true
+      },
+      "cleanup": true,
+      "serializedBytes": 33562794,
+      "status": "pass",
+      "maxTimerDelayMs": 389
+    },
+    {
+      "sizeMiB": 32,
+      "mode": "aes-gcm",
+      "database": "rq-storage-benchmark-1793143710976-2lh4562fhj6",
+      "steps": [
+        {
+          "name": "create-key",
+          "ms": 268.5,
+          "heapBefore": 172700344,
+          "heapAfter": 172754367
+        },
+        {
+          "name": "seed-records",
+          "ms": 1910,
+          "heapBefore": 172949371,
+          "heapAfter": 281051731
+        },
+        {
+          "name": "open-light-index",
+          "ms": 29.1,
+          "heapBefore": 281064447,
+          "heapAfter": 282480630
+        },
+        {
+          "name": "change-settings",
+          "ms": 2.6,
+          "heapBefore": 282493470,
+          "heapAfter": 282640068
+        },
+        {
+          "name": "resolve-one-record",
+          "ms": 130.7,
+          "heapBefore": 282653104,
+          "heapAfter": 245177844
+        },
+        {
+          "name": "read-backup-rows",
+          "ms": 3588.6,
+          "heapBefore": 245191024,
+          "heapAfter": 74672820
+        },
+        {
+          "name": "capture-restore-guard",
+          "ms": 0.3,
+          "heapBefore": 74686152,
+          "heapAfter": 74726732
+        },
+        {
+          "name": "compare-restore-guard",
+          "ms": 0,
+          "heapBefore": 74740216,
+          "heapAfter": 74741936
+        },
+        {
+          "name": "build-validated-backup",
+          "ms": 32.4,
+          "heapBefore": 74755568,
+          "heapAfter": 74812076
+        },
+        {
+          "name": "serialize-backup",
+          "ms": 69.5,
+          "heapBefore": 74825892,
+          "heapAfter": 141951216
+        },
+        {
+          "name": "parse-backup",
+          "ms": 67,
+          "heapBefore": 141965244,
+          "heapAfter": 147189194
+        },
+        {
+          "name": "validate-merge-and-restore",
+          "ms": 1957.8,
+          "heapBefore": 136901789,
+          "heapAfter": 281076353
+        },
+        {
+          "name": "reopen-restored-index",
+          "ms": 24.6,
+          "heapBefore": 281090653,
+          "heapAfter": 282516334
+        }
+      ],
+      "checks": {
+        "openReadsNoHistoricalValues": true,
+        "settingsReuseIndex": true,
+        "guardMatches": true,
+        "restorePreservesLastAudio": true
+      },
+      "cleanup": true,
+      "serializedBytes": 33562794,
+      "status": "pass",
+      "maxTimerDelayMs": 1932
+    },
+    {
+      "sizeMiB": 96,
+      "mode": "plain",
+      "database": "rq-storage-benchmark-1793143719720-2soi7s22i2f",
+      "steps": [
+        {
+          "name": "seed-records",
+          "ms": 360.5,
+          "heapBefore": 246163238,
+          "heapAfter": 339572018
+        },
+        {
+          "name": "open-light-index",
+          "ms": 26.2,
+          "heapBefore": 339587202,
+          "heapAfter": 339816046
+        },
+        {
+          "name": "change-settings",
+          "ms": 9.9,
+          "heapBefore": 339831130,
+          "heapAfter": 339906940
+        },
+        {
+          "name": "resolve-one-record",
+          "ms": 4.2,
+          "heapBefore": 339922224,
+          "heapAfter": 340976128
+        },
+        {
+          "name": "read-backup-rows",
+          "ms": 240,
+          "heapBefore": 340991552,
+          "heapAfter": 429988962
+        },
+        {
+          "name": "capture-restore-guard",
+          "ms": 0.6,
+          "heapBefore": 430004534,
+          "heapAfter": 430118646
+        },
+        {
+          "name": "compare-restore-guard",
+          "ms": 0,
+          "heapBefore": 430134370,
+          "heapAfter": 430135818
+        },
+        {
+          "name": "build-validated-backup",
+          "ms": 123.3,
+          "heapBefore": 430151694,
+          "heapAfter": 430313074
+        },
+        {
+          "name": "serialize-backup",
+          "ms": 235.1,
+          "heapBefore": 430329138,
+          "heapAfter": 631336698
+        },
+        {
+          "name": "parse-backup",
+          "ms": 263.3,
+          "heapBefore": 631352974,
+          "heapAfter": 474533664
+        },
+        {
+          "name": "validate-merge-and-restore",
+          "ms": 517.7,
+          "heapBefore": 474587456,
+          "heapAfter": 575633072
+        },
+        {
+          "name": "reopen-restored-index",
+          "ms": 30.1,
+          "heapBefore": 575649628,
+          "heapAfter": 575901366
+        }
+      ],
+      "checks": {
+        "openReadsNoHistoricalValues": true,
+        "settingsReuseIndex": true,
+        "guardMatches": true,
+        "restorePreservesLastAudio": true
+      },
+      "cleanup": true,
+      "serializedBytes": 100687786,
+      "status": "pass",
+      "maxTimerDelayMs": 1281
+    },
+    {
+      "sizeMiB": 96,
+      "mode": "aes-gcm",
+      "database": "rq-storage-benchmark-1793143722238-nae2fed6o8t",
+      "steps": [
+        {
+          "name": "create-key",
+          "ms": 268,
+          "heapBefore": 578059904,
+          "heapAfter": 508845859
+        },
+        {
+          "name": "seed-records",
+          "ms": 5554.2,
+          "heapBefore": 509101925,
+          "heapAfter": 495994496
+        },
+        {
+          "name": "open-light-index",
+          "ms": 60.5,
+          "heapBefore": 496012196,
+          "heapAfter": 500114365
+        },
+        {
+          "name": "change-settings",
+          "ms": 2.9,
+          "heapBefore": 500131849,
+          "heapAfter": 500392123
+        },
+        {
+          "name": "resolve-one-record",
+          "ms": 165.2,
+          "heapBefore": 500409803,
+          "heapAfter": 366042497
+        },
+        {
+          "name": "read-backup-rows",
+          "ms": 10868.6,
+          "heapBefore": 366060321,
+          "heapAfter": 126486964
+        },
+        {
+          "name": "capture-restore-guard",
+          "ms": 0.4,
+          "heapBefore": 126504940,
+          "heapAfter": 126609372
+        },
+        {
+          "name": "compare-restore-guard",
+          "ms": 0.1,
+          "heapBefore": 126627500,
+          "heapAfter": 126629220
+        },
+        {
+          "name": "build-validated-backup",
+          "ms": 109.8,
+          "heapBefore": 126647504,
+          "heapAfter": 126803124
+        },
+        {
+          "name": "serialize-backup",
+          "ms": 225.4,
+          "heapBefore": 126821592,
+          "heapAfter": 328195480
+        },
+        {
+          "name": "parse-backup",
+          "ms": 208.6,
+          "heapBefore": 328214164,
+          "heapAfter": 411588691
+        },
+        {
+          "name": "validate-merge-and-restore",
+          "ms": 5934.4,
+          "heapBefore": 405501925,
+          "heapAfter": 505899724
+        },
+        {
+          "name": "reopen-restored-index",
+          "ms": 68.5,
+          "heapBefore": 505918684,
+          "heapAfter": 509996613
+        }
+      ],
+      "checks": {
+        "openReadsNoHistoricalValues": true,
+        "settingsReuseIndex": true,
+        "guardMatches": true,
+        "restorePreservesLastAudio": true
+      },
+      "cleanup": true,
+      "serializedBytes": 100687786,
+      "status": "pass",
+      "maxTimerDelayMs": 5923
+    }
+  ],
+  "finishedAt": "2026-10-27T23:29:06.901Z",
+  "passedAvailableCases": true,
+  "allModesMeasured": true
+}

@@ -1,0 +1,12 @@
+✔ C22-01: a newer pairing loaded immediately before revision capture is used to recompute eligibility (134.273617ms)
+✔ C22-02: newer security reloaded during the family-registry read cancels everything (10.591873ms)
+✔ C22-03: reloading unchanged security at the same revision is harmless; authorized pruning still works (22.213884ms)
+✔ C22-04: production saveSecurity increments revisions and refuses a stale competing write (5.87872ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 353.121664

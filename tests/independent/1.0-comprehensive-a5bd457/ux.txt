@@ -1,0 +1,13 @@
+family mode False
+family home ◉ اليوم ▦ الخطة ♧ الأطفال ⚙ الإعدادات ['اليوم']
+family settings ◉ اليوم ▦ الخطة ♧ الأطفال ⚙ الإعدادات ['الإعدادات']
+family students ◉ اليوم ▦ الخطة ♧ الأطفال ⚙ الإعدادات ['ملفات الطلاب']
+child return True
+child direct settings home
+child direct transfer home
+child direct students home
+child nav sizes [['◉\nاليوم', 92, 56], ['۞\nمصحفي', 92, 56], ['◎\nمحاولاتي', 92, 56], ['✧\nاستراحة', 92, 56]]
+teacher mode False
+teacher home ◉ من ينتظر ♧ طلابي ⚙ حسابي ['من ينتظر حكمي']
+teacher settings ◉ من ينتظر ♧ طلابي ⚙ حسابي ['حسابي']
+teacher students ◉ من ينتظر ♧ طلابي ⚙ حسابي ['ملفات الطلاب']

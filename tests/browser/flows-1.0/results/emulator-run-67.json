@@ -1,0 +1,184 @@
+{
+ "info": {
+  "sdk": "34",
+  "release": "14",
+  "webview": "versionName=113.0.5672.136"
+ },
+ "results": [
+  {
+   "check": "emulator found",
+   "ok": true,
+   "detail": "sdk_gphone64_x86_64"
+  },
+  {
+   "check": "device info",
+   "ok": true,
+   "detail": "{\"sdk\":\"34\",\"release\":\"14\",\"webview\":\"versionName=113.0.5672.136\"}"
+  },
+  {
+   "check": "APK installed",
+   "ok": true,
+   "detail": "versionCode=10028 minSdk=26 targetSdk=35\n    versionName=1.0"
+  },
+  {
+   "check": "first launch shows the account screen in Arabic",
+   "ok": true,
+   "detail": "۞ رفيق القرآن\nمَن سيستخدم رفيق القرآن؟\n\nاختر حسابك. الحساب المفتوح على هذا الجهاز يدخل مباشرة إلى مساحة الأطفال.\n\n＋\nمستخدم جديد\nإنشاء مساحة مستقلة\n\nالأسماء والصور ظاهرة لكل من يفتح صفحة الدخول. استخدم"
+  },
+  {
+   "check": "recovery code: «متابعة» disabled until confirmed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "account created, encrypted, logged in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "mushaf data served from the APK",
+   "ok": true,
+   "detail": "{\"ok\":true,\"len\":213768,\"origin\":\"https://appassets.androidplatform.net\"}"
+  },
+  {
+   "check": "talqin plays real audio and moves on to «معًا»",
+   "ok": true,
+   "detail": "{\"seen\":[\"listen\",\"repeat\",\"together\"],\"maxTime\":7.820093,\"last\":{\"q\":89,\"i\":10,\"ph\":\"together\",\"box\":\"اقرأ مع الشيخ\\nالآية ١ من ٦\",\"status\":\"الآية ١ · من الجهاز\",\"t\":1.020073,\"dur\":7.497125,\"src\":\"blob:https://appassets.androidplatform.net/efa8b8b8-fd5e-4bf\"}}"
+  },
+  {
+   "check": "the phone recorder produced a draft",
+   "ok": true,
+   "detail": "{\"ok\":true,\"draft\":{\"mime\":\"data:audio/mp4;base6\",\"len\":216094},\"focus\":\"mCurrentFocus=Window{a7e8185 u0 org.rafiq.quran/org.rafiq.quran.MainActivity}\"}"
+  },
+  {
+   "check": "the recording is saved as a submission",
+   "ok": true,
+   "detail": "1"
+  },
+  {
+   "check": "home voice recorded on the device",
+   "ok": true,
+   "detail": "{\"has\":true,\"mime\":\"data:audio/mp4;b\",\"toast\":\"حُفظ الصوت.\"}"
+  },
+  {
+   "check": "reminders panel present in the APK",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "reminder saved natively",
+   "ok": true,
+   "detail": "{\"child\":\"طالب جديد\",\"slots\":{\"morning\":{\"on\":true,\"hour\":7,\"minute\":0},\"afternoon\":{\"on\":false,\"hour\":16,\"minute\":0},\"evening\":{\"on\":false,\"hour\":20,\"minute\":0}},\"permission\":true}"
+  },
+  {
+   "check": "an alarm is scheduled for the app",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "check": "BarcodeDetector is available in the Android WebView",
+   "ok": true,
+   "detail": "{\"barcode\":\"function\",\"formats\":[\"aztec\",\"code_128\",\"code_39\",\"code_93\",\"codabar\",\"data_matrix\",\"ean_13\",\"ean_8\",\"itf\",\"pdf417\",\"qr_code\",\"upc_a\",\"upc_e\"]}"
+  },
+  {
+   "check": "rotating the phone keeps the open account and page",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "Android back goes to the previous page, not out of the app",
+   "ok": true,
+   "detail": "{\"hash\":\"#home\",\"before\":{\"len\":7,\"dialogs\":[]},\"focus0\":\"mCurrentFocus=Window{a7e8185 u0 org.rafiq.quran/org.rafiq.quran.MainActivity}\",\"focus1\":\"mCurrentFocus=Window{a7e8185 u0 org.rafiq.quran/org.rafiq.quran.MainActivity}\"}"
+  },
+  {
+   "check": "leaving during a recording stops it and the app is usable on return",
+   "ok": true,
+   "detail": "{\"during\":\"■ إيقاف وحفظ\",\"stopped\":\"\",\"ready\":true,\"entry\":false,\"stillRecording\":false}"
+  },
+  {
+   "check": "the Android bridge streams backups (packageExportVersion 3)",
+   "ok": true,
+   "detail": "3"
+  },
+  {
+   "check": "the system «save as» picker opens for the backup",
+   "ok": true,
+   "detail": "topResumedActivity=ActivityRecord{7c982ea u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t8}\n  ResumedActivity: ActivityRecord{7c982ea u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity t8} mCurrentFocus=Window{7a9312e u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity}"
+  },
+  {
+   "check": "cancelling the picker leaves a clear message and no crash",
+   "ok": true,
+   "detail": "أُلغي اختيار مكان الحفظ؛ بيانات التطبيق باقية.\nإغلاق الرسالة"
+  },
+  {
+   "check": "a streamed backup is produced in the WebView",
+   "ok": true,
+   "detail": "{\"bytes\":691010,\"events\":2}"
+  },
+  {
+   "check": "the backup worker starts inside the Android WebView (1.0 r2)",
+   "ok": true,
+   "detail": "true"
+  },
+  {
+   "check": "the restore preview opens on the phone (same data: nothing new, nothing replaced)",
+   "ok": true,
+   "detail": "راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ١٩‏/١١‏/٢٠٢٦ ٤:٤٤:٣٢ م\n\nملفات طلاب جديدة: ٠\nسجلات جديدة: ٠ · موجودة سابقًا: ٢\nمسودات جديدة غير معتمدة: ٠\nتوقيتات كلمات جديدة: ٠\nأصوات البيت: ٠ جديدة · ٢ تبقى "
+  },
+  {
+   "check": "commit finishes, the dialog closes and no staged rows remain",
+   "ok": true,
+   "detail": "{\"open\":false,\"staged\":0,\"events\":2}"
+  },
+  {
+   "check": "after a system rebuild the same page is still there (no reload, no logout)",
+   "ok": true,
+   "detail": "{\"lost\":false,\"startedLabel\":\"■ إيقاف وحفظ\",\"ready\":true,\"entry\":false,\"label\":\"■ إيقاف وحفظ\",\"adult\":true}"
+  },
+  {
+   "check": "the recording keeps going through the rebuild",
+   "ok": true,
+   "detail": "■ إيقاف وحفظ"
+  },
+  {
+   "check": "the recording made across the rebuild is saved",
+   "ok": true,
+   "detail": "{\"has\":true,\"toast\":\"حُفظ الصوت.\"}"
+  },
+  {
+   "check": "second rebuild: still logged in",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "after a force stop the app opens in the child's space with no password; the adults' space is locked",
+   "ok": true,
+   "detail": "{\"entry\":false,\"child\":true,\"locked\":true,\"bridge\":\"function\",\"native\":true,\"extractable\":false,\"roundtrip\":true,\"garbage\":\"\"}"
+  },
+  {
+   "check": "the kept key is wrapped by the Android keystore (native slot, non-extractable page key, wrap/unwrap round trip, garbage refused)",
+   "ok": true,
+   "detail": "{\"entry\":false,\"child\":true,\"locked\":true,\"bridge\":\"function\",\"native\":true,\"extractable\":false,\"roundtrip\":true,\"garbage\":\"\"}"
+  },
+  {
+   "check": "the account password opens the adults' space; the recording and the voice are there",
+   "ok": true,
+   "detail": "{\"events\":2,\"voice\":true,\"adult\":true}"
+  },
+  {
+   "check": "logcat captured",
+   "ok": true,
+   "detail": "6830670"
+  },
+  {
+   "check": "the system rebuilt the app screen during the run (each rebuild logs the family out)",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "check": "no crash or ANR in logcat",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

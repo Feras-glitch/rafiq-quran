@@ -1,0 +1,179 @@
+{
+ "flow": "b10",
+ "results": [
+  {
+   "check": "the family home has «معلمي عن بُعد»; before any teacher it asks to link one, with no send button",
+   "ok": true,
+   "detail": "معلمي عن بُعد\n\nالمعلم أو الشيخ يسمع تسجيلات زيد في تطبيقه، ويعتمدها بتوقيعه أو يردّ بملاحظاته. اطلب منه «بطاقة المعلم» ثم اربطه مرة واحدة.\n\nاربط معلمًا لـفرح"
+  },
+  {
+   "check": "a teacher account opens on «مكتب المعلم»: it asks for his identity first; it has no «معلمي عن بُعد»",
+   "ok": true,
+   "detail": {
+    "role": "teacher",
+    "view": false,
+    "desk": "مكتب المعلم\n\nأنشئ هويتك أولًا: بها تُوقَّع أحكامك، وبطاقتها ترسلها إلى الأسر.\n\nهويتي وتوقيعي\nهوية التوقيع وتوثيق المعلم\n",
+    "remote": false
+   }
+  },
+  {
+   "check": "«أرسل بطاقتي إلى أسرة»: a small public card — his name, his public key and its fingerprint; nothing private",
+   "ok": true,
+   "detail": [
+    "format",
+    "version",
+    "name",
+    "publicKey",
+    "fingerprint"
+   ]
+  },
+  {
+   "check": "«اربط معلمًا»: the dialog shows his fingerprint to compare by phone, «مجاز» by default, and asks for the exchange word (12 letters at least)",
+   "ok": true,
+   "detail": {
+    "rank": "mujaz",
+    "short": 0
+   }
+  },
+  {
+   "check": "linked: «الشيخ أحمد (مجاز) · معلم زيد», two recordings not sent yet",
+   "ok": true,
+   "detail": {
+    "card": "معلمي عن بُعد\n\nالشيخ أحمد (مجاز) · معلم زيد\n\nسجلان لم يُرسل بعد\n\n📤 أرسل إلى المعلم (٢)\n📥 افتح رد المعلم\nإعدادات الربط",
+    "send": "📤 أرسل إلى المعلم (٢)"
+   }
+  },
+  {
+   "check": "«أرسل إلى المعلم»: one sealed file — no name, no audio and no surah readable in it",
+   "ok": true,
+   "detail": {
+    "format": "rafiq-encrypted",
+    "bytes": 88588
+   }
+  },
+  {
+   "check": "after sending: nothing new to send; «سجلان عند المعلم ينتظر ردّه»",
+   "ok": true,
+   "detail": {
+    "card": "لا تسجيلات جديدة للإرسال · سجلان عند المعلم ينتظر ردّه",
+    "dis": true
+   }
+  },
+  {
+   "check": "the teacher opens the family's file: an unknown exchange word is asked once (a wrong one is refused), then the ordinary preview",
+   "ok": true,
+   "detail": {
+    "err": "الكلمة لا تفتح هذا الملف. تحقق منها مع صاحبه.",
+    "prev": "راجع الحزمة قبل الاستيراد\n\nالطلاب: زيد\n\nسجلات جديدة: ٢\nملفات طلاب جديدة: ١\nسجلات موجودة سابقًا: ٠\n\nفي الملف ١ من التسجيل"
+   }
+  },
+  {
+   "check": "«مكتب المعلم»: «زيد · ٢ ينتظر»; her two recordings, each said for what it is (a lesson after practice, a direct recital); the word is kept",
+   "ok": true,
+   "detail": {
+    "chips": [
+     "طالب جديد",
+     "زيد · ٢ ينتظر"
+    ],
+    "name": "زيد",
+    "items": [
+     "6f9e184e3b771b7579cd19319e926ca9",
+     "03038c7050c093ceb4758ea653008472"
+    ],
+    "notes": [
+     "تسجيل الدرس بعد التدريب، والنص أمام الطف",
+     "سرد مباشر: سُجّل والطفل يسمّع أمام من يس",
+     "احكم على الحفظ إن كنتَ أنت من سمعه، حضور"
+    ],
+    "word": "كلمة-التبادل-2026"
+   }
+  },
+  {
+   "check": "build 11: the recitation in three answers, the memorization apart and only where it can be judged (not of the lesson); he heard this direct recital by call: «سمّع من حفظه» + «تلاوته صحيحة», signed once",
+   "ok": true,
+   "detail": {
+    "result": "approved",
+    "voice": "approved-recording",
+    "ev": "observed-first",
+    "proof": true,
+    "status": "valid",
+    "toast": "اعتمدتَ تلاوته بتوقيعك، وتدخل السورة مصحف الطفل بصوته."
+   }
+  },
+  {
+   "check": "the lesson recorded after practice: «تلاوته صحيحة» approves its recitation for the voice mushaf and says nothing of memorization; his marked word, written note and voice comment are signed with it",
+   "ok": true,
+   "detail": {
+    "result": "practice",
+    "voice": "approved-recording",
+    "recall": 0,
+    "marks": 1,
+    "next": "انتبه لمدّ الكلمة المعلَّمة",
+    "audio": true,
+    "proof": true,
+    "left": 0,
+    "reply": "📤 أرسل الرد إلى أسرة زيد (٢)",
+    "voiceState": "✓ تعليقك الصوتي جاهز، ويُرسل مع الحكم."
+   }
+  },
+  {
+   "check": "«أرسل الرد»: one sealed file of his two signed judgements",
+   "ok": true,
+   "detail": 40064
+  },
+  {
+   "check": "«افتح رد المعلم»: opened with the kept word, no question; both judgements verify against his linked key",
+   "ok": true,
+   "detail": {
+    "asked": false,
+    "rec": [
+     "approved",
+     true
+    ],
+    "les": [
+     "practice",
+     true
+    ]
+   }
+  },
+  {
+   "check": "the approved recital is in her voice mushaf under the highest approval, and An-Nas is certified",
+   "ok": true,
+   "detail": {
+    "nas": [
+     [
+      1,
+      6,
+      "signed"
+     ]
+    ],
+    "tiers": {
+     "signed": 6,
+     "mujaz": 0,
+     "teacher": 0,
+     "family": 0
+    },
+    "cert": [
+     "certified"
+    ]
+   }
+  },
+  {
+   "check": "the recording says «اعتمده: الشيخ أحمد (مجاز) بتوقيعه» and plays after its signature is verified; nothing waits at the teacher any more",
+   "ok": true,
+   "detail": {
+    "approval": "اعتمده: الشيخ أحمد (مجاز) بتوقيعه",
+    "play": "تستمع إلى تسجيلك المعتمد. أوقفه متى شئت.",
+    "counts": "لا تسجيلات جديدة للإرسال"
+   }
+  },
+  {
+   "check": "the child sees his teacher's note, the word he marked, and «أسمع رسالة معلمي»",
+   "ok": true,
+   "detail": {
+    "listen": 1,
+    "marked": 1
+   }
+  }
+ ]
+}

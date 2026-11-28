@@ -1,0 +1,20 @@
+{
+  "results": [
+    {
+      "name": "F01 modified child segmentation must not retain approved badge",
+      "pass": false,
+      "error": "<ul class=\"awsi-mine\"><li><button class=\"btn outline\" data-child-awsi=\"112:1\">سورة الإخلاص · آية 1</button> <span class=\"badge\">✓ اعتمدها الكبار</span></li></ul>"
+    },
+    {
+      "name": "F02 restore must reject alias that canonical playback cannot read",
+      "pass": false,
+      "error": "{\"restoredAwsi\":1,\"storedKeys\":[\"reciter-word-timing:awsi-surah:112:01\"],\"playbackKey\":\"reciter-word-timing:awsi-surah:112:1\"}"
+    },
+    {
+      "name": "C01 chosen vs teacher chronology and completion",
+      "pass": true
+    }
+  ],
+  "passed": 1,
+  "failed": 2
+}

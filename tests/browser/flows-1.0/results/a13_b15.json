@@ -1,0 +1,43 @@
+{
+ "flow": "b15",
+ "results": [
+  {
+   "check": "a direct recital recorded from «تسميع مباشر» on one install, judged «من حفظه», and carried in a backup",
+   "ok": true,
+   "detail": {
+    "claims": [
+     [
+      "الناس",
+      1,
+      6
+     ]
+    ],
+    "reviews": 1,
+    "first": "lesson"
+   }
+  },
+  {
+   "check": "N-A62-R14-01: the preview of the restore on another install says «في النسخة ١ من التسجيلات الجديدة يقول إنه تسميع مباشر أمام شخص… لا يُتحقق منه هنا», beside the choice to adopt the family's judgements",
+   "ok": true,
+   "detail": {
+    "err": "",
+    "note": "في النسخة ١ من التسجيلات الجديدة يقول إنه تسميع مباشر أمام شخص. هذا قول الجهاز الذي صدرت عنه النسخة، ولا يُتحقق منه هنا: لا يثبت به حفظ إلا بحكم «من حفظه» من معلم موثوق، أو بحكم الأسرة إن اخترتَ أدناه أن تعتمد أحكامها.",
+    "adopt": true,
+    "text": "راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ٢٠‏/١٠‏/٢٠٢٦ ٩:٠٠:٢٠ ص\n\nملفات طلاب جديدة: ١\nسجلات جديدة: ٢\nمسودات جديدة غير معتمدة: ٠\nتوقيتات كلمات جديدة: ٠\nأصوات الب"
+   }
+  },
+  {
+   "check": "cancelled: nothing of it entered",
+   "ok": true,
+   "detail": 0
+  },
+  {
+   "check": "a backup of an ordinary lesson says nothing of a direct recital",
+   "ok": true,
+   "detail": {
+    "err": "",
+    "note": 0
+   }
+  }
+ ]
+}

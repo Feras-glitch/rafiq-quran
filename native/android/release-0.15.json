@@ -1,0 +1,31 @@
+{
+  "version": "0.15-test",
+  "versionCode": 15,
+  "productionReady": false,
+  "tests": {
+    "node": 160,
+    "python": 5,
+    "total": 165
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "sourceAndFontAudit": true,
+    "standaloneSyntax": true,
+    "browserObservedWordHighlight": true,
+    "physicalDeviceQA": false,
+    "fullHumanListeningReview": false
+  },
+  "coverage": {
+    "reciter": "husary-64",
+    "timedVerses": 939,
+    "excludedVerses": 56,
+    "childAndTeacherRecordings": false,
+    "aymanAndAwsi": false
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.15-test.apk",
+    "bytes": 547927,
+    "sha256": "2ca3d806802541ee1cd30ffc5c3e4a4b99adeada95daa508dfd5275285ea4b68"
+  }
+}

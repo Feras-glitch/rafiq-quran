@@ -1,0 +1,39 @@
+{
+  "version": "0.10-test",
+  "versionCode": 10,
+  "preparedOn": "2026-10-21",
+  "timezone": "Africa/Cairo",
+  "productionReady": false,
+  "tests": {
+    "node": 90,
+    "python": 5,
+    "total": 95
+  },
+  "checks": {
+    "sourceAndFontAudit": true,
+    "apkAssetsMatch": true,
+    "standaloneScriptsParse": true,
+    "apkSignatureMatchesPrevious": true,
+    "physicalAndroidDevice": false,
+    "realMicrophone": false,
+    "educationalFieldTrial": false
+  },
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "files": [
+    {
+      "filename": "rafiq-quran-0.10-offline.html",
+      "bytes": 1326017,
+      "sha256": "b8cf1e99f235b211dd9d4f9678cd43fc4db54ac7c0881c2d99ab8739b97e0fc7"
+    },
+    {
+      "filename": "rafiq-quran-0.10-test.apk",
+      "bytes": 461171,
+      "sha256": "51f0700f59c9b90e797641362df6427f3f0fcd04ff6f6e541aad38395386c5f5"
+    },
+    {
+      "filename": "rafiq-quran-0.10-test.apk.idsig",
+      "bytes": 5582,
+      "sha256": "7926cbd74ae90c618c94b25d35defadf8549d545219eab9735c200d05e69d4b3"
+    }
+  ]
+}

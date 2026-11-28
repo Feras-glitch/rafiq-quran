@@ -1,0 +1,59 @@
+# Runs the APK on a real Android emulator and drives its WebView with Playwright.
+# Only a debuggable CI build signed with a throwaway key is used; the permanent release key (encrypted, build 30) is never used here.
+# Results are committed to the branch `ci-results` so they can be read without the GitHub API.
+name: android-emulator
+on:
+  push:
+    branches: ['ci/emulator']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [34]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: actions/setup-node@v4
+        with: {node-version: '22'}
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: SDK packages
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+      - name: Build debuggable CI APK
+        run: bash ci/emulator/build_ci_apk.sh
+      - name: Install Playwright (no browsers needed)
+        working-directory: ci/emulator
+        run: npm install --no-audit --no-fund
+      - name: Run scenarios on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -memory 4096 -cores 3 -no-window -gpu swiftshader_indirect -no-snapshot -no-boot-anim -camera-back emulated
+          script: cd ci/emulator && node scenarios.cjs 2>&1 | tee out/run.log || true
+      - name: Publish results to branch ci-results
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/res && cp -r ci/emulator/out/. /tmp/res/ || true
+          cd /tmp/res
+          git init -q && git checkout -q -b ci-results
+          git config user.name "ci" && git config user.email "ci@users.noreply.github.com"
+          mkdir -p "run-${GITHUB_RUN_NUMBER}-api${{ matrix.api }}" && find . -maxdepth 1 -type f -exec mv {} "run-${GITHUB_RUN_NUMBER}-api${{ matrix.api }}/" \;
+          echo "${GITHUB_SHA} run ${GITHUB_RUN_NUMBER}" > "run-${GITHUB_RUN_NUMBER}-api${{ matrix.api }}/SOURCE.txt"
+          git add -A && git commit -qm "emulator results run ${GITHUB_RUN_NUMBER} api ${{ matrix.api }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci-results-${GITHUB_RUN_NUMBER}

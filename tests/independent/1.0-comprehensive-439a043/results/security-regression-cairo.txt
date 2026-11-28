@@ -1,0 +1,24 @@
+✔ C20-01: form 2 is independently computed from canonical metadata and sound SHA256; every changed field loses the signature (122.835385ms)
+✔ C20-02: real signature cannot transfer between record IDs, or certify a forged surah after clean backup restore (137.771368ms)
+✔ C20-03: both backup orders and distinct form-2 pruning timestamps preserve the local sound choice (362.272158ms)
+✔ C20-04: late form-1 review aborts whole teacher pack on marker 2; marker 1 only waits; modern control passes (9.731514ms)
+✔ C20-05: marker-1 backup does not certify via legacy or modern signature after correct authority construction (180.594091ms)
+✔ F20-01: valid unpaired form-1 review arriving during preparation must not lose its only verifiable recording (18.203084ms)
+✔ C20-06: pre-existing unpaired legacy signature is preserved; newly arrived trusted legacy is preserved; modern signature survives (24.949646ms)
+✔ C21-01: signature arriving after the final snapshot but before prune transaction aborts the whole prune (149.534987ms)
+✔ C21-02: signature arriving during cryptographic checking aborts the whole prune (50.526267ms)
+✔ C21-03: stored security revision changed during checking, without refreshing this window, aborts (24.142245ms)
+✔ F21-01: broadcast reload of changed security during checking must not substitute a newer revision for the old eligibility snapshot (17.207255ms)
+✔ C21-04: security change plus reload at the transaction boundary is detected when expected was already captured (14.907253ms)
+✔ C22-01: a newer pairing loaded immediately before revision capture is used to recompute eligibility (139.571397ms)
+✔ C22-02: newer security reloaded during the family-registry read cancels everything (14.386754ms)
+✔ C22-03: reloading unchanged security at the same revision is harmless; authorized pruning still works (28.574921ms)
+✔ C22-04: production saveSecurity increments revisions and refuses a stale competing write (7.742666ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 991.834037

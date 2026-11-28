@@ -1,0 +1,68 @@
+{
+ "flow": "restore_failures",
+ "results": [
+  {
+   "check": "wrong password: refused with a clear message, the device unchanged, nothing staged",
+   "ok": true,
+   "detail": "عبارة المرور غير صحيحة، أو الملف تالف."
+  },
+  {
+   "check": "a corrupted byte: refused with a clear message, the device unchanged, nothing staged",
+   "ok": true,
+   "detail": "ملف النسخة تالف عند السجل 2."
+  },
+  {
+   "check": "a truncated file: refused with a clear message, the device unchanged, nothing staged",
+   "ok": true,
+   "detail": "النسخة ناقصة: انتهى الملف قبل نهايتها."
+  },
+  {
+   "check": "cancel at the preview: rows were staged, then removed; the device unchanged",
+   "ok": true,
+   "detail": 1
+  },
+  {
+   "check": "concurrency: a change from another window after the preview stops the commit; that change is kept",
+   "ok": true,
+   "detail": "تغيّرت بيانات الجهاز بعد المعاينة؛ أعد فتح النسخة قبل الاستعادة. لم يتغير شيء."
+  },
+  {
+   "check": "lock policy changed after the preview: the commit is refused, the adults space relocks, the device unchanged, nothing staged",
+   "ok": true,
+   "detail": [
+    "bumped",
+    {
+     "err": "",
+     "open": false,
+     "toast": "أُلغيت الاستعادة؛ لم يتغير شيء.",
+     "locked": true
+    }
+   ]
+  },
+  {
+   "check": "reload in the middle of staging: leftovers are removed on the next opening; the device unchanged",
+   "ok": true,
+   "detail": {
+    "left_before_opening": 2
+   }
+  },
+  {
+   "check": "full storage while staging (in the worker): a clear message, the device unchanged, nothing left staged",
+   "ok": true,
+   "detail": "امتلأت مساحة التخزين على هذا الجهاز؛ لم يتغير شيء. حرّر مساحة ثم أعد المحاولة."
+  },
+  {
+   "check": "full storage inside the final commit (in the worker, 1.0 r3): a clear message, the device unchanged, nothing left staged",
+   "ok": true,
+   "detail": "امتلأت مساحة التخزين على هذا الجهاز؛ لم يتغير شيء. حرّر مساحة ثم أعد المحاولة."
+  },
+  {
+   "check": "after all of that, the same file restores normally",
+   "ok": true,
+   "detail": [
+    "OK::راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ٣٠‏/١٠‏/٢٠٢٦ ٢:٤٢:٢٠ م\n\nملفات طلاب جديدة: ١\nسجلات جديدة: ٨\nمسودات جديدة غي",
+    8
+   ]
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "commit": "d12751a",
+  "base": "47c8623",
+  "date": "2026-11-11",
+  "finding": "N-A53-B16-01",
+  "verdict": "closed",
+  "new_findings": [],
+  "independent_previous": {
+    "unchanged": true,
+    "UTC": [
+      4,
+      5,
+      6,
+      15,
+      18
+    ],
+    "Africa/Cairo": [
+      4,
+      5,
+      6,
+      15,
+      18
+    ]
+  },
+  "additional_probes": {
+    "UTC": "4/4",
+    "Africa/Cairo": "4/4"
+  },
+  "general": {
+    "UTC": {
+      "pass": 674,
+      "total": 676
+    },
+    "Africa/Cairo": {
+      "pass": 674,
+      "total": 676
+    }
+  },
+  "unavailable": [
+    "scripts/quran-source.txt",
+    "scripts/sources/qpc-hafs-word-by-word.db"
+  ],
+  "limitations": [
+    "No browser, emulator, physical device, APK or Windows package executed or verified by this review.",
+    "Emulator run 49 is implementer evidence only."
+  ],
+  "scope": "Production retentionOf; version changes and modified tests inspected."
+}

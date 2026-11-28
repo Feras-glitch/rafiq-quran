@@ -1,0 +1,56 @@
+{
+  "version": "0.24-test",
+  "versionCode": 24,
+  "productionReady": false,
+  "tests": {
+    "node": 259,
+    "python": 5,
+    "javaExport": 17,
+    "total": 281,
+    "newMultipartTests": 16,
+    "newDeferredPickerTests": 2
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 54,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 37,
+    "sourceAndFontAudit": true,
+    "realSourceOver96MiBPartitioned": true,
+    "over160MiBRejected": true,
+    "signedReviewAfterEncryptedPartsRoundTrip": true,
+    "browserMissingPartsRejected": true,
+    "browserMultipleFileChooser": true,
+    "browserFourUnorderedPartsRestored": true,
+    "browserRestoredDraftAndTiming": true,
+    "browserReimportPreviewAllZero": true,
+    "browserExportPlanPrepared": true,
+    "nativeMultipleSelectionCompiled": true,
+    "nativePickerDeferredUntilAdultResumeUnitTested": true,
+    "browserDownloadCompletionVerified": false,
+    "androidMultiFilePickerPhysicalQA": false,
+    "physicalDeviceQA": false
+  },
+  "multipart": {
+    "format": "rafiq-learning-part",
+    "version": 1,
+    "partPlaintextLimitBytes": 58720256,
+    "totalPlaintextLimitBytes": 167772160,
+    "selectedInputLimitBytes": 268435456,
+    "maxParts": 64,
+    "fileLimitBytes": 100663296,
+    "recordLimit": 4000,
+    "completeManifestRequired": true,
+    "restore": "existing extended-backup preview and single IDB transaction",
+    "nativeSavedStatus": "only modern exporter saved acknowledgement; session only",
+    "ordinaryBackupTimestamp": "not advanced by individual parts",
+    "memoryLimit": "combined restore still loads records and audio in memory"
+  },
+  "awsiWordTiming": "No new matching verified word timing integrated",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.24-test.apk",
+    "bytes": 647518,
+    "sha256": "e3fcbd53ac600e45f7f5b14ec88626b43954ea18f8785b39154a7fb46d822ef1"
+  }
+}

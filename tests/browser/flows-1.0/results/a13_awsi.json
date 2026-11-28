@@ -1,0 +1,143 @@
+{
+ "flow": "awsi",
+ "results": [
+  {
+   "check": "child home: «أختار السورة التي أحفظها» and «قسّم آية مع العوسي» are there, with an empty list of his ayat",
+   "ok": true,
+   "detail": {
+    "chooser": true,
+    "activity": true,
+    "list": "لم تقسّم آيات بعد. ابدأ بآية قصيرة!"
+   }
+  },
+  {
+   "check": "a surah whose Awsi audio is not on the device: the child is told to ask the adults",
+   "ok": true,
+   "detail": "صوت الشيخ العوسي لهذه السورة غير موجود على الجهاز؛ اطلب من الكبار تنزيله."
+  },
+  {
+   "check": "a try with missed words: the missed words are marked, «لا بأس، أعد», nothing to save yet",
+   "ok": true,
+   "detail": {
+    "status": "فاتتك ٣ من الكلمات (الملوّنة). لا بأس، أعد الاستماع والضغط.",
+    "missed": 3,
+    "save": true
+   }
+  },
+  {
+   "check": "tapping each word as it is heard (at ¾ speed): «أحسنت! شاهد الأضواء», save enabled",
+   "ok": true,
+   "detail": {
+    "status": "✧ أحسنت! شاهد الأضواء على تقسيمك.",
+    "rate": 0.75
+   }
+  },
+  {
+   "check": "«أشاهد الأضواء»: the lights walk over the words in order on his own segmentation",
+   "ok": true,
+   "detail": {
+    "lit": [
+     "83596",
+     "83597",
+     "83598",
+     "83599"
+    ],
+    "words": [
+     "83596",
+     "83597",
+     "83598",
+     "83599"
+    ]
+   }
+  },
+  {
+   "check": "«أحفظ تقسيمي»: his draft is saved under his key; boundaries land at the pauses (within 60 ms of each word start)",
+   "ok": true,
+   "detail": {
+    "starts": [
+     4687,
+     5383,
+     6093,
+     6816
+    ],
+    "expected": [
+     4683,
+     5397,
+     6111,
+     6825
+    ],
+    "result": "✧ حُفظ تقسيمك! سيراجعه الكبار."
+   }
+  },
+  {
+   "check": "«آيات قسّمتُها» lists the ayah, waiting for the adults",
+   "ok": true,
+   "detail": "سورة الإخلاص · آية ١ تنتظر الكبار"
+  },
+  {
+   "check": "adults: «تقسيمات الأطفال للعوسي» lists the child's ayah, waiting for review",
+   "ok": true,
+   "detail": "طالب جديد · سورة الإخلاص · آية ١ · ينتظر المراجعة راجع واعتمد"
+  },
+  {
+   "check": "the review opens with the child's segmentation, nudges per word, and «اعتمد تقسيم <name>»",
+   "ok": true,
+   "detail": {
+    "rows": 8,
+    "save": "اعتمد تقسيم طالب جديد",
+    "note": "تقسيم طالب جديد. شاهد الأضواء وصحّح ما يلزم ثم اعتمده؛ يصبح توقيت هذه الآية المشترك مع اسمه."
+   }
+  },
+  {
+   "check": "approval needs the listening confirmation",
+   "ok": true,
+   "detail": "راجع حدود الكلمات بالاستماع ثم أكد المراجعة."
+  },
+  {
+   "check": "approved: the shared Awsi timing of this ayah, origin child-approved with the child's id, marked corrected",
+   "ok": true,
+   "detail": {
+    "origin": "child-approved",
+    "by": true,
+    "corrected": true,
+    "s2": 6143
+   }
+  },
+  {
+   "check": "word following names the child for an approved timing",
+   "ok": true,
+   "detail": {
+    "name": "طالب جديد"
+   }
+  },
+  {
+   "check": "the child sees «✓ اعتمدها الكبار» on his ayah",
+   "ok": true,
+   "detail": "سورة الإخلاص · آية ١ ✓ اعتمدها الكبار"
+  },
+  {
+   "check": "N-A20-01: a different segmentation saved later: «نسختك السابقة معتمدة؛ الجديدة تنتظر الكبار», no ✓, the shared timing unchanged",
+   "ok": true,
+   "detail": {
+    "list": "سورة الإخلاص · آية ١ نسختك السابقة معتمدة؛ الجديدة تنتظر الكبار",
+    "result": "✧ حُفظ تقسيمك! سيراجعه الكبار. اقتربتَ من التوقيت المشترك في ٢ من ٤ كلمات.",
+    "same_shared": true
+   }
+  },
+  {
+   "check": "N-A20-01: the adults see «تقسيمه السابق هو المعتمد؛ هذا ينتظر المراجعة»",
+   "ok": true,
+   "detail": "طالب جديد · سورة الإخلاص · آية ١ · تقسيمه السابق هو المعتمد؛ هذا ينتظر المراجعة راجع واعتمد"
+  },
+  {
+   "check": "A11: restoring the backup on a second install brings the shared timing and the child's segmentation",
+   "ok": true,
+   "detail": {
+    "restore": "OK::راجع النسخة قبل الاستعادة\n\nنسخة أُنشئت في ٢٠‏/١٠‏/٢٠٢٦ ٩:٠٠:٥٨ ص\n\nملفات طلاب جديدة: ١\nسجلات جديدة: ٠\nمسودات جديدة غير معتمدة: ٠\nتوقيتات كلمات جديدة: ٠\nأصوات البيت: ٠ جديدة\nتوقيت كلمات العوسي وتقسي",
+    "shared": true,
+    "child": 1,
+    "err": ""
+   }
+  }
+ ]
+}

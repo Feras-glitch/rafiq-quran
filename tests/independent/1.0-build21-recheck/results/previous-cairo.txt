@@ -1,0 +1,23 @@
+✔ N-R19-01: a teacher's signature on one recording does not carry over to a record whose sound was removed and whose content was changed (76.09412ms)
+✔ N-R19-01: the same with a signature made before build 20 (form 1), with either marker (5.020674ms)
+✔ N-R19-01, backup: the forged record does not pass a restore on a clean install (version 2), or arrives with its signature not counted (version 1) (205.409776ms)
+✔ N-R19-02: the confirmation says approved lessons of a surah whole in the mushaf are offered too, and no longer that approved recordings stay (16.755473ms)
+✔ N-R19-03: a confirmation in a window with an old copy does not remove the sound of a recording another window approved meanwhile (8.091713ms)
+✔ N-R19-03: nor while that window's judgement is saved but not yet in the family's registry (2.84594ms)
+✔ N-R20-01: a form-1 signature by a teacher not linked here, arriving during the preparation, keeps the sound it needs (6.485758ms)
+✔ N-R20-01, controls: the same from a linked teacher keeps the sound; a form-2 signature lets it go and stays valid (11.415445ms)
+✔ C20-01: form 2 is independently computed from canonical metadata and sound SHA256; every changed field loses the signature (81.980592ms)
+✔ C20-02: real signature cannot transfer between record IDs, or certify a forged surah after clean backup restore (82.178546ms)
+✔ C20-03: both backup orders and distinct form-2 pruning timestamps preserve the local sound choice (270.818233ms)
+✔ C20-04: late form-1 review aborts whole teacher pack on marker 2; marker 1 only waits; modern control passes (6.296102ms)
+✔ C20-05: marker-1 backup does not certify via legacy or modern signature after correct authority construction (124.474572ms)
+✔ F20-01: valid unpaired form-1 review arriving during preparation must not lose its only verifiable recording (11.208693ms)
+✔ C20-06: pre-existing unpaired legacy signature is preserved; newly arrived trusted legacy is preserved; modern signature survives (18.800152ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 683.494811

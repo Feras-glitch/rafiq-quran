@@ -1,0 +1,53 @@
+{
+  "version": "0.27-test",
+  "versionCode": 27,
+  "productionReady": false,
+  "tests": {
+    "node": 308,
+    "python": 5,
+    "javaExport": 17,
+    "total": 330
+  },
+  "checks": {
+    "apkAssetsMatch": true,
+    "apkAssetCount": 59,
+    "standaloneSyntax": true,
+    "standaloneScriptCount": 42,
+    "sourceAndFontAudit": true,
+    "browserSyntheticActivityPreview": true,
+    "browserSingleWordHelp": true,
+    "browserSmallTeacherAttemptAndVerify": true,
+    "browserLightDayAndGarden": true,
+    "browserFixtureEventsUnchanged": true,
+    "authenticatedEndToEndBrowserSession": false,
+    "physicalDeviceQA": false
+  },
+  "activities": {
+    "curtain": "four user-selected levels; single-word or complete reveal; original complete verses within task",
+    "smallTeacher": "prepare, attempt, verify; no automatic audio assessment",
+    "learningEventsWritten": false,
+    "masteryGranted": false
+  },
+  "garden": {
+    "basis": "unique recorded practice/submission days for current student",
+    "maxVisualLeaves": 7,
+    "absencePenalty": false,
+    "streakRequirement": false
+  },
+  "lightDay": {
+    "newMaterialQuota": "up to three original lines within task",
+    "normalQuotaChanged": false,
+    "reviewDatesOrBoundsChanged": false,
+    "persistence": "current date in account/student-scoped sessionStorage; memory fallback",
+    "backupIncluded": false,
+    "blockedDuringDraftOrRecording": true
+  },
+  "localRecordingEncryption": false,
+  "awsiWordTiming": "No new matching verified word timing integrated",
+  "certificateSha256": "25bcc08c9271c95eb15cafe9c8aa3953418871d7173463846111caa70675f34a",
+  "apk": {
+    "filename": "rafiq-quran-0.27-test.apk",
+    "bytes": 664256,
+    "sha256": "4fd95c5c4e4d4346cb22891706b60b8e9c1d4220b0b6aa67d2ec39ac6fd343d5"
+  }
+}
