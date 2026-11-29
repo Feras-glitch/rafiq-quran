@@ -256,6 +256,12 @@ function basairRecorderGet() {
   });
   return basairRecorder;
 }
+function basairCanRecord() {
+  return (
+    (typeof RQNativeRecorder !== 'undefined' && RQNativeRecorder.supported(window.RQNative)) ||
+    (!!navigator.mediaDevices?.getUserMedia && !!window.MediaRecorder)
+  );
+}
 async function basairSendExplain(sid, unit) {
   const v = companionGet(sid),
     a = basairDraft && RQCompanion.audioParts(basairDraft.audio);
@@ -299,6 +305,7 @@ async function basairSendExplain(sid, unit) {
   if (status === 'uploading') throw Error('لم يكتمل الإرسال؛ أعد المحاولة.');
   basairPatch(sid, x => ({ ...x, explains: { ...(x.explains || {}), [unit.id]: { day: localDay(), client: basairDraft.client } } }));
   basairDraft = { ...basairDraft, status: 'sent' };
+  basairPatch(sid, x => ({ ...x, needExplain: x.needExplain?.unit?.id === unit.id ? null : x.needExplain }));
 }
 
 /* ===== الجلسة ===== */
@@ -345,6 +352,11 @@ function basairDue(sid = state.activeStudentId) {
 function basairStart(sid = state.activeStudentId) {
   basairMsg = '';
   basairDraft = null;
+  const need = basairGet(sid).needExplain;
+  if (need) {
+    basairRun = { sid, kind: 'explain', unit: need.unit, track: need.track, items: [], phase: 'explain' };
+    return basairPaint();
+  }
   const due = basairDue(sid);
   if (due.length) {
     basairRun = {
@@ -573,6 +585,8 @@ function basairFinishUnit() {
   basairLog(r.sid, RQBasair.logRow(kind, r.unit, r.track, r.day || d, r.correct, total, String(rec.attempts), basairChild(r.sid)));
   r.result = kind;
   r.phase = 'result';
+  /* «أشرح بصوتي» إلزامية في كل جلسة مقطع (قرار المربي 29 نوفمبر): تبقى مطلوبة حتى تُرسل، ولو ترك الطفل التطبيق */
+  basairPatch(r.sid, x => ({ ...x, needExplain: { unit: r.unit, day: r.day || d, track: r.track } }));
   basairPaint();
   if (r.track === 'explorer') basairSay(kind === 'failed' ? 'نعيده في جلسة قادمة' : 'أحسنت');
 }
@@ -593,7 +607,7 @@ function basairHomeCard() {
       const r = b.units?.[u.id];
       return basairOpenSurah(b, u.surah) && !['passed', 'listened'].includes(r?.status) && !(r?.status === 'failed' && r.last === today);
     }).length,
-    line = due ? `مراجعة ${basairDigits(due)} · ` : '';
+    line = (b.needExplain ? 'بقي شرحك بصوتك · ' : '') + (due ? `مراجعة ${basairDigits(due)} · ` : '');
   return `<a class="bx-home${typeof youngMode === 'function' && youngMode() ? ' young-go young-soft' : ''}" href="#basair"><span class="bx-mark" aria-hidden="true">✦</span><strong>بصائر</strong><small>${esc(line)}${left ? 'معنى ما حفظت' : units.length && units.every(u => ['passed', 'listened'].includes(b.units?.[u.id]?.status)) ? 'أنجزت مقاطع أسبوعك' : 'معاني ما تحفظ'}</small></a>`;
 }
 function basairPage() {
@@ -629,6 +643,7 @@ function basairInner() {
 }
 function basairStartMarkup(sid) {
   const b = basairGet(sid),
+    need = b.needExplain,
     units = basairUnits(sid),
     due = basairDue(sid),
     next = basairNextUnit(sid),
@@ -669,7 +684,8 @@ function basairStartMarkup(sid) {
   return `${units.length ? `<ul class="bx-units">${rows}</ul>` : '<p>لا مقاطع لك من اللوحة في هذا الأسبوع بعد.</p>'}
     ${amal.length ? `<div class="bx-amal"><strong>عمل الأسبوع</strong>${amal.map(m => `<p>${esc(m.t)}</p>`).join('')}</div>` : ''}
     ${explains.length ? `<ul class="bx-explains">${explains.join('')}</ul>` : ''}
-    ${due.length || next ? `<button type="button" class="btn bx-go" data-bx="start">${due.length ? `ابدأ بالمراجعة (${basairDigits(due.length)})` : 'ابدأ'}</button>` : units.length && units.every(u => ['passed', 'listened'].includes(b.units?.[u.id]?.status)) ? '<p class="bx-done">أحسنت، أنجزت مقاطع أسبوعك. تأتيك المراجعة في موعدها.</p>' : ''}
+    ${need ? `<p class="bx-status warn">بقي شرحك بصوتك لسورة ${esc(basairSurahName(need.unit.surah))}، ${esc(basairRange(need.unit))}.</p><button type="button" class="btn bx-go" data-bx="start">🎙 أشرح الآن</button>` : ''}
+    ${need ? '' : due.length || next ? `<button type="button" class="btn bx-go" data-bx="start">${due.length ? `ابدأ بالمراجعة (${basairDigits(due.length)})` : 'ابدأ'}</button>` : units.length && units.every(u => ['passed', 'listened'].includes(b.units?.[u.id]?.status)) ? '<p class="bx-done">أحسنت، أنجزت مقاطع أسبوعك. تأتيك المراجعة في موعدها.</p>' : ''}
     <p class="muted bx-note">${track === 'explorer' ? 'تسمع الآيات وشرحها، ثم تختار الصورة المناسبة، ثم تشرح بصوتك.' : 'تسمع الآيات وشرحها، ثم خمسة أسئلة، ثم تشرح بصوتك. تجتاز بأربعة صحيحة من أول مرة.'}</p>
     ${basairStatusLine()}${basairCredits()}`;
 }
@@ -749,7 +765,7 @@ function basairResultMarkup(r) {
         : r.result === 'passed'
           ? `أحسنت! ${basairDigits(r.correct)} من ${basairDigits(n)} من أول مرة. تأتيك مراجعته غداً.`
           : `${basairDigits(r.correct)} من ${basairDigits(n)} من أول مرة. نعيده في جلسة قادمة ببنود أخرى.`;
-  return `<p class="bx-result ${r.result}">${esc(text)}</p><button type="button" class="btn bx-go" data-bx="explain">🎙 أشرح بصوتي</button><button type="button" class="btn outline" data-bx="end">أكتفي اليوم</button>`;
+  return `<p class="bx-result ${r.result}">${esc(text)}</p><button type="button" class="btn bx-go" data-bx="explain">🎙 أشرح بصوتي</button>`;
 }
 function basairExplainMarkup(r) {
   const sent = basairDraft?.status === 'sent';
@@ -758,7 +774,13 @@ function basairExplainMarkup(r) {
     ${basairDraft ? `<audio controls src="${esc(basairDraft.audio)}"></audio>` : ''}
     ${basairDraft && !sent ? `<button type="button" class="btn" data-bx="send"${basairSending ? ' disabled' : ''}>${basairSending ? 'يُرسل…' : 'أرسل شرحي'}</button>` : ''}
     ${sent ? '<p class="bx-ok">أُرسل شرحك. يصل آية بعد موافقة ولي الأمر.</p>' : '<p class="muted">يصل شرحك آية بعد موافقة ولي الأمر.</p>'}
-    ${basairStatusLine()}<button type="button" class="btn outline" data-bx="end">${sent ? 'إنهاء' : 'لاحقاً'}</button>`;
+    ${basairStatusLine()}${
+      sent
+        ? '<button type="button" class="btn bx-go" data-bx="end">إنهاء</button>'
+        : !basairCanRecord()
+          ? '<p class="bx-status warn">التسجيل لا يعمل على هذا الجهاز. يتخطاه أحد الكبار من مساحة الكبار.</p>'
+          : ''
+    }${!sent && !isChildView() ? '<button type="button" class="btn outline" data-bx="skip">تخطٍّ (للكبار)</button>' : ''}`;
 }
 function basairDoneMarkup(sid) {
   const left = basairNextUnit(sid);
@@ -794,16 +816,20 @@ async function basairClick(e) {
   if (a === 'explain') {
     r.phase = 'explain';
     basairDraft = null;
+    if (r.track === 'explorer') basairSay('اشرح بصوتك ما فهمت');
+    return basairPaint();
+  }
+  if (a === 'skip') {
+    if (isChildView()) return;
+    basairPatch(sid, x => ({ ...x, needExplain: null }));
+    basairRun = { sid, kind: 'none', phase: 'done' };
+    basairDraft = null;
     return basairPaint();
   }
   if (a === 'rec') {
     const m = basairRecorderGet();
     if (m.active) return void m.stop(true);
-    if (
-      !(typeof RQNativeRecorder !== 'undefined' && RQNativeRecorder.supported(window.RQNative)) &&
-      (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
-    )
-      return toast('التسجيل يحتاج متصفحاً داعماً أو التطبيق المثبت.');
+    if (!basairCanRecord()) return toast('التسجيل يحتاج متصفحاً داعماً أو التطبيق المثبت.');
     basairDraft = null;
     return void m.start({ basair: r.unit.id });
   }
@@ -819,6 +845,7 @@ async function basairClick(e) {
     return basairPaint();
   }
   if (a === 'end') {
+    if (basairGet(sid).needExplain && basairDraft?.status !== 'sent') return basairPaint();
     basairStopAudio();
     if (basairRecorder?.active) await basairRecorder.stop(false);
     basairRun = { sid, kind: 'none', phase: 'done' };

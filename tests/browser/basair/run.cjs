@@ -205,12 +205,14 @@ async function testBlob() {
           return J(b.p_rows.length);
         }
         if (fn === 'recording_begin') {
-          window.__bx.rec[b.p_client_id] = { begin: b, parts: 0, child };
-          return J([{ id: '00000000-0000-4000-8000-000000000001', status: 'uploading', have: [] }]);
+          const n = Object.keys(window.__bx.rec).length + 1,
+            id = '00000000-0000-4000-8000-' + String(n).padStart(12, '0');
+          window.__bx.rec[b.p_client_id] = { begin: b, parts: 0, child, id };
+          return J([{ id, status: 'uploading', have: [] }]);
         }
         if (fn === 'recording_verdicts') return J(window.__bx.verdicts || []);
         if (fn === 'recording_chunk') {
-          const r = Object.values(window.__bx.rec)[0];
+          const r = Object.values(window.__bx.rec).find(x => x.id === b.p_id);
           r.parts++;
           return J(r.parts === r.begin.p_chunks ? 'awaiting' : 'uploading');
         }
@@ -224,6 +226,18 @@ async function testBlob() {
     { blob }
   );
   const text = () => page.evaluate(() => document.querySelector('#basairRoot')?.innerText || '');
+  /* «أشرح بصوتي» إلزامية: تسجيل ثم إرسال ثم إنهاء */
+  const explainNow = async () => {
+    if (await page.locator('[data-bx=explain]').count()) await page.click('[data-bx=explain]');
+    await page.click('[data-bx=rec]');
+    await page.waitForTimeout(1300);
+    await page.click('[data-bx=rec]');
+    await waitText(/أرسل شرحي/);
+    await page.click('[data-bx=send]');
+    const sent = await waitText(/أُرسل شرحك/);
+    await page.click('[data-bx=end]');
+    return sent;
+  };
   const waitText = async (re, ms = 15000) => {
     for (let i = 0; i < ms / 100; i++) {
       if (re.test(await text())) return true;
@@ -385,7 +399,29 @@ async function testBlob() {
     failed.result === 'failed' && failed.rec.status === 'failed' && !failed.open,
     failed
   );
-  await page.click('[data-bx=end]');
+  ok(
+    'بعد النتيجة: لا خروج دون الشرح («أشرح بصوتي» إلزامية)',
+    !(await page.locator('[data-bx=end]').count()) && (await page.locator('[data-bx=explain]').count()) === 1,
+    await text()
+  );
+  await page.click('[data-bx=explain]');
+  ok(
+    'في شاشة الشرح: لا «لاحقاً» ولا تخطٍّ للطفل',
+    !(await page.locator('[data-bx=end]').count()) && !(await page.locator('[data-bx=skip]').count()),
+    await text()
+  );
+  /* ترك التطبيق قبل الشرح: يبقى مطلوباً عند العودة، قبل أي شيء */
+  await page.evaluate(() => {
+    basairRun = null;
+    location.hash = 'home';
+    render();
+    location.hash = 'basair';
+    render();
+  });
+  ok('الشرح المطلوب يسبق كل شيء عند العودة', await waitText(/بقي شرحك بصوتك/), await text());
+  await page.click('[data-bx=start]');
+  ok('ثم يُرسل فيُغلق', await explainNow(), await text());
+  ok('لا شرح مطلوب بعد الإرسال', await page.evaluate(() => !basairGet('kid1').needExplain), null);
   const again = await page.evaluate(() => {
     basairRun = null;
     basairPaint();
@@ -464,6 +500,7 @@ async function testBlob() {
     l3.length === 1 && l3[0].kind === 'listened' && l3[0].total === 0 && l3[0].track === 'explorer',
     l3
   );
+  ok('المستكشف: «أشرح بصوتي» بعد الاستماع، ثم يُرسل', await explainNow(), await text());
   // 6. المستكشف بالصور: مقطع الطارق 10–17 فيه صورتان من البيان الحقيقي
   await page.evaluate(() => {
     const v = companionGet('kid3');
@@ -505,7 +542,7 @@ async function testBlob() {
   }
   const ex4 = await page.evaluate(() => ({ result: basairRun.result, correct: basairRun.correct }));
   ok('بالصور: مجتاز بالبندين كليهما', ex4.result === 'passed' && ex4.correct === 2, ex4);
-  await page.click('[data-bx=end]');
+  await explainNow();
   const credits = await page.evaluate(() => {
     basairRun = null;
     basairPaint();
