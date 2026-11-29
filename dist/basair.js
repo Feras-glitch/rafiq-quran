@@ -19,6 +19,7 @@ let basairCache = { key: '', data: null, ayah: null },
   basairRecTimer = 0,
   basairDraft = null,
   basairSending = false;
+const basairTempUrls = new Set();
 
 function basairKey(sid = state.activeStudentId) {
   return 'rq-basair:' + (typeof runtimeAccount !== 'undefined' && runtimeAccount ? runtimeAccount.id + ':' : '') + sid;
@@ -82,11 +83,30 @@ async function basairFetch(sid = state.activeStudentId, force = false) {
       error: ''
     }));
     await basairFlush(sid);
+    await basairExplainVerdicts(sid);
     return true;
   } catch (e) {
     basairPatch(sid, x => ({ ...x, error: e.message || 'تعذر الاتصال' }));
     return false;
   }
+}
+/* حالة ما أرسله الطفل من «أشرح بصوتي»: عند ولي الأمر، عند المعلمة، سمعته، مع ملاحظتها */
+async function basairExplainVerdicts(sid = state.activeStudentId) {
+  const v = companionGet(sid),
+    ex = basairGet(sid).explains || {};
+  if (!v || !Object.keys(ex).length || !navigator.onLine) return;
+  try {
+    const rows = await companionRpc(v.link, 'recording_verdicts', {});
+    if (!Array.isArray(rows)) return;
+    basairPatch(sid, x => {
+      const next = { ...(x.explains || {}) };
+      for (const [u, e] of Object.entries(next)) {
+        const row = rows.find(r => r.client_id === e.client);
+        if (row) next[u] = { ...e, status: String(row.status || ''), note: row.note ? String(row.note).slice(0, 300) : '' };
+      }
+      return { ...x, explains: next };
+    });
+  } catch {}
 }
 /* السجل يُرسل حين يتاح الاتصال؛ الخادم يتجاهل السطر المكرر بمعرّفه */
 async function basairFlush(sid = state.activeStudentId) {
@@ -98,6 +118,13 @@ async function basairFlush(sid = state.activeStudentId) {
     basairPatch(sid, x => ({ ...x, outbox: (x.outbox || []).filter(r => !rows.some(y => y.id === r.id)) }));
   } catch {}
 }
+let basairFlushAt = 0;
+function basairFlushAll(force = false) {
+  if (!navigator.onLine || (!force && Date.now() - basairFlushAt < 60000)) return;
+  basairFlushAt = Date.now();
+  for (const st of state.students || []) if ((basairGet(st.id).outbox || []).length) void basairFlush(st.id);
+}
+if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('online', () => basairFlushAll(true));
 function basairLog(sid, row) {
   basairPatch(sid, x => ({ ...x, outbox: [...(x.outbox || []).filter(r => r.id !== row.id), row].slice(-200) }));
   void basairFlush(sid);
@@ -108,6 +135,8 @@ async function basairOpen(sid = state.activeStudentId) {
   if (basairCache.key === hex && basairCache.data) return basairCache;
   const data = await RQBasair.decrypt(RQ_BASAIR_BLOB, hex);
   basairCache = { key: hex, data, ayah: RQBasair.ayahIndex(mushaf.words) };
+  const hashes = Object.fromEntries(data.surahs.filter(x => x.basair).map(x => [x.s, x.basair.hash]));
+  basairPatch(sid, x => ({ ...x, hashes }));
   return basairCache;
 }
 const basairSurah = n => basairCache.data?.surahs.find(s => s.s === n && s.basair) || null;
@@ -127,7 +156,11 @@ async function basairAyahSrc(s, a) {
   const id = basairReciter();
   try {
     const rec = typeof clipGet === 'function' ? await clipGet(RQAudioCore.key(s, a, id)) : null;
-    if (rec?.blob) return URL.createObjectURL(rec.blob);
+    if (rec?.blob) {
+      const u = URL.createObjectURL(rec.blob);
+      basairTempUrls.add(u);
+      return u;
+    }
   } catch {}
   return navigator.onLine ? RQAudioCore.url(s, a, id) : null;
 }
@@ -180,6 +213,7 @@ async function basairPlay(srcs, done) {
       basairPlayer.play().catch(() => res(false));
     });
     if (!ok) failed++;
+    if (basairTempUrls.delete(url)) URL.revokeObjectURL(url);
   }
   if (token !== basairPlayToken) return;
   basairPlaying = false;
@@ -268,18 +302,39 @@ async function basairSendExplain(sid, unit) {
 }
 
 /* ===== الجلسة ===== */
+/* المقطع التالي: المفتوح اليوم أولاً (يُستأنف)، ثم الأقدم مما لم يُجتز. ما أخفق فيه اليوم ينتظر الغد (المراجعة 3) */
 function basairNextUnit(sid = state.activeStudentId) {
-  const b = basairGet(sid);
-  return basairUnits(sid).find(u => {
+  const b = basairGet(sid),
+    today = localDay(),
+    open = b.open && b.open.day === today ? b.open.unit.id : null;
+  const ok = u => {
     const s = basairSurah(u.surah),
-      st = b.units?.[u.id]?.status;
-    return s && RQBasair.approved(s, b.reviews) && st !== 'passed' && st !== 'listened';
-  });
+      r = b.units?.[u.id];
+    return (
+      s &&
+      RQBasair.approved(s, b.reviews) &&
+      r?.status !== 'passed' &&
+      r?.status !== 'listened' &&
+      !(r?.status === 'failed' && r.last === today)
+    );
+  };
+  const units = basairUnits(sid);
+  return units.find(u => u.id === open && ok(u)) || units.find(ok);
+}
+/* السورة مفتوحة للطفل بما حُفظ من آخر فتح للنص (لبطاقة البيت قبل فك النص) */
+function basairOpenSurah(b, n) {
+  const h = b.hashes?.[n],
+    r = (b.reviews || []).find(x => +x.surah === n);
+  return !!h && !!r && r.status === 'approved' && r.hash === h;
 }
 function basairDue(sid = state.activeStudentId) {
   const b = basairGet(sid),
     track = basairTrack(sid);
-  return RQBasair.due(b.units, localDay())
+  const ok = r => {
+    const s = basairSurah(r.surah);
+    return !!s && RQBasair.approved(s, b.reviews) && !!RQBasair.reviewItem(s, r, track, localDay(), basairCtx());
+  };
+  return RQBasair.due(b.units, localDay(), ok)
     .map(r => {
       const s = basairSurah(r.surah),
         unit = { id: r.id, surah: r.surah, from: r.from, to: r.to };
@@ -309,19 +364,96 @@ function basairStart(sid = state.activeStudentId) {
   }
   basairStartUnit(sid);
 }
+/* الجلسة تُحفظ عند كل إجابة (المراجعة 2): المتروكة اليوم تُستأنف حيث وقفت، والمتروكة من يوم سابق تُحسب محاولةً بما أُجيب، وما لم يُجب خطأ */
+function basairSaveOpen(r) {
+  if (r.kind !== 'unit') return;
+  basairPatch(r.sid, x => ({
+    ...x,
+    open: {
+      day: r.day,
+      unit: r.unit,
+      track: r.track,
+      items: r.items,
+      i: r.i,
+      correct: r.correct,
+      miss: [...r.miss],
+      off: r.off,
+      seq: r.seq,
+      answered: r.answered,
+      heard: r.heard,
+      phase: r.phase
+    }
+  }));
+}
+function basairCloseStale(sid) {
+  const o = basairGet(sid).open;
+  if (!o || o.day === localDay()) return;
+  const total = o.items.length,
+    began = o.i > 0 || o.answered || (o.miss || []).length > 0;
+  /* لم يُجب شيئاً (أو مقطع استماع لم يكتمل): لا تُحسب محاولة */
+  if (!total || !began) return void basairPatch(sid, x => ({ ...x, open: null }));
+  basairPatch(sid, x => {
+    const rec = RQBasair.afterSession(x.units?.[o.unit.id], o.unit, o.track, o.day, o.correct, total);
+    return {
+      ...x,
+      open: null,
+      units: {
+        ...(x.units || {}),
+        [o.unit.id]: { ...rec, asked: [...(x.units?.[o.unit.id]?.asked || []), ...o.items.map(i => i.id)].slice(-80) }
+      }
+    };
+  });
+  const kind = RQBasair.passes(o.correct, total) ? 'passed' : 'failed';
+  basairLog(
+    sid,
+    RQBasair.logRow(
+      kind,
+      o.unit,
+      o.track,
+      o.day,
+      o.correct,
+      total,
+      'o' + (basairGet(sid).units?.[o.unit.id]?.attempts || 0),
+      basairChild(sid)
+    )
+  );
+}
 function basairStartUnit(sid = state.activeStudentId) {
+  basairCloseStale(sid);
   const unit = basairNextUnit(sid);
   if (!unit) {
     basairRun = { sid, kind: 'none', phase: 'done' };
     return basairPaint();
   }
+  const b = basairGet(sid),
+    o = b.open && b.open.day === localDay() && b.open.unit.id === unit.id ? b.open : null;
+  if (o) {
+    basairRun = {
+      sid,
+      kind: 'unit',
+      day: o.day,
+      unit: o.unit,
+      track: o.track,
+      items: o.items,
+      i: o.i,
+      miss: new Set(o.miss),
+      off: o.off || {},
+      seq: o.seq || [],
+      correct: o.correct,
+      phase: o.phase === 'listen' ? 'listen' : 'item',
+      heard: !!o.heard,
+      answered: !!o.answered
+    };
+    return basairPaint();
+  }
   const s = basairSurah(unit.surah),
     track = basairTrack(sid),
-    rec = basairGet(sid).units?.[unit.id],
-    items = RQBasair.session(s, unit, track, localDay() + '|' + (rec?.attempts || 0), basairCtx(), rec?.lastItems || []);
+    rec = b.units?.[unit.id],
+    items = RQBasair.session(s, unit, track, localDay() + '|' + (rec?.attempts || 0), basairCtx(), rec?.asked || rec?.lastItems || []);
   basairRun = {
     sid,
     kind: 'unit',
+    day: localDay(),
     unit,
     track,
     items,
@@ -334,17 +466,20 @@ function basairStartUnit(sid = state.activeStudentId) {
     heard: false,
     answered: false
   };
+  basairSaveOpen(basairRun);
   basairPaint();
   if (track === 'explorer') basairSay('اسمع الآيات وشرحها');
 }
+/* الاستماع يُحسب بعد التلاوة (المراجعة 14)، ثم يُسمع شرح آية إن سُجِّل */
 function basairListen() {
   const r = basairRun,
     b = basairGet(r.sid),
-    ex = RQBasair.explainFor(b.audio, r.unit),
-    srcs = [...basairAyat(r.unit)];
-  if (ex) srcs.push(() => basairExplainSrc(r.sid, ex));
-  void basairPlay(srcs, () => {
-    if (basairRun === r) r.heard = true;
+    ex = RQBasair.explainFor(b.audio, r.unit);
+  void basairPlay(basairAyat(r.unit), failed => {
+    if (basairRun !== r) return;
+    r.heard = true;
+    basairSaveOpen(r);
+    if (ex && !failed) setTimeout(() => basairRun === r && void basairPlay([() => basairExplainSrc(r.sid, ex)]), 400);
   });
 }
 function basairItem() {
@@ -364,6 +499,7 @@ function basairAnswer(k) {
     } else {
       r.miss.add(it.id);
       r.shake = k;
+      basairSaveOpen(r);
       void basairPlay(basairAyat({ surah: it.surah }, [want]));
       basairPaint();
     }
@@ -372,6 +508,7 @@ function basairAnswer(k) {
   if (k === it.answer) return basairSettle(it);
   r.miss.add(it.id);
   (r.off[it.id] ||= []).push(k);
+  basairSaveOpen(r);
   /* معالجة الخطأ (معتمد ب 12): يُحذف الخيار وتُعاد الآية، ثم محاولة ثانية */
   void basairPlay(basairAyat({ surah: it.surah }, [it.a]));
   basairPaint();
@@ -380,6 +517,8 @@ function basairSettle(it) {
   const r = basairRun;
   r.answered = true;
   if (!r.miss.has(it.id)) r.correct++;
+  basairSaveOpen(r);
+  if (r.track === 'explorer') basairSay(r.miss.has(it.id) ? 'هذا هو الصواب. اضغط التالي' : 'أحسنت. اضغط التالي');
   if (r.kind === 'review') {
     const d = r.due[r.i],
       ok = !r.miss.has(it.id);
@@ -389,7 +528,16 @@ function basairSettle(it) {
     }));
     basairLog(
       r.sid,
-      RQBasair.logRow(ok ? 'review-passed' : 'review-failed', d.unit, basairTrack(r.sid), localDay(), ok ? 1 : 0, 1, it.t.slice(0, 2))
+      RQBasair.logRow(
+        ok ? 'review-passed' : 'review-failed',
+        d.unit,
+        basairTrack(r.sid),
+        localDay(),
+        ok ? 1 : 0,
+        1,
+        it.t.slice(0, 2),
+        basairChild(r.sid)
+      )
     );
   }
   basairPaint();
@@ -401,6 +549,7 @@ function basairNext() {
   r.seq = [];
   r.shake = null;
   basairMsg = '';
+  basairSaveOpen(r);
   if (r.i < r.items.length) return basairPaint();
   if (r.kind === 'review') return basairStartUnit(r.sid);
   basairFinishUnit();
@@ -414,13 +563,14 @@ function basairFinishUnit() {
     units: {
       ...(x.units || {}),
       [r.unit.id]: {
-        ...RQBasair.afterSession(x.units?.[r.unit.id], r.unit, r.track, d, r.correct, total),
-        lastItems: r.items.map(i => i.id)
+        ...RQBasair.afterSession(x.units?.[r.unit.id], r.unit, r.track, r.day || d, r.correct, total),
+        asked: [...(x.units?.[r.unit.id]?.asked || []), ...r.items.map(i => i.id)].slice(-80)
       }
-    }
+    },
+    open: null
   })).units[r.unit.id];
   const kind = !total ? 'listened' : RQBasair.passes(r.correct, total) ? 'passed' : 'failed';
-  basairLog(r.sid, RQBasair.logRow(kind, r.unit, r.track, d, r.correct, total, String(rec.attempts)));
+  basairLog(r.sid, RQBasair.logRow(kind, r.unit, r.track, r.day || d, r.correct, total, String(rec.attempts), basairChild(r.sid)));
   r.result = kind;
   r.phase = 'result';
   basairPaint();
@@ -434,12 +584,17 @@ function basairAyahMarkup(s, a, mark = []) {
 }
 function basairHomeCard() {
   if (!basairLinked() || !basairTrack()) return '';
+  if (navigator.onLine) basairFlushAll();
   const b = basairGet(),
-    due = RQBasair.due(b.units, localDay()).length,
+    today = localDay(),
+    due = RQBasair.due(b.units, today, r => basairOpenSurah(b, r.surah), Infinity).length,
     units = basairUnits(),
-    left = units.filter(u => !['passed', 'listened'].includes(b.units?.[u.id]?.status)).length,
+    left = units.filter(u => {
+      const r = b.units?.[u.id];
+      return basairOpenSurah(b, u.surah) && !['passed', 'listened'].includes(r?.status) && !(r?.status === 'failed' && r.last === today);
+    }).length,
     line = due ? `مراجعة ${basairDigits(due)} · ` : '';
-  return `<a class="bx-home${typeof youngMode === 'function' && youngMode() ? ' young-go young-soft' : ''}" href="#basair"><span class="bx-mark" aria-hidden="true">✦</span><strong>بصائر</strong><small>${esc(line)}${left ? 'معنى ما حفظت' : units.length ? 'أنجزت مقاطع أسبوعك' : 'معاني ما تحفظ'}</small></a>`;
+  return `<a class="bx-home${typeof youngMode === 'function' && youngMode() ? ' young-go young-soft' : ''}" href="#basair"><span class="bx-mark" aria-hidden="true">✦</span><strong>بصائر</strong><small>${esc(line)}${left ? 'معنى ما حفظت' : units.length && units.every(u => ['passed', 'listened'].includes(b.units?.[u.id]?.status)) ? 'أنجزت مقاطع أسبوعك' : 'معاني ما تحفظ'}</small></a>`;
 }
 function basairPage() {
   return (
@@ -482,25 +637,38 @@ function basairStartMarkup(sid) {
     .map(u => {
       const s = basairSurah(u.surah),
         st = b.units?.[u.id]?.status,
-        tag = !s
-          ? 'لا محتوى لهذه السورة بعد'
-          : !RQBasair.approved(s, b.reviews)
-            ? 'ينتظر اعتماد آية أو المربي'
-            : st === 'passed'
-              ? b.units[u.id].gold
-                ? '🛡 متقن'
-                : '✓ اجتزته'
-              : st === 'listened'
-                ? '♪ سمعته'
-                : st === 'failed'
-                  ? 'نعيده ببنود أخرى'
-                  : 'جديد';
+        r = b.units?.[u.id],
+        tag =
+          st === 'passed'
+            ? r.gold
+              ? '🛡 متقن'
+              : '✓ اجتزته'
+            : st === 'listened'
+              ? '♪ سمعته'
+              : !s
+                ? 'لا محتوى لهذه السورة بعد'
+                : !RQBasair.approved(s, b.reviews)
+                  ? 'ينتظر اعتماد آية أو المربي'
+                  : st === 'failed'
+                    ? r.last === localDay()
+                      ? 'نعيده غداً بأسئلة أخرى'
+                      : 'نعيده بأسئلة أخرى'
+                    : 'جديد';
       return `<li><span>سورة ${esc(basairSurahName(u.surah))}، ${esc(basairRange(u))}</span><small>${esc(tag)}</small></li>`;
     })
     .join('');
-  const amal = [...new Set(units.map(u => u.surah))].flatMap(n => RQBasair.amalFor(basairSurah(n), units));
+  const amal = [...new Set(units.map(u => u.surah))].flatMap(n => RQBasair.amalFor(basairSurah(n), units)),
+    EX = { awaiting: 'عند ولي الأمر', pending: 'عند المعلمة', heard: 'سمعته المعلمة', declined: 'لم يُرسَل', expired: 'انتهت مدته' },
+    explains = Object.entries(b.explains || {})
+      .filter(([, e]) => e.status && EX[e.status] && RQBasair.daysBetween(e.day, localDay()) <= 14)
+      .map(([id, e]) => {
+        const [sn, rg] = id.split(':'),
+          [f, t] = rg.split('-').map(Number);
+        return `<li>شرحك عن سورة ${esc(basairSurahName(+sn))}، ${esc(basairRange({ from: f, to: t }))}: ${esc(EX[e.status])}${e.note ? ` · «${esc(e.note)}»` : ''}</li>`;
+      });
   return `${units.length ? `<ul class="bx-units">${rows}</ul>` : '<p>لا مقاطع لك من اللوحة في هذا الأسبوع بعد.</p>'}
     ${amal.length ? `<div class="bx-amal"><strong>عمل الأسبوع</strong>${amal.map(m => `<p>${esc(m.t)}</p>`).join('')}</div>` : ''}
+    ${explains.length ? `<ul class="bx-explains">${explains.join('')}</ul>` : ''}
     ${due.length || next ? `<button type="button" class="btn bx-go" data-bx="start">${due.length ? `ابدأ بالمراجعة (${basairDigits(due.length)})` : 'ابدأ'}</button>` : units.length && units.every(u => ['passed', 'listened'].includes(b.units?.[u.id]?.status)) ? '<p class="bx-done">أحسنت، أنجزت مقاطع أسبوعك. تأتيك المراجعة في موعدها.</p>' : ''}
     <p class="muted bx-note">${track === 'explorer' ? 'تسمع الآيات وشرحها، ثم تختار الصورة المناسبة، ثم تشرح بصوتك.' : 'تسمع الآيات وشرحها، ثم خمسة أسئلة، ثم تشرح بصوتك. تجتاز بأربعة صحيحة من أول مرة.'}</p>
     ${basairStatusLine()}${basairCredits()}`;
@@ -512,7 +680,7 @@ function basairCredits() {
   return `<details class="bx-credits"><summary>مصادر الصور</summary><ul>${list
     .map(
       ([, v]) =>
-        `<li>${esc(v.title || v.file)}: ${esc(v.by)} · ${esc(v.license)}${v.source ? ` · <span dir="ltr">${esc(v.source)}</span>` : ''}</li>`
+        `<li>${esc(v.title || v.file)}: ${esc(v.by)} · ${esc(v.license)}${v.licenseUrl ? ` (<span dir="ltr">${esc(v.licenseUrl)}</span>)` : ''} · قُصّت مربعة وحُوّلت إلى WebP${v.source ? ` · <span dir="ltr">${esc(v.source)}</span>` : ''}</li>`
     )
     .join('')}</ul></details>`;
 }
@@ -531,7 +699,7 @@ function basairListenMarkup(r) {
       )
       .join('')}</div>
     ${basairStatusLine()}
-    <button type="button" class="btn ${explorer && !r.heard ? 'outline' : ''}" data-bx="items"${explorer && !r.heard && !basairMsg ? ' disabled' : ''}>${r.items.length ? 'تابع إلى الأسئلة' : 'تابع'}</button>`;
+    <button type="button" class="btn ${!r.heard ? 'outline' : ''}" data-bx="items"${!r.heard && !basairMsg ? ' disabled' : ''}>${r.items.length ? 'تابع إلى الأسئلة' : 'تابع'}</button>`;
 }
 function basairItemMarkup(r) {
   const it = basairItem(),
@@ -544,6 +712,12 @@ function basairItemMarkup(r) {
     `<button type="button" class="bx-opt ${cls}${off.includes(k) ? ' off' : ''}${r.answered && k === it.answer ? ' right' : ''}" data-bx="opt" data-k="${k}"${off.includes(k) || r.answered ? ' disabled' : ''}>${html}</button>`;
   if (it.t === 'WORD_MEANING')
     return `${head}<div class="bx-text">${basairAyahMarkup(it.surah, it.a, it.w)}</div><p class="bx-ask">${esc(it.ask)} <strong class="bx-word">${esc(it.word)}</strong></p>
+      <div class="bx-opts">${it.options.map((o, k) => opt(k, esc(o))).join('')}</div>${basairStatusLine()}${after}`;
+  if (it.t === 'MEANING_WORD')
+    return `${head}<p class="bx-ask">${esc(it.ask)}</p><blockquote class="bx-meaning">${esc(it.meaning)}</blockquote>
+      <div class="bx-opts">${it.options.map((o, k) => opt(k, esc(o), 'quran')).join('')}</div>${basairStatusLine()}${after}`;
+  if (it.t === 'VERSE_MEANING')
+    return `${head}<div class="bx-text">${basairAyahMarkup(it.surah, it.a)}</div><p class="bx-ask">${esc(it.ask)}</p>
       <div class="bx-opts">${it.options.map((o, k) => opt(k, esc(o))).join('')}</div>${basairStatusLine()}${after}`;
   if (it.t === 'WHICH_VERSE')
     return `${head}<p class="bx-ask">${esc(it.ask)}</p><blockquote class="bx-meaning">${esc(it.meaning)}</blockquote>

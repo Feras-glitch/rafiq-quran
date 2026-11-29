@@ -257,3 +257,4 @@ blockquote.bx-meaning{margin:0;padding:12px 14px;border-inline-start:4px solid v
 @media (prefers-reduced-motion:reduce){.bx-opt.shake{animation:none}}
 .bx-credits{font-size:.8em;color:var(--muted)}
 .bx-credits ul{padding-inline-start:18px;margin:6px 0;word-break:break-word}
+.bx-explains{margin:0;padding-inline-start:18px;font-size:.92em}

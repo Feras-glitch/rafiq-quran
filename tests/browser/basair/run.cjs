@@ -208,6 +208,7 @@ async function testBlob() {
           window.__bx.rec[b.p_client_id] = { begin: b, parts: 0, child };
           return J([{ id: '00000000-0000-4000-8000-000000000001', status: 'uploading', have: [] }]);
         }
+        if (fn === 'recording_verdicts') return J(window.__bx.verdicts || []);
         if (fn === 'recording_chunk') {
           const r = Object.values(window.__bx.rec)[0];
           r.parts++;
@@ -313,6 +314,113 @@ async function testBlob() {
     ex
   );
   await page.click('[data-bx=end]');
+  // 3ب. الاستئناف (المراجعة 2) والإخفاق (المراجعة 3): مقطع ثانٍ في اليوم نفسه
+  await page.evaluate(() => {
+    const v = companionGet('kid1');
+    companionPut('kid1', {
+      ...v,
+      rows: [...v.rows, { child: 'c1', day: '2026-12-05', page: 562, from: 7, to: 10 }],
+      fetchedAt: Date.now()
+    });
+    basairRun = null;
+    render();
+  });
+  await waitText(/ابدأ/);
+  await page.click('[data-bx=start]');
+  const u2 = await page.evaluate(() => basairRun.unit);
+  await page.click('[data-bx=listen]');
+  await waitText(/تعذر تشغيل/);
+  await page.click('[data-bx=items]');
+  const firstItem = await page.evaluate(() => basairItem());
+  const wrongK = firstItem.t === 'VERSE_ORDER' ? firstItem.ayat.indexOf(firstItem.answer[1]) : [0, 1, 2].find(k => k !== firstItem.answer);
+  await page.click(`[data-bx=opt][data-k="${wrongK}"]`);
+  /* إعادة فتح التطبيق: الجلسة في الذاكرة تضيع، والمحفوظة تُستأنف */
+  await page.evaluate(() => {
+    basairRun = null;
+    location.hash = 'home';
+    render();
+    location.hash = 'basair';
+    render();
+  });
+  await waitText(/ابدأ/);
+  await page.click('[data-bx=start]');
+  const resumed = await page.evaluate(() => ({
+    id: basairItem()?.id,
+    miss: [...basairRun.miss],
+    phase: basairRun.phase,
+    unit: basairRun.unit.id
+  }));
+  ok(
+    'بعد إعادة الفتح: يُستأنف السؤال نفسه، والخطأ الأول محسوب',
+    resumed.id === firstItem.id && resumed.miss.includes(firstItem.id) && resumed.phase === 'item' && resumed.unit === u2.id,
+    resumed
+  );
+  for (let i = 0; i < 6; i++) {
+    const it = await page.evaluate(() => basairItem());
+    if (!it) break;
+    const answered = await page.evaluate(() => basairRun.answered);
+    if (!answered) {
+      if (it.t === 'VERSE_ORDER') {
+        const bad = it.ayat.indexOf(it.answer[1]);
+        if (!(await page.evaluate(id => basairRun.miss.has(id), it.id))) await page.click(`[data-bx=opt][data-k="${bad}"]`);
+        for (const a of it.answer)
+          if (!(await page.evaluate(([x, k]) => basairRun.seq.includes(k), [a, it.ayat.indexOf(a)])))
+            await page.click(`[data-bx=opt][data-k="${it.ayat.indexOf(a)}"]`);
+      } else {
+        if (!(await page.evaluate(id => basairRun.miss.has(id), it.id)))
+          await page.click(`[data-bx=opt][data-k="${[0, 1, 2].find(k => k !== it.answer)}"]`);
+        await page.click(`[data-bx=opt][data-k="${it.answer}"]`);
+      }
+    }
+    await page.click('[data-bx=next]');
+    if (await page.evaluate(() => basairRun.phase === 'result')) break;
+  }
+  const failed = await page.evaluate(() => ({
+    result: basairRun.result,
+    rec: basairGet('kid1').units[basairRun.unit.id],
+    open: basairGet('kid1').open
+  }));
+  ok(
+    'إخفاق: لا جلسة مفتوحة بعده، والمقطع «failed» اليوم',
+    failed.result === 'failed' && failed.rec.status === 'failed' && !failed.open,
+    failed
+  );
+  await page.click('[data-bx=end]');
+  const again = await page.evaluate(() => {
+    basairRun = null;
+    basairPaint();
+    return { text: document.querySelector('#basairRoot').innerText, next: basairNextUnit('kid1')?.id || null };
+  });
+  ok('المقطع الفاشل لا يُعاد اليوم: «نعيده غداً»', again.next === null && again.text.includes('نعيده غداً'), again);
+  // 3ج. الإرسال عند عودة الاتصال (المراجعة 10)
+  const before = await page.evaluate(() => window.__bx.log.length);
+  await page.evaluate(() => {
+    basairPatch('kid1', x => ({
+      ...x,
+      outbox: [RQBasair.logRow('review-passed', { surah: 67, from: 1, to: 3 }, 'contemplator', '2026-12-05', 1, 1, 'net', 'c1')]
+    }));
+    window.dispatchEvent(new Event('online'));
+  });
+  for (let i = 0; i < 50 && (await page.evaluate(() => window.__bx.log.length)) === before; i++) await page.waitForTimeout(100);
+  ok(
+    'عودة الاتصال ترسل ما بقي في الصندوق',
+    (await page.evaluate(() => window.__bx.log.length)) === before + 1,
+    await page.evaluate(() => basairGet('kid1').outbox)
+  );
+  ok(
+    'معرّف السطر يحمل الطفل',
+    await page.evaluate(() => window.__bx.log.every(r => r.id.startsWith('bx-' + r.child + '-'))),
+    await page.evaluate(() => window.__bx.log.map(r => r.id))
+  );
+  // 3د. حال «أشرح بصوتي» وملاحظة المعلمة (المراجعة 17)
+  await page.evaluate(() => {
+    const e = Object.values(basairGet('kid1').explains)[0];
+    window.__bx.verdicts = [
+      { client_id: e.client, status: 'heard', recitation: null, note: 'أحسنتِ الشرح', judged_by: 'aya', judged_at: '2026-12-05T15:00:00Z' }
+    ];
+  });
+  await page.evaluate(() => basairLoad(true));
+  ok('حال الشرح وملاحظة المعلمة على الجهاز', await waitText(/سمعته المعلمة · «أحسنتِ الشرح»/), await text());
   // 4. اليوم التالي: بوابة المراجعة
   await page.evaluate(() => {
     window.__sim.setNow(window.__sim.RealDate.parse('2026-12-06T16:00:00+02:00'));
