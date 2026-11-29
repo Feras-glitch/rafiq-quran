@@ -1,0 +1,256 @@
+/* بصائر (البناء 34): نواة الأنشطة. النص الحقيقي مشفّر وخارج المستودع، فالاختبار يبني سورة تجريبية بمعانٍ مصطنعة،
+   ويأخذ نص الآيات من بيانات المصحف التي في المستودع. */
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { gzipSync } = require('node:zlib');
+const { createHash, webcrypto } = require('node:crypto');
+const B = require('../dist/basair-core.js');
+const mushaf = require('../dist/data/mushaf.json');
+
+const ayah = B.ayahIndex(mushaf.words);
+const S = 86;
+const verses = Array.from({ length: 17 }, (_, i) => ({ n: i + 1, t: `معنى تجريبي للآية رقم ${i + 1} {كلمة${i + 1}} وشرحها.`, occ: false }));
+const glosses = Array.from({ length: 17 }, (_, i) => ({
+  a: i + 1,
+  w: [1],
+  m: `معنى الكلمة ${'أبجدهوزحطيكلمنسعف'[i]}`,
+  text: `لفظ${i + 1}`
+}));
+const surah = {
+  s: S,
+  name: 'الطارق',
+  verses: [{ n: null, t: 'مقدمة' }, ...verses],
+  basair: {
+    glosses,
+    visual: { 1: 'free', 3: 'free', 11: 'free' },
+    pictures: { 1: 'night-star', 3: 'night-star', 11: 'rain-clouds' },
+    halaqa: [],
+    amal: [{ ayat: [4, 4], t: 'عمل' }],
+    hash: '0123456789abcdef'
+  }
+};
+const ctx = { ayah };
+const unit = { id: B.unitId(S, 1, 4), surah: S, from: 1, to: 4 };
+
+test('نص الآية من المصحف بلا رقمها', () => {
+  const t = ayah.get('86:1');
+  assert.ok(t && t.length > 4);
+  assert.ok(!/[٠-٩]/.test(t));
+  assert.equal(ayah.has('86:17'), true);
+  assert.equal(ayah.has('86:18'), false);
+});
+
+test('المساران بالمعرّفات وحدها', () => {
+  assert.equal(B.trackOf('c1'), 'contemplator');
+  assert.equal(B.trackOf('c2'), 'contemplator');
+  assert.equal(B.trackOf('c3'), 'explorer');
+  assert.equal(B.trackOf('x'), null);
+});
+
+test('الجلسة حتمية: البذرة نفسها تعطي البنود نفسها، واليوم الآخر يغيّرها', () => {
+  const a = B.session(surah, unit, 'contemplator', '2026-12-05|0', ctx),
+    b = B.session(surah, unit, 'contemplator', '2026-12-05|0', ctx),
+    c = B.session(surah, unit, 'contemplator', '2026-12-06|0', ctx);
+  assert.deepEqual(a, b);
+  assert.equal(a.length, 5);
+  assert.notDeepEqual(a, c);
+  assert.ok(new Set(a.map(i => i.t)).size >= 3, 'مزيج من القوالب الثلاثة');
+});
+
+test('كل بند ثلاثة خيارات من السورة نفسها، والصحيح بينها مرة واحدة', () => {
+  for (const d of ['2026-12-05', '2026-12-06', '2026-12-07'])
+    for (const it of B.session(surah, unit, 'contemplator', d, ctx)) {
+      if (it.t === 'VERSE_ORDER') {
+        assert.equal(it.ayat.length, 3);
+        assert.deepEqual(
+          [...it.ayat].sort((x, y) => x - y),
+          it.answer
+        );
+        assert.notDeepEqual(it.ayat, it.answer, 'لا يُعرض مرتباً');
+        assert.ok(it.answer[0] >= 1 && it.answer[2] <= 4);
+        continue;
+      }
+      assert.equal(it.options.length, 3);
+      assert.equal(new Set(it.options).size, 3);
+      assert.ok(it.answer >= 0 && it.answer < 3);
+      if (it.t === 'WORD_MEANING') {
+        const all = glosses.map(g => g.m);
+        assert.ok(it.options.every(o => all.includes(o)));
+        assert.equal(it.options[it.answer], glosses[it.a - 1].m);
+      }
+      if (it.t === 'WHICH_VERSE') {
+        assert.equal(it.options[it.answer], ayah.get(S + ':' + it.a));
+        assert.ok(it.ayat.every(n => n >= 1 && n <= 17));
+        assert.ok(!it.meaning.includes('{'));
+      }
+    }
+});
+
+test('مشتت المعنى لا يكون معنى الكلمة نفسها ولا ما يحتويه', () => {
+  const g2 = [...glosses, { a: 2, w: [3], m: 'معنى الكلمة أ', text: 'لفظ1' }, { a: 3, w: [2], m: 'معنى الكلمة أ وزيادة', text: 'آخر' }];
+  const s2 = { ...surah, basair: { ...surah.basair, glosses: g2 } };
+  for (let k = 0; k < 40; k++) {
+    const it = B.build({ id: 'g:WORD_MEANING:v86-1-1', t: 'WORD_MEANING', a: 1, g: glosses[0] }, s2, 'd' + k, ctx);
+    const wrong = it.options.filter((_, i) => i !== it.answer);
+    assert.ok(!wrong.includes('معنى الكلمة أ وزيادة'));
+    assert.equal(it.options.filter(o => o === 'معنى الكلمة أ').length, 1);
+  }
+});
+
+test('بعد الإخفاق تُفضَّل بنود لم تُسأل', () => {
+  const first = B.session(surah, { ...unit, to: 9, id: B.unitId(S, 1, 9) }, 'contemplator', 'x|0', ctx),
+    again = B.session(
+      surah,
+      { ...unit, to: 9, id: B.unitId(S, 1, 9) },
+      'contemplator',
+      'x|1',
+      ctx,
+      first.map(i => i.id)
+    );
+  const reused = again.filter(i => first.some(f => f.id === i.id)).length;
+  assert.ok(reused <= 1, 'تكرار قليل: ' + reused);
+});
+
+test('المستكشف بلا صور: لا بنود (استماع و«أشرح بصوتي» بلا درجة)', () => {
+  assert.deepEqual(B.session(surah, unit, 'explorer', 'd', ctx), []);
+  const withPics = { ...ctx, hasImage: () => true, pictures: { 'night-star': {}, 'rain-clouds': {}, 'sprout-earth': {}, camels: {} } };
+  const items = B.session(surah, { id: B.unitId(S, 1, 12), surah: S, from: 1, to: 12 }, 'explorer', 'd', withPics);
+  assert.ok(items.length >= 2 && items.every(i => i.t === 'PICK_IMAGE'));
+  for (const it of items) assert.equal(it.options[it.answer], surah.basair.pictures[it.a]);
+});
+
+test('الاجتياز 4 من 5، والمقطع القصير يحتاج بنوده كلها', () => {
+  assert.equal(B.passes(4, 5), true);
+  assert.equal(B.passes(3, 5), false);
+  assert.equal(B.passes(3, 3), true);
+  assert.equal(B.passes(2, 3), false);
+  assert.equal(B.passes(0, 0), false);
+});
+
+test('ترتيب الآيات يُصحَّح بالترتيب كاملاً', () => {
+  const it = { t: 'VERSE_ORDER', answer: [2, 3, 4] };
+  assert.equal(B.check(it, [2, 3, 4]), true);
+  assert.equal(B.check(it, [3, 2, 4]), false);
+  assert.equal(B.check({ t: 'WORD_MEANING', answer: 1 }, 1), true);
+});
+
+test('جدول المراجعة من يوم الاجتياز، والإتقان بعد مراجعتين آخرهما بعد 14 يوماً', () => {
+  let r = B.afterSession(null, unit, 'contemplator', '2026-12-05', 4, 5);
+  assert.equal(r.status, 'passed');
+  assert.equal(r.due, '2026-12-06');
+  const days = [];
+  let d = r.due;
+  for (let k = 0; k < 7; k++) {
+    r = B.afterReview(r, d, true);
+    days.push(r.due);
+    d = r.due;
+  }
+  assert.deepEqual(days, ['2026-12-08', '2026-12-12', '2026-12-19', '2027-01-04', '2027-02-03', '2027-03-05', '2027-06-03']);
+  assert.equal(r.gold, true);
+  /* الإخفاق يعيد الجدول من يومه */
+  const f = B.afterReview(r, '2027-06-03', false);
+  assert.equal(f.due, '2027-06-04');
+  assert.equal(f.streak, 0);
+});
+
+test('لا درع قبل فاصل 14 يوماً', () => {
+  let r = B.afterSession(null, unit, 'contemplator', '2026-12-05', 5, 5);
+  r = B.afterReview(r, '2026-12-06', true);
+  r = B.afterReview(r, '2026-12-08', true);
+  r = B.afterReview(r, '2026-12-12', true);
+  assert.equal(r.gold, false);
+  r = B.afterReview(r, '2026-12-19', true);
+  assert.equal(r.gold, false, 'فاصل 7 أيام');
+  r = B.afterReview(r, '2027-01-04', true);
+  assert.equal(r.gold, true, 'فاصل 16 يوماً بعد مراجعة ناجحة');
+});
+
+test('المراجعة المتأخرة لا تتكدّس في يوم واحد', () => {
+  let r = B.afterSession(null, unit, 'contemplator', '2026-12-05', 5, 5);
+  r = B.afterReview(r, '2026-12-20', true);
+  assert.equal(r.due, '2026-12-21');
+});
+
+test('المسموع لا يُعد مجتازاً، والإخفاق لا يمحو اجتيازاً سابقاً', () => {
+  const l = B.afterSession(null, unit, 'explorer', '2026-12-05', 0, 0);
+  assert.equal(l.status, 'listened');
+  const p = B.afterSession(null, unit, 'contemplator', '2026-12-05', 5, 5);
+  assert.equal(B.afterSession(p, unit, 'contemplator', '2026-12-06', 1, 5).status, 'passed');
+  assert.equal(B.afterSession(null, unit, 'contemplator', '2026-12-06', 1, 5).status, 'failed');
+});
+
+test('بوابة المراجعة: الأقدم أولاً وثلاثة على الأكثر', () => {
+  const units = {};
+  for (let k = 1; k <= 5; k++) units['86:' + k + '-' + k] = { status: 'passed', due: '2026-12-0' + k };
+  units.x = { status: 'failed', due: '2026-12-01' };
+  const g = B.due(units, '2026-12-09');
+  assert.equal(g.length, 3);
+  assert.deepEqual(
+    g.map(x => x.due),
+    ['2026-12-01', '2026-12-02', '2026-12-03']
+  );
+  assert.equal(B.due(units, '2026-11-30').length, 0);
+  assert.ok(B.reviewItem(surah, unit, 'contemplator', '2026-12-09', ctx).review);
+});
+
+test('الاعتماد يسقط إن تغيّرت البصمة', () => {
+  assert.equal(B.approved(surah, [{ surah: 86, hash: '0123456789abcdef', status: 'approved' }]), true);
+  assert.equal(B.approved(surah, [{ surah: 86, hash: 'ffffffffffffffff', status: 'approved' }]), false);
+  assert.equal(B.approved(surah, [{ surah: 86, hash: '0123456789abcdef', status: 'flagged' }]), false);
+  assert.equal(B.approved(surah, []), false);
+});
+
+test('الشرح المسجَّل: المطابق ثم المحتوي ثم المتقاطع', () => {
+  const audio = [
+    { id: 'a', surah: 86, from: 1, to: 10 },
+    { id: 'b', surah: 86, from: 3, to: 5 },
+    { id: 'c', surah: 86, from: 1, to: 4 },
+    { id: 'd', surah: 67, from: 1, to: 4 }
+  ];
+  assert.equal(B.explainFor(audio, unit).id, 'c');
+  assert.equal(
+    B.explainFor(
+      audio.filter(x => x.id !== 'c'),
+      unit
+    ).id,
+    'a'
+  );
+  assert.equal(B.explainFor([audio[1]], unit).id, 'b');
+  assert.equal(B.explainFor([audio[3]], unit), null);
+});
+
+test('عمل الأسبوع يظهر لمقطع يتقاطع معه', () => {
+  assert.equal(B.amalFor(surah, [unit]).length, 1);
+  assert.equal(B.amalFor(surah, [{ ...unit, from: 5, to: 8 }]).length, 0);
+});
+
+test('سطر السجل يطابق قيود الخادم', () => {
+  const r = B.logRow('passed', unit, 'contemplator', '2026-12-05', 4, 5, 'n1');
+  assert.match(r.id, /^[A-Za-z0-9_-]{8,100}$/);
+  assert.deepEqual(
+    { ...r, id: 0 },
+    { id: 0, day: '2026-12-05', surah: 86, from: 1, to: 4, track: 'contemplator', kind: 'passed', correct: 4, total: 5 }
+  );
+});
+
+test('فك النص: المفتاح الصحيح يفتحه، والخاطئ يُرفض قبل المحاولة', async () => {
+  const hex = 'ab'.repeat(32),
+    plain = Buffer.from(JSON.stringify({ v: 1, surahs: [surah] })),
+    key = await webcrypto.subtle.importKey('raw', Buffer.from(hex, 'hex'), 'AES-GCM', false, ['encrypt']),
+    iv = webcrypto.getRandomValues(new Uint8Array(12)),
+    enc = new Uint8Array(await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, gzipSync(plain))),
+    blob = {
+      v: 1,
+      keyId: createHash('sha256')
+        .update('tafsir-key-id:' + hex)
+        .digest('hex')
+        .slice(0, 16),
+      iv: Buffer.from(iv).toString('base64'),
+      data: Buffer.from(enc).toString('base64')
+    };
+  assert.equal(await B.keyId(hex), blob.keyId);
+  const d = await B.decrypt(blob, hex);
+  assert.equal(d.surahs[0].basair.hash, '0123456789abcdef');
+  await assert.rejects(B.decrypt(blob, 'cd'.repeat(32)), /لا يطابق/);
+  await assert.rejects(B.decrypt(blob, 'xyz'), /لا مفتاح/);
+});

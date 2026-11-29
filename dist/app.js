@@ -38,6 +38,7 @@ const titles = {
   voiceMushaf: 'مصحفي بصوتي',
   voices: 'أصوات البيت',
   witness: 'يسمعني أحد الكبار',
+  basair: 'بصائر',
   live: 'تسميع مباشر'
 };
 const student = () => state.students.find(s => s.id === state.activeStudentId),
@@ -790,7 +791,7 @@ function nav() {
             ['settings', 'الإعدادات', '⚙']
           ],
     owner = isChildView()
-      ? { lesson: 'home', witness: 'activities' }
+      ? { lesson: 'home', witness: 'activities', basair: 'home' }
       : {
           live: 'home',
           follow: 'students',
@@ -804,7 +805,8 @@ function nav() {
           verify: 'settings',
           voices: 'settings',
           activities: 'plan',
-          witness: 'plan'
+          witness: 'plan',
+          basair: 'students'
         },
     here = owner[page] || page;
   document.body.classList.toggle('in-lesson', isChildView() && page === 'lesson');
@@ -1603,7 +1605,7 @@ function render() {
     activityContext = null;
     activityKey = '';
   }
-  if (!titles[page] || (isChildView() && !['home', 'lesson', 'follow', 'activities', 'voiceMushaf', 'witness'].includes(page)))
+  if (!titles[page] || (isChildView() && !['home', 'lesson', 'follow', 'activities', 'voiceMushaf', 'witness', 'basair'].includes(page)))
     page = 'home';
   if (whoPending && isChildView() && state.students.length > 1) page = 'home';
   /* «من أنا؟» comes before any child page */ nav();
@@ -1624,6 +1626,7 @@ function render() {
     voices: voicesPage,
     verify: typeof mushafVerifyPage === 'function' ? mushafVerifyPage : home,
     witness: witnessPage,
+    basair: typeof basairPage === 'function' ? basairPage : home,
     live: typeof livePage === 'function' ? livePage : home
   }[page]();
   /* build 26: in the child's lesson the doors step aside; a way back to «اليوم» stays at the top */
@@ -1638,6 +1641,7 @@ function render() {
   bindActivities();
   bindVoiceMushaf();
   if (typeof bindCompanion === 'function') bindCompanion();
+  if (typeof bindBasair === 'function') bindBasair();
   if (typeof bindRetention === 'function') bindRetention();
   if (typeof bindLive === 'function') bindLive();
   if (typeof bindRemoteTeacher === 'function') bindRemoteTeacher();
@@ -2655,7 +2659,7 @@ window.addEventListener('beforeunload', e => {
 });
 /* Review of build 5 (م7): a failure nobody sees cannot be fixed. Every uncaught error and rejection is kept on this device (the last 50, message and
    place only — never the child's data), and the adults read or copy them in «عن التطبيق». A synchronous error was silent before. */
-const APP_BUILD = 10033,
+const APP_BUILD = 10034,
   ERROR_LOG = 'rq-error-log',
   ERROR_KEEP = 50;
 function readErrorLog() {
