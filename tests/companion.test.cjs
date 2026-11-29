@@ -105,3 +105,63 @@ test('segments: header-only range or unknown page gives nothing', () => {
   assert.deepEqual(C.segments(data, 10, 1, 15), []);
   assert.deepEqual(C.segments(null, 591, 1, 4), []);
 });
+
+// Build 32: recordings to the teacher. The server accepts 512 KiB pieces, all full but the last, at most 24.
+test('a recording becomes server pieces: bare type, exact bytes, all pieces full but the last', () => {
+  const C = require('../dist/companion-core.js');
+  const url = b => 'data:audio/webm;codecs=opus;base64,' + b.toString('base64');
+  for (const n of [1, 524287, 524288, 524289, 3 * 524288 + 5, 24 * 524288]) {
+    const src = Buffer.alloc(n);
+    for (let i = 0; i < n; i++) src[i] = (i * 31 + 7) & 255;
+    const a = C.audioParts(url(src));
+    assert.equal(a.mime, 'audio/webm');
+    assert.equal(a.chunks, Math.ceil(n / 524288));
+    const parts = Array.from({ length: a.chunks }, (_, i) => Buffer.from(C.chunkBase64(a.bytes, i), 'base64'));
+    parts.slice(0, -1).forEach(p => assert.equal(p.length, 524288));
+    assert.ok(Buffer.concat(parts).equals(src), 'the pieces join back to the recording (' + n + ')');
+  }
+  assert.equal(C.audioParts(url(Buffer.alloc(24 * 524288 + 1))), null, 'over 12 MiB');
+  assert.equal(C.audioParts('data:image/png;base64,AAAA'), null);
+  assert.equal(C.audioParts('data:audio/webm,plain'), null);
+  assert.equal(C.audioParts('data:audio/webm;base64,'), null, 'empty');
+  assert.equal(C.audioParts('data:audio/we bm;base64,AAAA'), null, 'a type the server refuses');
+  assert.equal(C.audioParts(null), null);
+  assert.equal(C.audioParts('data:audio/MP4;base64,AAAA').mime, 'audio/mp4');
+});
+test('verdicts from the server are kept only in the contract shape', () => {
+  const C = require('../dist/companion-core.js');
+  const ok = { client_id: '0123456789abcdef0123456789abcdef', status: 'by-heart', recitation: 'mistakes', note: 'انتبه للمدود', judged_by: 'asst', judged_at: '2026-12-05T10:00:00+00:00' };
+  assert.deepEqual(C.cleanVerdicts([ok]), [{ clientId: ok.client_id, status: 'by-heart', recitation: 'mistakes', note: 'انتبه للمدود', judgedBy: 'asst', judgedAt: ok.judged_at }]);
+  assert.deepEqual(C.cleanVerdicts([{ client_id: ok.client_id, status: 'awaiting', recitation: null, note: null, judged_by: null, judged_at: null }])[0], { clientId: ok.client_id, status: 'awaiting', recitation: null, note: '', judgedBy: null, judgedAt: null });
+  for (const bad of [
+    { ...ok, client_id: 'short' },
+    { ...ok, client_id: 'has space in it' },
+    { ...ok, status: 'uploading' },
+    { ...ok, status: 'approved' },
+    { ...ok, recitation: null },
+    { ...ok, status: 'again' },
+    { ...ok, recitation: 'perfect' },
+    { ...ok, note: 'x'.repeat(301) },
+    { ...ok, note: 5 },
+    { ...ok, judged_by: 'parent' },
+    { ...ok, judged_at: 'yesterday' },
+    null,
+    'row'
+  ])
+    assert.deepEqual(C.cleanVerdicts([bad]), [], JSON.stringify(bad));
+  assert.deepEqual(C.cleanVerdicts({ rows: [] }), []);
+  assert.equal(C.cleanVerdicts(Array(150).fill(ok)).length, 100);
+});
+test('what the child reads under a sent attempt', () => {
+  const C = require('../dist/companion-core.js');
+  assert.equal(C.sentText({ status: 'awaiting' }), 'أُرسلت · تنتظر أن يرسلها أهلك إلى المعلمة');
+  assert.equal(C.sentText({ status: 'pending' }), 'وصلت إلى المعلمة · تنتظر حكمها');
+  assert.equal(C.sentText({ status: 'declined' }), 'أبقاها أهلك عندك ولم يرسلوها إلى المعلمة');
+  assert.equal(C.sentText({ status: 'by-heart', recitation: 'correct', judgedBy: 'aya' }), 'حكم المعلمة: من حفظك وتلاوتك صحيحة');
+  assert.equal(C.sentText({ status: 'by-heart', recitation: 'mistakes', judgedBy: 'asst' }), 'حكم المساعدة: من حفظك مع أخطاء في التلاوة');
+  assert.equal(C.sentText({ status: 'little-help', judgedBy: 'aya' }), 'حكم المعلمة: من حفظك بمساعدة قليلة');
+  assert.equal(C.sentText({ status: 'again', judgedBy: 'aya' }), 'حكم المعلمة: تُعاد');
+  assert.equal(C.sentText({ status: 'failed', error: 'انتهت مهلة الاتصال' }), 'لم تُرسل: انتهت مهلة الاتصال');
+  assert.equal(C.sentText(null), '');
+  assert.deepEqual(['by-heart', 'little-help', 'again', 'pending', 'awaiting', 'expired'].map(C.judged), [true, true, true, false, false, false]);
+});
