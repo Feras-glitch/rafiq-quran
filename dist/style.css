@@ -213,3 +213,45 @@ body.young-lesson .child-stage{margin-top:4px}
 body.young-lesson .child-stage h1{font-size:28px;margin:4px 0}
 body.young-lesson .child-stage .btn.child-next,body.young-lesson .child-stage #startTalqin,body.young-lesson .child-stage #record{min-height:64px;font-size:22px}
 body.young-lesson .talqin-reciters,body.young-lesson .child-listen>.quiet-symbol,body.young-lesson .child-listen>p:not(.child-instruction):not(.muted){display:none}
+/* build 34: بصائر */
+.bx-home{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--cream);color:var(--ink);text-decoration:none;min-height:64px}
+.bx-home .bx-mark{font-size:28px;color:var(--gold)}
+.bx-home strong{font-size:1.15em}
+.bx-home small{color:var(--muted);flex-basis:100%;margin-inline-start:38px}
+.bx-home.young-go{flex-direction:column;justify-content:center;min-height:150px;color:#fff}
+.bx-home.young-go small{color:inherit;margin:0;flex-basis:auto;opacity:.9}
+.bx-card{display:flex;flex-direction:column;gap:12px}
+.bx-units{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.bx-units li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.bx-units small{color:var(--muted)}
+.bx-amal{padding:12px;border-radius:12px;background:var(--cream);border-inline-start:4px solid var(--gold)}
+.bx-amal p{margin:6px 0 0}
+.bx-go,.bx-big{min-height:56px;font-size:1.1em}
+.bx-big{width:100%}
+.bx-step{font-weight:700;margin:0}
+.bx-text{display:flex;flex-direction:column;gap:10px}
+.bx-row{padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.bx-ayah{font-family:Quran,serif;font-size:1.55em;line-height:2.1}
+.bx-young .bx-ayah{font-size:1.9em}
+.bx-ayah mark{background:#f6e3a8;border-radius:6px;padding:0 3px}
+.bx-num{font-family:Quran,serif;color:var(--green)}
+.bx-meaning{margin:4px 0 0;color:var(--ink);line-height:1.8}
+blockquote.bx-meaning{margin:0;padding:12px 14px;border-inline-start:4px solid var(--green);background:var(--cream);border-radius:10px}
+.bx-ask{font-size:1.1em;margin:0}
+.bx-word{font-family:Quran,serif;font-size:1.3em}
+.bx-opts{display:flex;flex-direction:column;gap:10px}
+.bx-opt{min-height:56px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
+.bx-opt.quran{font-family:Quran,serif;font-size:1.35em;line-height:2}
+.bx-opt.off{opacity:.35;text-decoration:line-through}
+.bx-opt.right{border-color:var(--green);background:#e8f3ef}
+.bx-opt.shake{animation:bx-shake .35s}
+@keyframes bx-shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.bx-pics{display:grid;grid-template-columns:repeat(3,1fr)}
+.bx-opt.pic{padding:6px;min-height:110px}
+.bx-opt.pic img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.bx-seq{margin:0;padding-inline-start:22px}
+.bx-ok,.bx-result.passed,.bx-done{color:var(--green);font-weight:700}
+.bx-result.failed{color:var(--ink)}
+.bx-status{margin:0;color:var(--muted)}
+.bx-status.warn{color:#9a3b1f}
+@media (prefers-reduced-motion:reduce){.bx-opt.shake{animation:none}}

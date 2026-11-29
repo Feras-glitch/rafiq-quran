@@ -996,7 +996,9 @@ function childHome() {
     via = !!steps.next && !['new', 'draft'].includes(steps.next.key);
   if (a.complete && !draft) cueOnce('complete:' + c.studentId + ':' + a.surah, 'complete');
   const full = `<section class="child-welcome"><span class="quiet-symbol" aria-hidden="true">✧</span><p>السلام عليكم يا ${esc(student().name)} ${voiceButton('home')}${state.students.length > 1 ? ` <button type="button" class="link-button" id="notMe">لستُ ${esc(student().name)}</button>` : ''}</p><h1>خطوة جميلة مع القرآن</h1><p>نستمع، نتدرّب، ثم نسمع صوتنا.</p>${sessionMarkup(c, steps)}<div class="child-task"><span class="badge">${draft ? 'محاولتك محفوظة' : a.complete ? 'أتممتَ تكليفك' : done ? '✓ أتممتَ درس اليوم' : 'درسك اليوم'} · ${esc(kindNames[c.kind])}</span><h2>سورة ${esc(a.surah)} ${voiceButton(storySlot(a.surah), '📖 حكاية السورة')}</h2>${gateOf() && !draft ? gateMarkup() : a.complete && !draft ? `<p class="child-passage">${typeof currentTask === 'function' && currentTask()?.allDone ? '✧ أتممت جزأي عمّ وتبارك. بارك الله فيك! نراجعهما معًا، ويضع لك الكبار ما بعدهما.' : a.known ? '✧ تحفظ هذه السورة من قبل وسمّعتها كاملة، فهي في مراجعتك. اطلب من الكبار تكليفًا جديدًا.' : '✧ أتممتَ ما كلّفك به معلمك في هذه السورة. راجعها حتى يصل تكليف جديد.'} ${voiceButton('complete')}</p>` : childPassageMarkup(a)}${done ? `<p class="child-done" role="status">✓ سجّلت درس اليوم. أحسنت! ${voiceButton('saved')}</p>${typeof nextStudyMarkup === 'function' ? nextStudyMarkup() : ''}` : ''}${!a.reviewOf && !a.complete && !done ? lightDayMarkup() : ''}${via ? `<p class="muted lesson-via-session" id="lessonViaSession">${a.complete || done ? 'التدريب الإضافي بعد أن تُتمّ جلسة اليوم.' : 'يبدأ درسك الجديد من «جلسة اليوم» في الأعلى.'}</p>` : steps.next ? '' /* build 27 (review of build 26, U1): «أبدأ درسي» in «جلسة اليوم» is the one way in; the lesson card does not repeat it */ : `<a href="#lesson" class="btn outline">${draft ? 'أتابع محاولتي' : a.complete ? 'أعيد آخر مقطع للتدريب' : done ? 'أعيد درس اليوم للتدريب' : 'ابدأ رحلتي اليوم'} ←</a>`}${draft ? '' : waitingRecitalMarkup()}</div>${a.complete ? '' : rhythmMarkup(draft)}<p class="welcome-note">تعلّم على مهلك. يمكنك المحاولة مرة أخرى.</p>${hardSpots().length ? `<button class="btn outline" data-open-hard>✎ مواضعي الصعبة (${fmt(hardSpots().length)})</button> ` : ''}<button class="btn outline" data-open-activity>✧ أختار استراحة مفيدة</button> ${voiceButton('activity')}${a.complete ? '' : `<p class="witness-cta">${lastWitness() ? (lastWitness().payload.outcome === 'good' ? '✓ سمعك أحد الكبار اليوم وأحسنت.' : '↻ سمعك أحد الكبار اليوم؛ تدرّب ثم أعد.') : '<a class="btn outline" href="#witness">☺ يسمعني أحد الكبار</a>'}</p>`}</section>${latest ? `<section class="child-latest"><h2>${latest.review.payload.by === 'family' && latest.review.payload.familyRelay !== 'teacher' ? 'وصلتك رسالة من أهلك' : 'وصلتك رسالة من معلمك'}</h2><p>سورة ${esc(latest.submission.payload.surah)} · ${esc(latest.submission.payload.range)}</p>${feedbackMarkup(latest.review.payload, latest.submission.payload.kind)}</section>` : ''}${gardenMarkup()}${/* Review 1.0 (10 Nov 2026): the child's home is one screen: today's lesson, the review when one is due, the teacher's message and the garden. Everything else waits under «المزيد» (it stays open once he opens it, for this visit). */ ''}<details class="child-more" id="childMore"${childMoreOpen ? ' open' : ''}><summary>✧ المزيد: أختار سورتي، سوري السابقة، مصحفي بصوتي، وأنشطة أخرى</summary>${typeof childChooserMarkup === 'function' ? childChooserMarkup() : ''}${childReviewBoard()}${typeof surahCertificatesMarkup === 'function' ? surahCertificatesMarkup() : ''}${voiceMushafSummary()}${typeof childAwsiMarkup === 'function' ? childAwsiMarkup() : ''}</details>`;
-  return youngMode() ? youngHomeMarkup(c, steps, full) : full;
+  /* build 34: بصائر بعد الحفظ، في وقت يختاره الطفل (معتمد 4) */
+  const bx = typeof basairHomeCard === 'function' ? basairHomeCard() : '';
+  return youngMode() ? youngHomeMarkup(c, steps, full, bx) : full + bx;
 }
 /* Build 28 (owner, 19 Nov 2026; cold review of build 27): the youngest children, who do not read yet, see one large button that starts the next step
    of today's session and hear what it is (recorded or device voice). Everything else of the child's page is one tap away under «المزيد». On for a child
@@ -1004,7 +1006,7 @@ function childHome() {
 function youngMode(s = student()) {
   return typeof s?.simple === 'boolean' ? s.simple : RQ.ageOf(s) <= 7;
 }
-function youngHomeMarkup(c, steps, full) {
+function youngHomeMarkup(c, steps, full, bx = '') {
   const n = steps.next,
     p = student(),
     words = !n
@@ -1033,7 +1035,7 @@ function youngHomeMarkup(c, steps, full) {
     n
       ? `<button type="button" class="young-go" id="sessionNext" ${attrs}${n.locked ? ' disabled' : ''}><span class="young-icon" aria-hidden="true">${words[0]}</span><strong>${esc(words[1])}</strong>${words[2] ? `<small>${esc(words[2])}</small>` : ''}</button>`
       : `<div class="young-done" role="status"><span aria-hidden="true">🌸</span><strong>أحسنت! انتهت جلسة اليوم</strong></div><a class="young-go young-soft" href="#voiceMushaf"><span class="young-icon" aria-hidden="true">۞</span><strong>مصحفي بصوتي</strong></a>`
-  }<details class="child-more young-more"><summary>المزيد</summary>${full.replace('id="sessionNext"', 'data-session-go="1"')}</details></section>`;
+  }${n ? '' : bx}<details class="child-more young-more"><summary>المزيد</summary>${full.replace('id="sessionNext"', 'data-session-go="1"')}</details></section>`;
 }
 let childMoreOpen = false;
 function talqinBlock() {

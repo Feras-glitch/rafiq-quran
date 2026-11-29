@@ -80,7 +80,7 @@ public final class MainActivity extends Activity {
     if("https".equals(u.getScheme())&&HOST.equals(u.getHost()))return localResponse(path);
     /* build 30 (وضع المرافقة): the child's device reads today's passage from the family server; build 32: and sends its own recordings and reads their verdicts.
        These four functions only; the device code reaches nothing else on the server */
-    if(!req.isForMainFrame()&&"https".equals(u.getScheme())&&u.getPort()==-1&&u.getHost()!=null&&u.getHost().matches("[a-z0-9-]{1,63}\\.supabase\\.co")&&path!=null&&path.matches("/rest/v1/rpc/(passage_for_device|recording_begin|recording_chunk|recording_verdicts)")&&u.getQuery()==null)return null;
+    if(!req.isForMainFrame()&&"https".equals(u.getScheme())&&u.getPort()==-1&&u.getHost()!=null&&u.getHost().matches("[a-z0-9-]{1,63}\\.supabase\\.co")&&path!=null&&path.matches("/rest/v1/rpc/(passage_for_device|recording_begin|recording_chunk|recording_verdicts|basair_state|basair_audio_get|basair_log_put)")&&u.getQuery()==null)return null;
     if(!req.isForMainFrame()&&"https".equals(u.getScheme())&&"cdn.mp3quran.net".equals(u.getHost())&&path!=null&&path.matches("/audio/abdulrahman-oosi/r1/[0-9]{3}\\.mp3"))return null;
     if(!req.isForMainFrame()&&"https".equals(u.getScheme())&&"everyayah.com".equals(u.getHost())&&path!=null&&path.matches("/data/(Husary_128kbps|Husary_64kbps|Husary_Muallim_128kbps|Ayman_Sowaid_64kbps)/[0-9]{6}\\.mp3"))return null;
     if(!req.isForMainFrame()&&"https".equals(u.getScheme())&&"huggingface.co".equals(u.getHost())&&path!=null&&path.matches("/datasets/zaibihassan/Quranic-Recitation-Data/resolve/2b942537e5781ab3319a53e2171a61958c9d640f/Ayman Suwaid \\(Muallim\\)/Full Surah/[0-9]{3}/[0-9]{3}\\.opus"))return null;

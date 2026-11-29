@@ -116,7 +116,7 @@ test('young child: one large button for the next step, on by default at seven or
   assert.equal(ctx.y({ age: 8, level: 'foundation' }), false);
   assert.equal(ctx.y({ age: 6, simple: false }), false);
   assert.equal(ctx.y({ age: 10, simple: true }), true);
-  assert.match(l, /return youngMode\(\) \? youngHomeMarkup\(c, steps, full\) : full;/);
+  assert.match(l, /return youngMode\(\) \? youngHomeMarkup\(c, steps, full, bx\) : full \+ bx;/); // build 34: بطاقة بصائر
   assert.match(decl(l, 'function youngHomeMarkup('), /class="young-go" id="sessionNext"/);
   assert.match(decl(l, 'function youngHomeMarkup('), /full\.replace\('id="sessionNext"', 'data-session-go="1"'\)/, 'the rest of the page under «المزيد», nothing lost');
   assert.throws(() => RQ.validateStudent({ ...kid('y'), simple: 'yes' }), /واجهة الصغير/);
