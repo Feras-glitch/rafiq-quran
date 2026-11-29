@@ -117,6 +117,8 @@ const server = http.createServer((req, res) => {
         window.__rec = window.__rec || { rows: {}, calls: [] };
         window.__rec.calls.push({ fn, b, credentials: o.credentials, auth: o.headers.Authorization });
         if (b.p_code !== 'ABCDEFGHJKMNPQRS') return J({ message: 'bad code' }, 403);
+        if (fn === 'recording_begin' && window.__full && !window.__rec.rows[b.p_client_id])
+          return J({ code: '53400', message: 'storage limit' }, 503);
         if (fn === 'recording_begin') {
           let r = window.__rec.rows[b.p_client_id];
           if (!r)
@@ -595,6 +597,23 @@ const server = http.createServer((req, res) => {
     return m;
   });
   ok('رمز ملغى: رسالة تطلب رابطاً جديداً من الأهل', wrong === 'رفض الخادم الرابط؛ اطلب من أهلك رابطًا جديدًا.', wrong);
+  const full = await page.evaluate(async () => {
+    window.__full = true;
+    const id = events('submission').find(s => !companionSent()[s.id] || companionSent()[s.id].status === 'failed').id;
+    let m = '';
+    try {
+      await companionSend(id);
+    } catch (e) {
+      m = e.message;
+    }
+    window.__full = false;
+    return { m, status: companionSent()[id].status };
+  });
+  ok(
+    'مساحة الخادم ممتلئة: رسالة تطلب الانتظار، والمحاولة تبقى للإرسال لاحقاً',
+    full.m === 'مساحة الخادم ممتلئة الآن؛ أرسلها بعد أن تحكم المعلمة على ما ينتظر.' && full.status === 'failed',
+    full
+  );
   // unlink
   await page.evaluate(() => {
     window.__sim.setNow(window.__sim.RealDate.parse('2026-12-10T09:00:00+02:00'));
