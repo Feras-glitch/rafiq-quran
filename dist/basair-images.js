@@ -1,7 +1,8 @@
 /* بصائر: صور المستكشف (معتمد 9). صور واقعية بلا وجوه؛ لا غيب ولا أنبياء ولا صحابة.
    البناء 35: اثنتا عشرة صورة من ويكيميديا كومنز برخص حرة، نُظر في كل صورة قبل إضافتها (لا ناس ولا وجوه ولا كتابة)، وقُصّت مربعة 640×640.
    group: صور متشابهة لا يكون بعضها مشتتاً لبعض. البناء 36 (المراجعة المستقلة 5): السماء كلها مجموعة واحدة (النجوم والسحب والطير)، والأرض والنبات مجموعة.
-   تُضاف صورة جديدة هنا وفي FILES في sw.js، ثم scripts/pin_shell.py. ما لا صورة له يبقى للمستكشف استماعاً و«أشرح بصوتي» بلا درجة. */
+   تُضاف صورة جديدة هنا وفي FILES في sw.js، ثم scripts/pin_shell.py. البناء 38: صورة الفجر (الفجر 1) في مجموعة الجبال لأن فيها ظلال جبال، فلا تكون مشتتاً لسؤال الجبال ولا هو لها.
+   ما لا صورة له يبقى للمستكشف استماعاً و«أشرح بصوتي» بلا درجة. */
 var RQ_BASAIR_IMAGES = {
   'birds-flying': {
     file: 'birds-flying.webp',
@@ -23,6 +24,16 @@ var RQ_BASAIR_IMAGES = {
     group: 'animals',
     kind: 'wikimedia',
     licenseUrl: 'https://creativecommons.org/licenses/by/3.0'
+  },
+  dawn: {
+    file: 'dawn.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:Dawn-1280701,_Dingle_Peninsula,_Co._Kerry,_Ireland.jpg',
+    title: 'Dawn-1280701, Dingle Peninsula, Co. Kerry, Ireland.jpg',
+    license: 'CC BY-SA 4.0',
+    by: 'Maoileann',
+    group: 'mountain',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   },
   'dry-stubble': {
     file: 'dry-stubble.webp',
