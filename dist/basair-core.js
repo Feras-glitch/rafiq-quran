@@ -325,22 +325,26 @@
       rank = id => avoid.lastIndexOf(id),
       fresh = shuffle(specs, rand).sort((x, y) => rank(x.id) - rank(y.id)),
       picked = [],
-      types = new Set();
-    /* قالب من كل نوع، مما لم يُسأل قط؛ ثم الإكمال بالترتيب (ما لم يُسأل، ثم الأقدم) */
-    for (const sp of fresh.filter(x => rank(x.id) < 0))
-      if (!types.has(sp.t)) {
+      types = new Set(),
+      /* البناء 39: وجها المعنى الواحد (الكلمة ← معناها ومعناها ← الكلمة، والمعنى ← آيته والآية ← معناها) لا يجتمعان في جلسة، فالأول يكشف جواب الثاني. يجتمعان فقط إن لم يكفِ البنك */
+      src = sp => (sp.g ? `g${sp.a}-${sp.g.w.join('.')}` : sp.t === 'WHICH_VERSE' || sp.t === 'VERSE_MEANING' ? `a${sp.a}` : sp.id),
+      used = new Set(),
+      take = sp => {
         const it = build(sp, s, seed, ctx);
         if (it) {
           picked.push(it);
           types.add(sp.t);
+          used.add(src(sp));
         }
+      };
+    /* قالب من كل نوع، مما لم يُسأل قط؛ ثم الإكمال بالترتيب (ما لم يُسأل، ثم الأقدم) */
+    for (const sp of fresh.filter(x => rank(x.id) < 0)) if (!types.has(sp.t) && !used.has(src(sp))) take(sp);
+    for (const strict of [true, false])
+      for (const sp of fresh) {
+        if (picked.length >= ITEMS) break;
+        if (picked.some(p => p.id === sp.id) || (strict && used.has(src(sp)))) continue;
+        take(sp);
       }
-    for (const sp of fresh) {
-      if (picked.length >= ITEMS) break;
-      if (picked.some(p => p.id === sp.id)) continue;
-      const it = build(sp, s, seed, ctx);
-      if (it) picked.push(it);
-    }
     return shuffle(picked.slice(0, ITEMS), rand);
   }
 

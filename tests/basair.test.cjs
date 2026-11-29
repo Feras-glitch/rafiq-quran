@@ -326,6 +326,17 @@ test('المقطع الفاشل يُعاد ببنود لم تُسأل، ولا �
   assert.equal(again.filter(i => first.some(f => f.id === i.id)).length, 0, 'لا بند مكرر');
 });
 
+test('وجها المعنى الواحد لا يجتمعان في جلسة، فالأول لا يكشف جواب الثاني', () => {
+  const src = id => id.replace(/^g:(WORD_MEANING|MEANING_WORD):/, 'g:').replace(/^g:(WHICH_VERSE|VERSE_MEANING):/, 'a:');
+  for (let k = 0; k < 40; k++) {
+    const ids = B.session(surah, unit, 'contemplator', 'w' + k, ctx).map(i => i.id);
+    assert.equal(ids.length, 5);
+    assert.equal(new Set(ids.map(src)).size, 5, ids.join(' '));
+  }
+  const tiny = { id: B.unitId(S, 1, 1), surah: S, from: 1, to: 1 };
+  assert.equal(B.session(surah, tiny, 'contemplator', 'w', ctx).length, 4, 'البنك الصغير يبقى كاملاً');
+});
+
 test('الآية المستثناة (quiet) لا تدخل الأسئلة المولّدة ولا مشتتاتها', () => {
   const s2 = { ...surah, basair: { ...surah.basair, quiet: [2] } };
   for (let k = 0; k < 20; k++)
