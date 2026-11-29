@@ -5,11 +5,11 @@ from PIL import Image, ImageDraw
 
 UA = 'RafiqQuranBasair/1.0 (https://github.com/Feras-glitch/rafiq-quran; family learning app)'
 Q = {
-    'night-star': ['Sirius over horizon', 'Canopus star landscape', 'Arcturus rising', 'bright star twilight horizon', 'Sirius star landscape night', 'Venus Jupiter conjunction'],
+    'dawn': ['dawn horizon sky', 'first light before sunrise horizon', 'morning twilight desert', 'daybreak sky landscape', 'civil twilight horizon east', 'dawn sky over sea'],
 }
 LIC_OK = re.compile(r'^(CC0|Public domain|PD|CC BY(-SA)?( [0-9.]+)?)\b', re.I)
 BAD = re.compile(r'\b(people|person|persons|man|woman|men|women|child|children|kid|boy|girl|tourist|tourists|portrait|selfie|face|crowd|family|wedding|statue|logo|map|diagram|drawing|painting|illustration|rider|riders|hiker|hikers|camper|cyclist|farmer|nude|text|sign|horse|horses|cow|cows|cattle|sheep|goat|goats|dog|building|buildings|city|skyscraper|tower|road|highway|car|truck|telescope|observatory|antenna)\b', re.I)
-OUT = 'basair-candidates3'
+OUT = 'basair-candidates4'
 
 
 def get(url):
