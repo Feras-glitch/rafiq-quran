@@ -84,7 +84,8 @@ async function companionFetch(sid = state.activeStudentId, force = false) {
     if (!cur || cur.link.c !== v.link.c) return false; // unlinked or relinked meanwhile
     const before = JSON.stringify(cur.rows || []);
     companionPut(sid, { ...cur, rows, fetchedAt: Date.now(), error: '' });
-    if (JSON.stringify(rows) !== before && sid === state.activeStudentId && typeof render === 'function') render();
+    const verdicts = await companionVerdicts(sid).catch(() => false);
+    if ((JSON.stringify(rows) !== before || verdicts) && sid === state.activeStudentId && typeof render === 'function') render();
     return true;
   } catch (e) {
     const cur = companionGet(sid);
@@ -148,5 +149,214 @@ function bindCompanion() {
       render();
     };
   if (companionGet()) void companionFetch();
+  void companionApplyVerdicts();
 }
 window.addEventListener('online', () => void companionFetch(state.activeStudentId, true));
+
+/* ===== Build 32 (owner decisions 29 Nov 2026): recordings to the teacher through the server =====
+   The child sends an attempt with a button; the parent listens to it in the dashboard and forwards it or keeps it back; the teacher or her assistant
+   judges it there; the verdict comes back here on the same ten-minute cadence. The device code uploads this child's recordings only and reads their
+   verdicts only. The server keeps the sound until the verdict (14 days at most); the recording stays on this device.
+   A verdict becomes a review of the family account (relayed from the teacher) only while the adults' space is open: a child's view never writes reviews. */
+const companionSending = new Set();
+function companionSent(sid = state.activeStudentId) {
+  return companionGet(sid)?.sent || {};
+}
+function companionMark(sid, subId, patch) {
+  const cur = companionGet(sid);
+  if (!cur) return;
+  const sent = { ...(cur.sent || {}) };
+  sent[subId] = { ...(sent[subId] || {}), ...patch };
+  const keys = Object.keys(sent);
+  if (keys.length > 200)
+    keys
+      .sort((a, b) => (sent[a].at || 0) - (sent[b].at || 0))
+      .slice(0, keys.length - 200)
+      .forEach(k => delete sent[k]);
+  companionPut(sid, { ...cur, sent });
+}
+function companionError(status, message) {
+  const m = String(message || '');
+  if (/daily limit/.test(m)) return 'أرسلت عشر محاولات اليوم؛ أرسل الباقي غدًا.';
+  if (/pending limit/.test(m)) return 'ثلاثون محاولة تنتظر المعلمة؛ انتظر حكمها.';
+  if (/bad code/.test(m) || status === 401 || status === 403) return 'رفض الخادم الرابط؛ اطلب من أهلك رابطًا جديدًا.';
+  if (status === 404) return 'الخادم لم يُحدَّث بعد لاستقبال التسجيلات.';
+  return 'تعذر الوصول إلى الخادم (' + status + ')';
+}
+async function companionRpc(link, fn, body, ms = 30000) {
+  const ctl = new AbortController(),
+    timer = setTimeout(() => ctl.abort(), ms);
+  try {
+    const r = await fetch(link.u + '/rest/v1/rpc/' + fn, {
+      method: 'POST',
+      headers: { apikey: link.k, Authorization: 'Bearer ' + link.k, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_code: link.c, ...body }),
+      credentials: 'omit',
+      signal: ctl.signal
+    });
+    if (!r.ok) {
+      let m = '';
+      try {
+        m = (await r.json())?.message;
+      } catch {}
+      throw Error(companionError(r.status, m));
+    }
+    return r.status === 204 ? null : await r.json();
+  } catch (e) {
+    throw e.name === 'AbortError' ? Error('انتهت مهلة الاتصال') : e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+/* whether an attempt can go to the teacher from this device: linked, with its sound, and not judged here already */
+function companionCanSend(s, sid = state.activeStudentId) {
+  return !!(
+    companionGet(sid) &&
+    s?.type === 'submission' &&
+    s.studentId === sid &&
+    s.pruned === undefined &&
+    kindNames[s.payload?.kind] &&
+    surahs.some(x => x.name === s.payload.surah) &&
+    Number.isInteger(s.payload.fromAyah) &&
+    Number.isInteger(s.payload.toAyah)
+  );
+}
+async function companionSend(subId, sid = state.activeStudentId) {
+  const v = companionGet(sid),
+    sub = state.events.find(e => e.id === subId && e.type === 'submission' && e.studentId === sid);
+  if (!v) throw Error('هذا الجهاز غير مربوط بلوحة المعلمة.');
+  if (!companionCanSend(sub, sid)) throw Error('هذه المحاولة لا تُرسل إلى المعلمة.');
+  if (companionSending.has(subId)) return companionSent(sid)[subId];
+  const was = companionSent(sid)[subId];
+  if (was && !['failed', 'sending'].includes(was.status)) return was; // sent already: the server keeps one per attempt
+  if (!navigator.onLine) throw Error('لا اتصال بالإنترنت الآن؛ أرسلها حين يعود.');
+  companionSending.add(subId);
+  companionMark(sid, subId, { status: 'sending', at: Date.now(), error: '' });
+  try {
+    const original = await RQStorage.resolveEvent(db, sub),
+      a = RQCompanion.audioParts(original?.payload?.audio),
+      p = sub.payload;
+    if (!a) throw Error('تعذر تجهيز صوت المحاولة.');
+    const rows = await companionRpc(v.link, 'recording_begin', {
+        p_client_id: subId,
+        p_surah: surahs.find(x => x.name === p.surah).id,
+        p_from: p.fromAyah,
+        p_to: p.toAyah,
+        p_kind: p.kind,
+        p_day: p.studyDay || localDay(new Date(sub.createdAt)),
+        p_mime: a.mime,
+        p_bytes: a.bytes.length,
+        p_chunks: a.chunks
+      }),
+      row = Array.isArray(rows) ? rows[0] : null;
+    if (!row?.id) throw Error('ردّ غير متوقع من الخادم.');
+    const have = new Set(Array.isArray(row.have) ? row.have : []);
+    let status = row.status;
+    for (let i = 0; i < a.chunks && status === 'uploading'; i++)
+      if (!have.has(i))
+        status = await companionRpc(
+          v.link,
+          'recording_chunk',
+          { p_id: row.id, p_idx: i, p_data: RQCompanion.chunkBase64(a.bytes, i) },
+          120000
+        );
+    if (status === 'uploading') throw Error('لم يكتمل الإرسال؛ أعد المحاولة.');
+    if (!companionGet(sid) || companionGet(sid).link.c !== v.link.c) throw Error('تغيّر ربط الجهاز أثناء الإرسال.');
+    companionMark(sid, subId, { status, at: Date.now(), error: '' });
+    return companionSent(sid)[subId];
+  } catch (e) {
+    if (companionGet(sid)) companionMark(sid, subId, { status: 'failed', error: e.message || 'تعذر الإرسال' });
+    throw e;
+  } finally {
+    companionSending.delete(subId);
+  }
+}
+/* the verdicts for what this device sent; true when something changed */
+async function companionVerdicts(sid = state.activeStudentId) {
+  const v = companionGet(sid),
+    sent = v?.sent || {};
+  if (!v || !navigator.onLine) return false;
+  const open = Object.values(sent).some(e => !['failed', 'sending'].includes(e.status) && Date.now() - (e.at || 0) < 15 * 864e5);
+  if (!open) return false;
+  const rows = RQCompanion.cleanVerdicts(await companionRpc(v.link, 'recording_verdicts', {}, 15000)),
+    cur = companionGet(sid);
+  if (!cur || cur.link.c !== v.link.c) return false;
+  const next = { ...(cur.sent || {}) };
+  let changed = false;
+  for (const r of rows) {
+    const e = next[r.clientId];
+    if (!e || ['sending'].includes(e.status)) continue; // only what this device sent
+    const patch = { status: r.status, recitation: r.recitation, note: r.note, judgedBy: r.judgedBy, judgedAt: r.judgedAt, error: '' };
+    if (Object.keys(patch).some(k => (e[k] ?? null) !== (patch[k] ?? null))) {
+      next[r.clientId] = { ...e, ...patch };
+      changed = true;
+    }
+  }
+  if (changed) {
+    companionPut(sid, { ...cur, sent: next });
+    void companionApplyVerdicts();
+  }
+  return changed;
+}
+/* in the adults' space: each new verdict becomes the family account's review «اعتمده: المعلمة · كما أدخلته الأسرة» */
+let companionApplying = false;
+async function companionApplyVerdicts() {
+  if (companionApplying || typeof runtimeAccount === 'undefined' || runtimeAccount?.role !== 'family') return 0;
+  if (typeof isChildView !== 'function' || isChildView() || typeof adultLocked !== 'function' || adultLocked()) return 0;
+  companionApplying = true;
+  let n = 0;
+  try {
+    for (const st of state.students || []) {
+      const sent = companionSent(st.id);
+      for (const [subId, e] of Object.entries(sent)) {
+        if (!RQCompanion.judged(e.status) || !e.judgedAt || e.applied === e.judgedAt) continue;
+        const sub = state.events.find(x => x.id === subId && x.type === 'submission' && x.studentId === st.id),
+          last = sub ? RQ.latestReview(state, subId) : null;
+        let error = '';
+        if (!sub) error = 'حُذفت المحاولة من الجهاز';
+        else if (last && last.payload.by !== 'family') error = 'عليها تقييم موقّع من معلم';
+        else
+          try {
+            await addFamilyJudgement(subId, e.status, e.status === 'by-heart' ? e.recitation : undefined, {
+              relay: 'teacher',
+              heardBy: { name: e.judgedBy === 'asst' ? 'المساعدة' : 'المعلمة', rank: 'teacher' }
+            });
+            n++;
+          } catch (err) {
+            error = err.message || 'تعذر إدخال الحكم';
+          }
+        companionMark(st.id, subId, { applied: e.judgedAt, applyError: error });
+      }
+    }
+  } finally {
+    companionApplying = false;
+  }
+  if (n) toast(`أُدخل ${n === 1 ? 'حكم واحد' : n === 2 ? 'حكمان' : arabicDigits(n) + ' أحكام'} من لوحة المعلمة في سجل التسميع.`);
+  return n;
+}
+/* under each attempt in the child's view: the button, or where the attempt is now */
+function companionSubMarkup(s, reviewed) {
+  if (!companionCanSend(s)) return '';
+  const e = companionSent()[s.id];
+  if (!e)
+    return reviewed
+      ? ''
+      : `<div class="companion-send"><button type="button" class="btn" data-companion-send="${esc(s.id)}">✉ أرسله للمعلمة</button></div>`;
+  const text = RQCompanion.sentText(companionSending.has(s.id) ? { ...e, status: 'sending' } : e);
+  return `<div class="companion-send note" role="status">${esc(text)}${e.note && RQCompanion.judged(e.status) ? `<br>ملاحظتها: «${esc(e.note)}»` : ''}${e.status === 'failed' && !companionSending.has(s.id) ? ` <button type="button" class="btn outline" data-companion-send="${esc(s.id)}">أعد الإرسال</button>` : ''}</div>`;
+}
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest?.('[data-companion-send]');
+  if (!b) return;
+  b.disabled = true;
+  const id = b.dataset.companionSend,
+    p = companionSend(id);
+  if (typeof render === 'function') render(); // shows «تُرسل الآن…»
+  try {
+    const e = await p;
+    toast(e?.status === 'awaiting' ? 'أُرسلت محاولتك. يرسلها أهلك إلى المعلمة.' : RQCompanion.sentText(e) || 'أُرسلت.');
+  } catch (err) {
+    toast(err.message || 'تعذر الإرسال.');
+  }
+  if (typeof render === 'function') render();
+});

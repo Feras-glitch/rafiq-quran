@@ -97,5 +97,90 @@
     }
     return out.map(g => ({ ...g, id: `companion:${g.surah}:${g.fromAyah}-${g.toAyah}` }));
   }
-  return { parseLink, cleanRows, pick, segments, dayDiff, MAX_AGE_DAYS };
+  /* Build 32: recordings the child sends to the teacher. The server takes 512 KiB pieces, all full but the last, at most 24 (12 MiB). */
+  const CHUNK = 524288,
+    MAX_BYTES = 24 * CHUNK,
+    CLIENT = /^[A-Za-z0-9_-]{8,100}$/,
+    STATUSES = ['awaiting', 'declined', 'pending', 'by-heart', 'little-help', 'again', 'expired'],
+    RECITATIONS = ['correct', 'mistakes', 'unchecked'];
+  const b64decode = s => (typeof atob === 'function' ? atob(s) : Buffer.from(s, 'base64').toString('binary'));
+  const b64encode = bin => (typeof btoa === 'function' ? btoa(bin) : Buffer.from(bin, 'binary').toString('base64'));
+  // A recording's data URL → its bare type (the codec parameter dropped) and bytes; null if it is not audio the server accepts.
+  function audioParts(dataUrl) {
+    const s = String(dataUrl ?? ''),
+      i = s.indexOf(',');
+    if (!s.startsWith('data:audio/') || i < 0 || !/;base64$/i.test(s.slice(0, i))) return null;
+    const mime = s.slice(5, i).split(';')[0].toLowerCase();
+    if (!/^audio\/[a-z0-9.+-]{1,40}$/.test(mime)) return null;
+    let bin;
+    try {
+      bin = b64decode(s.slice(i + 1));
+    } catch {
+      return null;
+    }
+    if (!bin.length || bin.length > MAX_BYTES) return null;
+    const bytes = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) bytes[k] = bin.charCodeAt(k);
+    return { mime, bytes, chunks: Math.ceil(bytes.length / CHUNK) };
+  }
+  function chunkBase64(bytes, idx) {
+    const part = bytes.subarray(idx * CHUNK, (idx + 1) * CHUNK);
+    let bin = '';
+    for (let k = 0; k < part.length; k += 8192) bin += String.fromCharCode.apply(null, part.subarray(k, k + 8192));
+    return b64encode(bin);
+  }
+  // The verdicts the server returns for this child's device, kept only if every field is what the contract says.
+  function cleanVerdicts(rows) {
+    if (!Array.isArray(rows)) return [];
+    const out = [];
+    for (const r of rows.slice(0, 100)) {
+      if (!r || typeof r !== 'object' || !CLIENT.test(String(r.client_id)) || !STATUSES.includes(r.status)) continue;
+      const rec = r.recitation == null ? null : RECITATIONS.includes(r.recitation) ? r.recitation : undefined;
+      if (rec === undefined || (r.status === 'by-heart') !== (rec !== null)) continue;
+      if (r.note != null && (typeof r.note !== 'string' || r.note.length > 300)) continue;
+      if (r.judged_by != null && !['aya', 'asst'].includes(r.judged_by)) continue;
+      if (r.judged_at != null && (typeof r.judged_at !== 'string' || Number.isNaN(Date.parse(r.judged_at)))) continue;
+      out.push({
+        clientId: r.client_id,
+        status: r.status,
+        recitation: rec,
+        note: r.note || '',
+        judgedBy: r.judged_by || null,
+        judgedAt: r.judged_at || null
+      });
+    }
+    return out;
+  }
+  const judged = status => ['by-heart', 'little-help', 'again'].includes(status);
+  // What the child reads under the attempt
+  function sentText(e) {
+    if (!e) return '';
+    const who = e.judgedBy === 'asst' ? 'المساعدة' : 'المعلمة';
+    if (e.status === 'sending') return 'تُرسل الآن…';
+    if (e.status === 'failed') return 'لم تُرسل' + (e.error ? ': ' + e.error : '');
+    if (e.status === 'awaiting') return 'أُرسلت · تنتظر أن يرسلها أهلك إلى المعلمة';
+    if (e.status === 'declined') return 'أبقاها أهلك عندك ولم يرسلوها إلى المعلمة';
+    if (e.status === 'pending') return 'وصلت إلى المعلمة · تنتظر حكمها';
+    if (e.status === 'expired') return 'لم يصلها حكم خلال أسبوعين';
+    const v =
+      e.status === 'by-heart'
+        ? { correct: 'من حفظك وتلاوتك صحيحة', mistakes: 'من حفظك مع أخطاء في التلاوة', unchecked: 'من حفظك' }[e.recitation]
+        : { 'little-help': 'من حفظك بمساعدة قليلة', again: 'تُعاد' }[e.status];
+    return v ? `حكم ${who}: ${v}` : '';
+  }
+  return {
+    parseLink,
+    cleanRows,
+    pick,
+    segments,
+    dayDiff,
+    MAX_AGE_DAYS,
+    CHUNK,
+    MAX_BYTES,
+    audioParts,
+    chunkBase64,
+    cleanVerdicts,
+    judged,
+    sentText
+  };
 });
