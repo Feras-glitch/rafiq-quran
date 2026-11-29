@@ -179,6 +179,7 @@ function companionError(status, message) {
   const m = String(message || '');
   if (/daily limit/.test(m)) return 'أرسلت عشر محاولات اليوم؛ أرسل الباقي غدًا.';
   if (/pending limit/.test(m)) return 'ثلاثون محاولة تنتظر المعلمة؛ انتظر حكمها.';
+  if (/storage limit/.test(m)) return 'مساحة الخادم ممتلئة الآن؛ أرسلها بعد أن تحكم المعلمة على ما ينتظر.';
   if (/bad code/.test(m) || status === 401 || status === 403) return 'رفض الخادم الرابط؛ اطلب من أهلك رابطًا جديدًا.';
   if (status === 404) return 'الخادم لم يُحدَّث بعد لاستقبال التسجيلات.';
   return 'تعذر الوصول إلى الخادم (' + status + ')';
