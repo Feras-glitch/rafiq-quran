@@ -56,11 +56,32 @@ function testSurah(n, count) {
   };
 }
 async function testBlob() {
-  const surahs = [testSurah(67, 30), testSurah(86, 17)],
+  const t86 = testSurah(86, 17);
+  t86.basair.pictures = { 11: 'rain-clouds', 12: 'sprout-earth' };
+  t86.basair.visual = { 11: 'free', 12: 'free' };
+  const surahs = [testSurah(67, 30), t86],
     key = await webcrypto.subtle.importKey('raw', Buffer.from(HEX, 'hex'), 'AES-GCM', false, ['encrypt']),
     iv = webcrypto.getRandomValues(new Uint8Array(12)),
     enc = new Uint8Array(
-      await webcrypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, gzipSync(Buffer.from(JSON.stringify({ v: 1, surahs, pictures: {} }))))
+      await webcrypto.subtle.encrypt(
+        { name: 'AES-GCM', iv },
+        key,
+        gzipSync(
+          Buffer.from(
+            JSON.stringify({
+              v: 1,
+              surahs,
+              pictures: {
+                'rain-clouds': { desc: 'سحب ممطرة' },
+                'sprout-earth': { desc: 'نبات يخرج' },
+                pasture: { desc: 'مرعى' },
+                camels: { desc: 'إبل' },
+                'lamps-stars': { desc: 'نجوم' }
+              }
+            })
+          )
+        )
+      )
     ),
     blob = {
       v: 1,
@@ -335,7 +356,55 @@ async function testBlob() {
     l3.length === 1 && l3[0].kind === 'listened' && l3[0].total === 0 && l3[0].track === 'explorer',
     l3
   );
-  // 6. تغيّر المحتوى بعد الاعتماد يغلقه
+  // 6. المستكشف بالصور: مقطع الطارق 10–17 فيه صورتان من البيان الحقيقي
+  await page.evaluate(() => {
+    const v = companionGet('kid3');
+    companionPut('kid3', {
+      ...v,
+      rows: [...v.rows, { child: 'c3', day: '2026-12-06', page: 591, from: 7, to: 10 }],
+      fetchedAt: Date.now()
+    });
+    basairRun = null;
+    render();
+  });
+  ok('المستكشف: مقطع الصور جاهز', await waitText(/ابدأ/), await text());
+  await page.click('[data-bx=start]');
+  await page.click('[data-bx=listen]');
+  await waitText(/تعذر تشغيل/);
+  await page.click('[data-bx=items]');
+  const pics = await page.evaluate(() => basairRun.items.map(i => ({ t: i.t, a: i.a, options: i.options, answer: i.answer })));
+  ok(
+    'بندان «اختر الصورة» للآيتين 11 و12، وثلاث صور لكل بند',
+    pics.length === 2 &&
+      pics.every(p => p.t === 'PICK_IMAGE' && p.options.length === 3) &&
+      pics
+        .map(p => p.a)
+        .sort()
+        .join() === '11,12',
+    pics
+  );
+  for (let i = 0; i < 2; i++) {
+    for (let k = 0; k < 50; k++) {
+      if (await page.evaluate(() => [...document.querySelectorAll('.bx-opt.pic img')].every(im => im.complete && im.naturalWidth === 640)))
+        break;
+      await page.waitForTimeout(100);
+    }
+    const loaded = await page.evaluate(() => [...document.querySelectorAll('.bx-opt.pic img')].map(im => im.naturalWidth));
+    ok('الصور تُحمَّل من التطبيق نفسه (640×640)', loaded.length === 3 && loaded.every(w => w === 640), loaded);
+    const it = await page.evaluate(() => basairItem());
+    await page.click(`[data-bx=opt][data-k="${it.answer}"]`);
+    await page.click('[data-bx=next]');
+  }
+  const ex4 = await page.evaluate(() => ({ result: basairRun.result, correct: basairRun.correct }));
+  ok('بالصور: مجتاز بالبندين كليهما', ex4.result === 'passed' && ex4.correct === 2, ex4);
+  await page.click('[data-bx=end]');
+  const credits = await page.evaluate(() => {
+    basairRun = null;
+    basairPaint();
+    return document.querySelector('.bx-credits')?.textContent || '';
+  });
+  ok('مصادر الصور ورخصها ظاهرة', /CC BY|CC0|Public domain/.test(credits) && credits.includes('مصادر الصور'), credits.slice(0, 200));
+  // 7. تغيّر المحتوى بعد الاعتماد يغلقه
   await page.evaluate(() => {
     window.__bx.reviews = window.__bx.reviews.map(r => ({ ...r, hash: 'ffffffffffffffff' }));
     state.activeStudentId = 'kid1';

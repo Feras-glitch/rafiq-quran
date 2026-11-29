@@ -1,0 +1,25 @@
+# بصائر: يجلب مرشّحات صور حرة الرخصة من ويكيميديا كومنز إلى فرع basair-images وحده (بيئة التطوير لا تصل إلى كومنز).
+# الاختيار بالنظر في كل صورة، ثم تُقص وتُضاف إلى dist/basair-img/ وdist/basair-images.js. الفرع يُحذف بعدها.
+name: basair-images
+on:
+  push:
+    branches: [basair-images]
+    paths: [tools/basair_images_fetch.py, .github/workflows/basair-images.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - run: python tools/basair_images_fetch.py
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add basair-candidates basair-candidates2 basair-candidates3
+          git commit -m "بصائر: مرشّحات صور من ويكيميديا كومنز" || exit 0
+          git push

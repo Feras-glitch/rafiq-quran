@@ -254,3 +254,31 @@ test('فك النص: المفتاح الصحيح يفتحه، والخاطئ ي�
   await assert.rejects(B.decrypt(blob, 'cd'.repeat(32)), /لا يطابق/);
   await assert.rejects(B.decrypt(blob, 'xyz'), /لا مفتاح/);
 });
+
+test('صورة من مجموعة الجواب لا تكون مشتتاً', () => {
+  const pics = { 'night-star': {}, 'lamps-stars': {}, 'rain-clouds': {}, 'sprout-earth': {}, camels: {} },
+    groups = { 'night-star': 'night', 'lamps-stars': 'night' },
+    c = { ...ctx, hasImage: () => true, pictures: pics, kin: id => groups[id] || null };
+  for (let k = 0; k < 30; k++) {
+    const it = B.build({ id: 'g:PICK_IMAGE:v86-1', t: 'PICK_IMAGE', a: 1, pic: 'night-star' }, surah, 'd' + k, c);
+    assert.ok(it && !it.options.includes('lamps-stars'), JSON.stringify(it?.options));
+  }
+});
+
+test('بيان الصور: لكل صورة ملفها ومصدرها ورخصتها ومجموعتها، والملف موجود', () => {
+  const fs = require('node:fs'),
+    vm = require('node:vm'),
+    ctx2 = {};
+  vm.runInNewContext(fs.readFileSync(__dirname + '/../dist/basair-images.js', 'utf8'), ctx2);
+  const m = ctx2.RQ_BASAIR_IMAGES,
+    sw = fs.readFileSync(__dirname + '/../dist/sw.js', 'utf8');
+  assert.ok(Object.keys(m).length >= 12);
+  for (const [id, v] of Object.entries(m)) {
+    assert.equal(v.file, id + '.webp');
+    assert.ok(fs.existsSync(__dirname + '/../dist/basair-img/' + v.file), v.file);
+    assert.match(v.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(v.license, /^(CC0|Public domain|CC BY(-SA)? [0-9.]+)$/);
+    assert.ok(v.by && v.group);
+    assert.ok(sw.includes(`'./basair-img/${v.file}'`), 'في ذاكرة العمل دون اتصال: ' + v.file);
+  }
+});
