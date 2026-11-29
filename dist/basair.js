@@ -111,7 +111,12 @@ async function basairOpen(sid = state.activeStudentId) {
   return basairCache;
 }
 const basairSurah = n => basairCache.data?.surahs.find(s => s.s === n && s.basair) || null;
-const basairCtx = () => ({ ayah: basairCache.ayah, hasImage: basairHasImage, pictures: basairCache.data?.pictures || {} });
+const basairCtx = () => ({
+  ayah: basairCache.ayah,
+  hasImage: basairHasImage,
+  kin: id => basairImages()[id]?.group || null,
+  pictures: basairCache.data?.pictures || {}
+});
 
 /* ===== الصوت: التلاوة من الجهاز إن نُزّلت وإلا من الشبكة، وشرح آية من الخادم ===== */
 function basairReciter() {
@@ -498,7 +503,18 @@ function basairStartMarkup(sid) {
     ${amal.length ? `<div class="bx-amal"><strong>عمل الأسبوع</strong>${amal.map(m => `<p>${esc(m.t)}</p>`).join('')}</div>` : ''}
     ${due.length || next ? `<button type="button" class="btn bx-go" data-bx="start">${due.length ? `ابدأ بالمراجعة (${basairDigits(due.length)})` : 'ابدأ'}</button>` : units.length && units.every(u => ['passed', 'listened'].includes(b.units?.[u.id]?.status)) ? '<p class="bx-done">أحسنت، أنجزت مقاطع أسبوعك. تأتيك المراجعة في موعدها.</p>' : ''}
     <p class="muted bx-note">${track === 'explorer' ? 'تسمع الآيات وشرحها، ثم تختار الصورة المناسبة، ثم تشرح بصوتك.' : 'تسمع الآيات وشرحها، ثم خمسة أسئلة، ثم تشرح بصوتك. تجتاز بأربعة صحيحة من أول مرة.'}</p>
-    ${basairStatusLine()}`;
+    ${basairStatusLine()}${basairCredits()}`;
+}
+/* مصادر الصور ورخصها (شرط رخص كومنز الحرة: ذكر الصاحب والرخصة والمصدر) */
+function basairCredits() {
+  const list = Object.entries(basairImages()).filter(([, v]) => v.file);
+  if (!list.length) return '';
+  return `<details class="bx-credits"><summary>مصادر الصور</summary><ul>${list
+    .map(
+      ([, v]) =>
+        `<li>${esc(v.title || v.file)}: ${esc(v.by)} · ${esc(v.license)}${v.source ? ` · <span dir="ltr">${esc(v.source)}</span>` : ''}</li>`
+    )
+    .join('')}</ul></details>`;
 }
 function basairListenMarkup(r) {
   const s = basairSurah(r.unit.surah),

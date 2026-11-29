@@ -83,7 +83,7 @@ test('م7: synchronous errors are caught and logged; the log keeps the last 50 a
   const body=between(APP,'const APP_BUILD','window.addEventListener(\'unhandledrejection\'');const ls=new Map();
   const env={localStorage:{getItem:k=>ls.has(k)?ls.get(k):null,setItem:(k,v)=>ls.set(k,String(v)),removeItem:k=>ls.delete(k)},page:'home',JSON,Date,String,Array};
   vm.runInNewContext(body+';this.logError=logError;this.readErrorLog=readErrorLog;',env);
-  for(let i=0;i<60;i++)env.logError('error',new Error('e'+i));const log=env.readErrorLog();assert.equal(log.length,50);assert.equal(log[0].message,'e10');assert.equal(log.at(-1).build,10034);
+  for(let i=0;i<60;i++)env.logError('error',new Error('e'+i));const log=env.readErrorLog();assert.equal(log.length,50);assert.equal(log[0].message,'e10');assert.equal(log.at(-1).build,10035);
   ls.set('rq-error-log','not json');assert.equal(env.readErrorLog().length,0,'a damaged log never breaks the app');});
 
 // م5: the age grows

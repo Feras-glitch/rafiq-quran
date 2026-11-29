@@ -209,8 +209,11 @@
       };
     }
     if (spec.t === 'PICK_IMAGE') {
-      const others = [...new Set(Object.values(b.pictures || {}))].filter(p => p !== spec.pic && ctx.hasImage?.(p)),
-        extra = Object.keys(ctx.pictures || {}).filter(p => p !== spec.pic && !others.includes(p) && ctx.hasImage?.(p)),
+      /* صورة من مجموعة الجواب (سماء الليل، الأرض الخضراء، …) لا تكون مشتتاً: تشبهه فتُربك الصغير */
+      const kin = ctx.kin || (() => null),
+        near = p => p !== spec.pic && ctx.hasImage?.(p) && !(kin(p) && kin(p) === kin(spec.pic)),
+        others = [...new Set(Object.values(b.pictures || {}))].filter(near),
+        extra = Object.keys(ctx.pictures || {}).filter(p => near(p) && !others.includes(p)),
         wrong = [...shuffle(others, rand), ...shuffle(extra, rand)].slice(0, OPTIONS - 1);
       if (wrong.length < OPTIONS - 1) return null;
       const options = shuffle([spec.pic, ...wrong], rand);
