@@ -1,6 +1,6 @@
 /* بصائر: صور المستكشف (معتمد 9). صور واقعية بلا وجوه؛ لا غيب ولا أنبياء ولا صحابة.
    البناء 35: اثنتا عشرة صورة من ويكيميديا كومنز برخص حرة، نُظر في كل صورة قبل إضافتها (لا ناس ولا وجوه ولا كتابة)، وقُصّت مربعة 640×640.
-   group: صور متشابهة لا يكون بعضها مشتتاً لبعض (سماء الليل، الأرض الخضراء، الصحراء، السماء).
+   group: صور متشابهة لا يكون بعضها مشتتاً لبعض. البناء 36 (المراجعة المستقلة 5): السماء كلها مجموعة واحدة (النجوم والسحب والطير)، والأرض والنبات مجموعة.
    تُضاف صورة جديدة هنا وفي FILES في sw.js، ثم scripts/pin_shell.py. ما لا صورة له يبقى للمستكشف استماعاً و«أشرح بصوتي» بلا درجة. */
 var RQ_BASAIR_IMAGES = {
   'birds-flying': {
@@ -10,7 +10,8 @@ var RQ_BASAIR_IMAGES = {
     license: 'CC BY-SA 4.0',
     by: 'Gannu03',
     group: 'sky',
-    kind: 'wikimedia'
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   },
   camels: {
     file: 'camels.webp',
@@ -19,8 +20,9 @@ var RQ_BASAIR_IMAGES = {
     title: 'Camels and desert sunset, Kavir National Park,Tehran کاروان شتر در غروب کویر، پارک ملی کویر،تهران - panoramio.jpg',
     license: 'CC BY 3.0',
     by: 'Mahdi Kalhor',
-    group: 'desert',
-    kind: 'wikimedia'
+    group: 'animals',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0'
   },
   'dry-stubble': {
     file: 'dry-stubble.webp',
@@ -29,7 +31,8 @@ var RQ_BASAIR_IMAGES = {
     license: 'CC0',
     by: 'Rick Waalders rickwaalders',
     group: 'dry',
-    kind: 'wikimedia'
+    kind: 'wikimedia',
+    licenseUrl: 'http://creativecommons.org/publicdomain/zero/1.0/deed.en'
   },
   'earth-paths': {
     file: 'earth-paths.webp',
@@ -37,8 +40,9 @@ var RQ_BASAIR_IMAGES = {
     title: 'Countryside footpath (1) - geograph.org.uk - 2367219.jpg',
     license: 'CC BY-SA 2.0',
     by: 'Mike Kirby',
-    group: 'green',
-    kind: 'wikimedia'
+    group: 'land',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0'
   },
   'flat-plain': {
     file: 'flat-plain.webp',
@@ -46,8 +50,9 @@ var RQ_BASAIR_IMAGES = {
     title: 'CHO - Salt flat and distant hills at Chott el Djerid, Tunisia, 2023.jpg',
     license: 'CC BY-SA 4.0',
     by: 'Josep M. Gracia',
-    group: 'desert',
-    kind: 'wikimedia'
+    group: 'land',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   },
   'high-sky': {
     file: 'high-sky.webp',
@@ -56,7 +61,8 @@ var RQ_BASAIR_IMAGES = {
     license: 'CC BY-SA 4.0',
     by: 'Jakec',
     group: 'sky',
-    kind: 'wikimedia'
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   },
   'lamps-stars': {
     file: 'lamps-stars.webp',
@@ -64,8 +70,9 @@ var RQ_BASAIR_IMAGES = {
     title: 'Starry night (175371483).jpg',
     license: 'CC BY 3.0',
     by: 'Chad Ajamian',
-    group: 'night',
-    kind: 'wikimedia'
+    group: 'sky',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0'
   },
   mountains: {
     file: 'mountains.webp',
@@ -74,7 +81,8 @@ var RQ_BASAIR_IMAGES = {
     license: 'Public domain',
     by: 'Gorgo',
     group: 'mountain',
-    kind: 'wikimedia'
+    kind: 'wikimedia',
+    licenseUrl: ''
   },
   pasture: {
     file: 'pasture.webp',
@@ -82,8 +90,9 @@ var RQ_BASAIR_IMAGES = {
     title: '1390 - panoramio (12).jpg',
     license: 'CC BY-SA 3.0',
     by: 'jtaheri41',
-    group: 'green',
-    kind: 'wikimedia'
+    group: 'land',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
   },
   'rain-clouds': {
     file: 'rain-clouds.webp',
@@ -91,8 +100,9 @@ var RQ_BASAIR_IMAGES = {
     title: 'Cb praecipitatio 1.jpg',
     license: 'CC BY-SA 3.0',
     by: 'Rollcloud',
-    group: 'storm',
-    kind: 'wikimedia'
+    group: 'sky',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
   },
   'spring-water': {
     file: 'spring-water.webp',
@@ -101,7 +111,8 @@ var RQ_BASAIR_IMAGES = {
     license: 'CC BY 2.0',
     by: 'Uroš Novina from Semič, Slovenia',
     group: 'water',
-    kind: 'wikimedia'
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by/2.0'
   },
   'sprout-earth': {
     file: 'sprout-earth.webp',
@@ -109,7 +120,8 @@ var RQ_BASAIR_IMAGES = {
     title: 'Young seedling of tomato emerging from soil - India.jpg',
     license: 'CC BY 4.0',
     by: 'Ksheera Piraati',
-    group: 'soil',
-    kind: 'wikimedia'
+    group: 'land',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
   }
 };

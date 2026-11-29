@@ -10,12 +10,9 @@ const mushaf = require('../dist/data/mushaf.json');
 const ayah = B.ayahIndex(mushaf.words);
 const S = 86;
 const verses = Array.from({ length: 17 }, (_, i) => ({ n: i + 1, t: `معنى تجريبي للآية رقم ${i + 1} {كلمة${i + 1}} وشرحها.`, occ: false }));
-const glosses = Array.from({ length: 17 }, (_, i) => ({
-  a: i + 1,
-  w: [1],
-  m: `معنى الكلمة ${'أبجدهوزحطيكلمنسعف'[i]}`,
-  text: `لفظ${i + 1}`
-}));
+const MEANS = ['شمس', 'قمر', 'نهر', 'جبل', 'بحر', 'شجر', 'حجر', 'نور', 'ريح', 'مطر', 'ثلج', 'برق', 'رمل', 'ورد', 'نخل', 'عين', 'غيم'],
+  WORDS = ['سهم', 'درع', 'قوس', 'سيف', 'رمح', 'خيل', 'بيت', 'باب', 'سقف', 'جدار', 'طريق', 'سوق', 'بئر', 'دلو', 'حبل', 'قلم', 'لوح'];
+const glosses = Array.from({ length: 17 }, (_, i) => ({ a: i + 1, w: [1], m: MEANS[i], text: WORDS[i] }));
 const surah = {
   s: S,
   name: 'الطارق',
@@ -87,13 +84,13 @@ test('كل بند ثلاثة خيارات من السورة نفسها، وال�
 });
 
 test('مشتت المعنى لا يكون معنى الكلمة نفسها ولا ما يحتويه', () => {
-  const g2 = [...glosses, { a: 2, w: [3], m: 'معنى الكلمة أ', text: 'لفظ1' }, { a: 3, w: [2], m: 'معنى الكلمة أ وزيادة', text: 'آخر' }];
+  const g2 = [...glosses, { a: 2, w: [3], m: 'شمس', text: 'سهم' }, { a: 3, w: [2], m: 'شمس مشرقة وزيادة', text: 'آخر' }];
   const s2 = { ...surah, basair: { ...surah.basair, glosses: g2 } };
   for (let k = 0; k < 40; k++) {
     const it = B.build({ id: 'g:WORD_MEANING:v86-1-1', t: 'WORD_MEANING', a: 1, g: glosses[0] }, s2, 'd' + k, ctx);
     const wrong = it.options.filter((_, i) => i !== it.answer);
-    assert.ok(!wrong.includes('معنى الكلمة أ وزيادة'));
-    assert.equal(it.options.filter(o => o === 'معنى الكلمة أ').length, 1);
+    assert.ok(!wrong.includes('شمس مشرقة وزيادة'));
+    assert.equal(it.options.filter(o => o === 'شمس').length, 1);
   }
 });
 
@@ -281,4 +278,78 @@ test('بيان الصور: لكل صورة ملفها ومصدرها ورخصت�
     assert.ok(v.by && v.group);
     assert.ok(sw.includes(`'./basair-img/${v.file}'`), 'في ذاكرة العمل دون اتصال: ' + v.file);
   }
+});
+
+/* ===== 0.24: نتائج المراجعة المستقلة ===== */
+test('مشتتات الكلمة: لا معنى من مجموعتها، ولا معنى يتداخل معها أو يحتوي الكلمة نفسها', () => {
+  const gl = [
+    { a: 1, w: [2], m: 'بالنجم الذي يطرق ليلاً', text: 'وٱلطارق', k: 'k0' },
+    { a: 2, w: [4], m: 'النجم العظيم', text: 'ٱلطارق', k: 'k0' },
+    { a: 3, w: [2], m: 'يثقب السماء بضيائه', text: 'ٱلثاقب', k: 'k0' },
+    { a: 4, w: [3], m: 'أسرة عالية', text: 'مرفوعة' },
+    { a: 5, w: [1], m: 'مرتفعة المكان', text: 'عالية' },
+    ...glosses.slice(5)
+  ];
+  const s2 = { ...surah, basair: { ...surah.basair, glosses: gl } };
+  for (let k = 0; k < 40; k++) {
+    const it = B.build({ id: 'g:WORD_MEANING:v86-1-2', t: 'WORD_MEANING', a: 1, g: gl[0] }, s2, 'd' + k, ctx);
+    assert.ok(!it.options.includes('النجم العظيم') && !it.options.includes('يثقب السماء بضيائه'), it.options.join(' | '));
+    const it2 = B.build({ id: 'g:WORD_MEANING:v86-5-1', t: 'WORD_MEANING', a: 5, g: gl[4] }, s2, 'd' + k, ctx);
+    assert.ok(!it2.options.includes('أسرة عالية'), 'معنى يحتوي الكلمة «عالية» نفسها: ' + it2.options.join(' | '));
+  }
+});
+
+test('البنود المعكوسة: المعنى ← الكلمة، والآية ← المعنى، صحيحة الجواب', () => {
+  const specs = B.pool(surah, unit, 'contemplator', ctx);
+  assert.ok(specs.some(x => x.t === 'MEANING_WORD') && specs.some(x => x.t === 'VERSE_MEANING'));
+  for (const sp of specs.filter(x => x.t === 'MEANING_WORD' || x.t === 'VERSE_MEANING')) {
+    const it = B.build(sp, surah, 'd', ctx);
+    assert.equal(it.options.length, 3);
+    assert.equal(new Set(it.options).size, 3);
+    if (it.t === 'MEANING_WORD') assert.equal(it.options[it.answer], glosses[it.a - 1].text);
+    else assert.equal(it.options[it.answer], B.meaningOf(surah, it.a));
+  }
+});
+
+test('المقطع الفاشل يُعاد ببنود لم تُسأل، ولا يتكرر «رتّب الآيات»', () => {
+  const u = { id: B.unitId(S, 1, 3), surah: S, from: 1, to: 3 },
+    first = B.session(surah, u, 'contemplator', '2026-12-05|0', ctx),
+    again = B.session(
+      surah,
+      u,
+      'contemplator',
+      '2026-12-06|1',
+      ctx,
+      first.map(i => i.id)
+    );
+  assert.equal(again.length, 5);
+  assert.equal(again.filter(i => first.some(f => f.id === i.id)).length, 0, 'لا بند مكرر');
+});
+
+test('الآية المستثناة (quiet) لا تدخل الأسئلة المولّدة ولا مشتتاتها', () => {
+  const s2 = { ...surah, basair: { ...surah.basair, quiet: [2] } };
+  for (let k = 0; k < 20; k++)
+    for (const it of B.session(s2, unit, 'contemplator', 'q' + k, ctx)) {
+      if (it.t !== 'VERSE_ORDER') assert.notEqual(it.a, 2);
+      if (it.t === 'WHICH_VERSE' || it.t === 'VERSE_MEANING') assert.ok(!it.ayat.includes(2));
+      if (it.t === 'WORD_MEANING') assert.ok(!it.options.includes(glosses[1].m));
+    }
+});
+
+test('البوابة تستبعد ما لا يُفتح قبل الاقتطاع', () => {
+  const units = {};
+  for (let k = 1; k <= 4; k++) units['86:' + k + '-' + k] = { surah: k < 4 ? 87 : 67, status: 'passed', due: '2026-12-0' + k };
+  const g = B.due(units, '2026-12-09', r => r.surah === 67);
+  assert.deepEqual(
+    g.map(x => x.id),
+    ['86:4-4']
+  );
+  assert.equal(B.due(units, '2026-12-09', () => true, Infinity).length, 4);
+});
+
+test('معرّف السجل يحمل الطفل، فلا يتطابق سطرا الكبيرين', () => {
+  const a = B.logRow('passed', unit, 'contemplator', '2026-12-05', 4, 5, '1', 'c1'),
+    b = B.logRow('passed', unit, 'contemplator', '2026-12-05', 4, 5, '1', 'c2');
+  assert.notEqual(a.id, b.id);
+  assert.match(a.id, /^bx-c1-86-/);
 });

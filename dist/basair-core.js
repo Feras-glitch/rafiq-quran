@@ -28,6 +28,43 @@
       .trim();
   }
   const plain = t => String(t ?? '').replace(/[{}]/g, '');
+  /* 0.24 (المراجعة المستقلة 4): كلمات المعنى بلا السوابق (و ف ب ل ك ال) ولا الكلمات الوظيفية. معنيان يتداخلان في كلمة،
+     أو معنى يحتوي الكلمة المسؤول عنها نفسها، لا يكون أحدهما مشتتاً للآخر */
+  const STOP = new Set([
+    'الذي',
+    'التي',
+    'الذين',
+    'علي',
+    'عن',
+    'في',
+    'من',
+    'ما',
+    'لا',
+    'هو',
+    'هي',
+    'ذات',
+    'ذي',
+    'قد',
+    'كان',
+    'الي',
+    'بعد',
+    'قبل',
+    'غير',
+    'كل',
+    'او',
+    'ان',
+    'لم',
+    'لن'
+  ]);
+  function stems(t) {
+    return normalize(t)
+      .split(' ')
+      .map(w => (w.length > 3 && /^[وفبلك]/.test(w) ? w.slice(1) : w))
+      .map(w => (w.length > 4 && w.startsWith('ال') ? w.slice(2) : w))
+      .filter(w => w.length >= 3 && !STOP.has(w));
+  }
+  const overlap = (xs, ys) => xs.some(x => ys.some(y => x.includes(y) || y.includes(x)));
+  const quiet = (s, a) => (s.basair?.quiet || []).includes(a);
 
   /* مولّد حتمي: xmur3 للبذرة ثم mulberry32 */
   function rng(seed) {
@@ -116,10 +153,17 @@
       inRange = a => a >= unit.from && a <= unit.to,
       out = [];
     if (track === 'contemplator') {
+      /* 0.24 (المراجعة 3): لكل قالب وجهان، فيتسع البنك ويُعاد المقطع الفاشل بأسئلة أخرى: الكلمة ← معناها ومعناها ← الكلمة، والمعنى ← آيته والآية ← معناها */
       for (const g of b.glosses || [])
-        if (inRange(g.a)) out.push({ id: `g:WORD_MEANING:v${s.s}-${g.a}-${g.w.join('.')}`, t: 'WORD_MEANING', a: g.a, g });
+        if (inRange(g.a) && !quiet(s, g.a)) {
+          out.push({ id: `g:WORD_MEANING:v${s.s}-${g.a}-${g.w.join('.')}`, t: 'WORD_MEANING', a: g.a, g });
+          out.push({ id: `g:MEANING_WORD:v${s.s}-${g.a}-${g.w.join('.')}`, t: 'MEANING_WORD', a: g.a, g });
+        }
       for (let a = unit.from; a <= unit.to; a++)
-        if (meaningOf(s, a) && ctx.ayah?.has(s.s + ':' + a)) out.push({ id: `g:WHICH_VERSE:v${s.s}-${a}`, t: 'WHICH_VERSE', a });
+        if (meaningOf(s, a) && ctx.ayah?.has(s.s + ':' + a) && !quiet(s, a)) {
+          out.push({ id: `g:WHICH_VERSE:v${s.s}-${a}`, t: 'WHICH_VERSE', a });
+          out.push({ id: `g:VERSE_MEANING:v${s.s}-${a}`, t: 'VERSE_MEANING', a });
+        }
       if (unit.to - unit.from + 1 >= 3)
         out.push({ id: `g:VERSE_ORDER:v${s.s}-${unit.from}-${unit.to}`, t: 'VERSE_ORDER', a: unit.from, from: unit.from, to: unit.to });
     } else if (track === 'explorer') {
@@ -135,22 +179,30 @@
   function build(spec, s, seed, ctx = {}) {
     const rand = rng(spec.id + '|' + seed),
       b = s.basair || {};
-    if (spec.t === 'WORD_MEANING') {
-      const own = normalize(spec.g.text),
-        right = normalize(spec.g.m),
-        seen = new Set([right]),
+    /* مشتتات الكلمة ومعناها: من معاني السورة نفسها، الأقرب من موضع الكلمة أولاً، بلا معنى من مجموعتها (k) ولا معنى يتداخل معها */
+    const glossOptions = () => {
+      const near = g => Math.min(Math.ceil(Math.abs(g.a - spec.a) / 3), 4),
+        mine = [...stems(spec.g.m), ...stems(spec.g.text)],
+        seenM = new Set([normalize(spec.g.m)]),
+        seenW = new Set([normalize(spec.g.text)]),
         wrong = [];
-      /* الأقرب من موضع الكلمة أولاً (أقرب إلى سياقها)، ثم بالبذرة */
-      const near = g => Math.min(Math.ceil(Math.abs(g.a - spec.a) / 3), 4);
       for (const g of shuffle(b.glosses || [], rand).sort((x, y) => near(x) - near(y))) {
-        const m = normalize(g.m);
-        if (normalize(g.text) === own || seen.has(m) || m.includes(right) || right.includes(m)) continue;
-        seen.add(m);
-        wrong.push(g.m);
+        const m = normalize(g.m),
+          w = normalize(g.text);
+        if (g === spec.g || seenM.has(m) || seenW.has(w) || quiet(s, g.a)) continue;
+        if (spec.g.k && g.k === spec.g.k) continue;
+        if (overlap(mine, [...stems(g.m), ...stems(g.text)])) continue;
+        seenM.add(m);
+        seenW.add(w);
+        wrong.push(g);
         if (wrong.length === OPTIONS - 1) break;
       }
-      if (wrong.length < OPTIONS - 1) return null;
-      const options = shuffle([spec.g.m, ...wrong], rand);
+      return wrong.length < OPTIONS - 1 ? null : shuffle([spec.g, ...wrong], rand);
+    };
+    if (spec.t === 'WORD_MEANING') {
+      const gs = glossOptions();
+      if (!gs) return null;
+      const options = gs.map(g => g.m);
       return {
         id: spec.id,
         t: spec.t,
@@ -160,7 +212,42 @@
         word: spec.g.text,
         ask: 'ما معنى هذه الكلمة؟',
         options,
-        answer: options.indexOf(spec.g.m)
+        answer: gs.indexOf(spec.g)
+      };
+    }
+    if (spec.t === 'MEANING_WORD') {
+      const gs = glossOptions();
+      if (!gs) return null;
+      return {
+        id: spec.id,
+        t: spec.t,
+        surah: s.s,
+        a: spec.a,
+        w: spec.g.w,
+        meaning: spec.g.m,
+        ask: 'أي كلمة معناها:',
+        options: gs.map(g => g.text),
+        answer: gs.indexOf(spec.g)
+      };
+    }
+    if (spec.t === 'VERSE_MEANING') {
+      const own = normalize(meaningOf(s, spec.a)),
+        cand = [];
+      for (const v of s.verses)
+        if (v.n && v.n !== spec.a && !quiet(s, v.n) && normalize(plain(v.t)) !== own)
+          cand.push({ n: v.n, m: plain(v.t), near: Math.abs(v.n - spec.a) });
+      const near = shuffle(cand, rand).sort((x, y) => Math.min(x.near, 4) - Math.min(y.near, 4));
+      if (near.length < OPTIONS - 1 || !ctx.ayah?.has(s.s + ':' + spec.a)) return null;
+      const opts = shuffle([{ n: spec.a, m: meaningOf(s, spec.a) }, ...near.slice(0, OPTIONS - 1)], rand);
+      return {
+        id: spec.id,
+        t: spec.t,
+        surah: s.s,
+        a: spec.a,
+        ask: 'ما معنى هذه الآية؟',
+        options: opts.map(o => o.m),
+        ayat: opts.map(o => o.n),
+        answer: opts.findIndex(o => o.n === spec.a)
       };
     }
     if (spec.t === 'WHICH_VERSE') {
@@ -169,7 +256,7 @@
         meaning = normalize(meaningOf(s, spec.a)),
         cand = [];
       for (const v of s.verses)
-        if (v.n && v.n !== spec.a && ctx.ayah.has(s.s + ':' + v.n)) {
+        if (v.n && v.n !== spec.a && !quiet(s, v.n) && ctx.ayah.has(s.s + ':' + v.n)) {
           const t = ctx.ayah.get(s.s + ':' + v.n);
           if (normalize(t) === right || normalize(plain(v.t)) === meaning) continue;
           cand.push({ n: v.n, t, near: Math.abs(v.n - spec.a) });
@@ -234,10 +321,13 @@
   function session(s, unit, track, seed, ctx = {}, avoid = []) {
     const specs = pool(s, unit, track, ctx),
       rand = rng(unit.id + '|' + seed),
-      fresh = shuffle(specs, rand).sort((x, y) => avoid.includes(x.id) - avoid.includes(y.id)),
+      /* avoid: ما سُئل من قبل، الأقدم أولاً: ما لم يُسأل قط أولاً، ثم الأقدم سؤالاً (المراجعة 3) */
+      rank = id => avoid.lastIndexOf(id),
+      fresh = shuffle(specs, rand).sort((x, y) => rank(x.id) - rank(y.id)),
       picked = [],
       types = new Set();
-    for (const sp of fresh)
+    /* قالب من كل نوع، مما لم يُسأل قط؛ ثم الإكمال بالترتيب (ما لم يُسأل، ثم الأقدم) */
+    for (const sp of fresh.filter(x => rank(x.id) < 0))
       if (!types.has(sp.t)) {
         const it = build(sp, s, seed, ctx);
         if (it) {
@@ -287,12 +377,15 @@
     return { ...rec, step: next, due: at < soon ? soon : at, streak, reviewed: d, gold };
   }
   /* بوابة المراجعة (معتمد ب 9): المستحق من المقاطع المجتازة، الأقدم أولاً، ثلاثة على الأكثر */
-  function due(units, d) {
+  /* بوابة المراجعة (معتمد ب 9): المستحق من المقاطع المجتازة، الأقدم أولاً، ثلاثة على الأكثر.
+     ok يستبعد ما لا يُفتح (سورة سقط اعتمادها، أو مقطع لا يُبنى له بند) قبل الاقتطاع، فلا تنسدّ البوابة (المراجعة 9) */
+  function due(units, d, ok = () => true, limit = GATE) {
     return Object.entries(units || {})
       .filter(([, r]) => r.status === 'passed' && r.due && r.due <= d)
       .sort((x, y) => (x[1].due < y[1].due ? -1 : x[1].due > y[1].due ? 1 : x[0] < y[0] ? -1 : 1))
-      .slice(0, GATE)
-      .map(([id, r]) => ({ id, ...r }));
+      .map(([id, r]) => ({ id, ...r }))
+      .filter(ok)
+      .slice(0, limit);
   }
   function reviewItem(s, unit, track, d, ctx) {
     const specs = pool(s, unit, track, ctx);
@@ -316,8 +409,22 @@
   }
 
   const unitId = (surah, from, to) => `${surah}:${from}-${to}`;
-  function logRow(kind, unit, track, d, correct = 0, total = 0, nonce = '') {
-    const id = ('bx-' + unit.surah + '-' + unit.from + '-' + unit.to + '-' + d.replace(/-/g, '') + '-' + kind + '-' + nonce)
+  function logRow(kind, unit, track, d, correct = 0, total = 0, nonce = '', child = '') {
+    const id = (
+      'bx-' +
+      (child ? child + '-' : '') +
+      unit.surah +
+      '-' +
+      unit.from +
+      '-' +
+      unit.to +
+      '-' +
+      d.replace(/-/g, '') +
+      '-' +
+      kind +
+      '-' +
+      nonce
+    )
       .replace(/[^A-Za-z0-9_-]/g, '')
       .slice(0, 100);
     return { id, day: day(d), surah: unit.surah, from: unit.from, to: unit.to, track, kind, correct, total };

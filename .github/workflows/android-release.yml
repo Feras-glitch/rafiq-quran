@@ -26,10 +26,11 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: actions/setup-node@v4
         with: { node-version: '22' }
-      - name: Tests first (UTC and Cairo)
+      - name: Tests first (UTC, Cairo and Shanghai)
         run: |
           node --test tests/*.test.cjs
           TZ=Africa/Cairo node --test tests/*.test.cjs
+          TZ=Asia/Shanghai node --test tests/*.test.cjs
       - name: SDK packages
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
