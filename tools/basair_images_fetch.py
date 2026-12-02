@@ -1,17 +1,20 @@
 """بصائر: مرشّحات صور المستكشف من ويكيميديا كومنز (رخص حرة)، لكل معرّف ستة على الأكثر، مع لوحة معاينة.
 يعمل في GitHub Actions وحده (بيئة التطوير لا تصل إلى كومنز). الاختيار النهائي يكون بالنظر في كل صورة."""
-# الجولة السادسة: الشمس في الضحى والقمر (سورة الشمس، الآيتان 1 و2).
+# الجولة السابعة: الخيل والتين والزيتون والعنب والنخل والقمح. كانت السادسة: الشمس في الضحى والقمر (سورة الشمس، الآيتان 1 و2).
 import json, re, io, os, html, time, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 
 UA = 'RafiqQuranBasair/1.0 (https://github.com/Feras-glitch/rafiq-quran; family learning app)'
 Q = {
-    'sun-forenoon': ['Sun in blue sky', 'Sunny sky with sun', 'sun shining blue sky clouds', 'Sun and sky', 'sun high noon sky', 'bright sun over green field', 'Sun over grassland', 'sunny day sky sun'],
-    'moon': ['Full moon', 'Full moon over sea', 'Full moon rising', 'Moonrise over hills', 'Moon over the lake', 'full moon dusk', 'Moon above horizon', 'big moon sky'],
+    'horses-running': ['horses galloping in field', 'wild horses running', 'Arabian horses running free', 'herd of horses galloping', 'horses running dust'],
+    'figs-olives': ['figs and olives', 'fresh figs and olives', 'fig and olive still life', 'figs olives table'],
+    'grapes': ['grapes on the vine', 'bunch of grapes vineyard', 'green grapes vine', 'red grapes on vine'],
+    'date-palms': ['date palms with dates', 'date palm tree fruit', 'date palm oasis', 'palm trees dates bunches'],
+    'wheat': ['wheat field ripe', 'wheat ears close up', 'golden wheat field', 'grain field wheat'],
 }
 LIC_OK = re.compile(r'^(CC0|Public domain|PD|CC BY(-SA)?( [0-9.]+)?)\b', re.I)
 BAD = re.compile(r'\b(people|person|persons|man|woman|men|women|child|children|kid|boy|girl|tourist|tourists|portrait|selfie|face|crowd|family|wedding|statue|logo|map|diagram|drawing|painting|illustration|rider|riders|hiker|hikers|camper|cyclist|farmer|nude|text|sign|horse|horses|cow|cows|cattle|sheep|goat|goats|dog|building|buildings|city|skyscraper|tower|road|highway|car|truck|telescope|observatory|antenna)\b', re.I)
-OUT = 'basair-candidates6'
+OUT = 'basair-candidates7'
 
 
 def get(url):
@@ -57,8 +60,8 @@ for pid, qs in Q.items():
             cands.append({'title': p['title'], 'page': ii.get('descriptionurl'), 'thumb': ii.get('thumburl'), 'license': lic,
                           'licenseUrl': strip(md.get('LicenseUrl', {}).get('value', '')), 'artist': strip(md.get('Artist', {}).get('value', ''))[:200],
                           'credit': strip(md.get('Credit', {}).get('value', ''))[:200], 'desc': desc, 'query': q})
-            if len(cands) >= 12 or sum(1 for c in cands if c['query'] == q) >= 2: break
-        if len(cands) >= 12: break
+            if len(cands) >= 6 or sum(1 for c in cands if c['query'] == q) >= 2: break
+        if len(cands) >= 6: break
     os.makedirs(f'{OUT}/{pid}', exist_ok=True)
     tiles = []
     for i, c in enumerate(cands, 1):
