@@ -3,6 +3,7 @@
    group: صور متشابهة لا يكون بعضها مشتتاً لبعض. البناء 36 (المراجعة المستقلة 5): السماء كلها مجموعة واحدة (النجوم والسحب والطير)، والأرض والنبات مجموعة.
    تُضاف صورة جديدة هنا وفي FILES في sw.js، ثم scripts/pin_shell.py. البناء 38: صورة الفجر (الفجر 1) في مجموعة الجبال لأن فيها ظلال جبال، فلا تكون مشتتاً لسؤال الجبال ولا هو لها.
    البناء 40: الشمس في الضحى والقمر (الشمس 1 و2). للصورة أكثر من مجموعة: الفجر يشبه الجبال ويشبه الشمس، والشمس تشبه السماء والفجر.
+   البناء 43: الخيل (العاديات 1)، والتين (التين 1)، والقمح والعنب والنخل (عبس 27–29).
    ما لا صورة له يبقى للمستكشف استماعاً و«أشرح بصوتي» بلا درجة. */
 var RQ_BASAIR_IMAGES = {
   'birds-flying': {
@@ -145,6 +146,57 @@ var RQ_BASAIR_IMAGES = {
     group: 'land',
     kind: 'wikimedia',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+  },
+  'horses-running': {
+    file: 'horses-running.webp',
+    source:
+      'https://commons.wikimedia.org/wiki/File:182A0351_chevaux_de_Camargue,_en_libert%C3%A9_dans_les_flots_pr%C3%A8s_des_Saintes_Maries_de_la_Mer.jpg',
+    title: '182A0351 chevaux de Camargue, en liberté dans les flots près des Saintes Maries de la Mer.jpg',
+    license: 'CC BY-SA 4.0',
+    by: 'Rambouil jean',
+    group: 'horses',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
+  },
+  figs: {
+    file: 'figs.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:Ripe_fig_fruit_on_tree_(Ficus_Carica)_in_Southern_France.JPG',
+    title: 'Ripe fig fruit on tree (Ficus Carica) in Southern France.JPG',
+    license: 'CC BY-SA 3.0',
+    by: 'Stefan Thiesen',
+    group: 'plants',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
+  },
+  grapes: {
+    file: 'grapes.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:A_bunch_of_grapes_on_a_vine.jpg',
+    title: 'A bunch of grapes on a vine.jpg',
+    license: 'CC0',
+    by: 'Ian Schneider on Unsplash',
+    group: 'plants',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
+  },
+  'date-palms': {
+    file: 'date-palms.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:Lush_Oasis_of_Date_Palm_Trees.jpg',
+    title: 'Lush Oasis of Date Palm Trees.jpg',
+    license: 'CC0',
+    by: 'Leyipe213',
+    group: 'plants',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/'
+  },
+  wheat: {
+    file: 'wheat.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:Wheat_close-up.JPG',
+    title: 'Wheat close-up.JPG',
+    license: 'CC BY-SA 3.0',
+    by: 'Bluemoose',
+    group: ['land', 'plants'],
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/3.0'
   },
   'sun-forenoon': {
     file: 'sun-forenoon.webp',
