@@ -262,6 +262,20 @@ test('صورة من مجموعة الجواب لا تكون مشتتاً', () =>
   }
 });
 
+test('صورة لها أكثر من مجموعة: لا تكون مشتتاً لأي صورة تشاركها مجموعة', () => {
+  const pics = { dawn: {}, 'sun-forenoon': {}, mountains: {}, 'high-sky': {}, camels: {}, 'sprout-earth': {}, 'spring-water': {} },
+    groups = { dawn: ['mountain', 'sun'], 'sun-forenoon': ['sky', 'sun'], mountains: 'mountain', 'high-sky': 'sky' },
+    c = { ...ctx, hasImage: () => true, pictures: pics, kin: id => groups[id] || null },
+    opts = pic => B.build({ id: 'g:PICK_IMAGE:v86-1', t: 'PICK_IMAGE', a: 1, pic }, surah, 'm' + pic, c).options;
+  for (let k = 0; k < 20; k++) {
+    const sun = B.build({ id: 'g:PICK_IMAGE:v86-1', t: 'PICK_IMAGE', a: 1, pic: 'sun-forenoon' }, surah, 's' + k, c).options;
+    assert.ok(!sun.includes('dawn') && !sun.includes('high-sky'), sun.join());
+    const mtn = B.build({ id: 'g:PICK_IMAGE:v86-1', t: 'PICK_IMAGE', a: 1, pic: 'mountains' }, surah, 'n' + k, c).options;
+    assert.ok(!mtn.includes('dawn'), mtn.join());
+  }
+  assert.ok(opts('camels').length === 3);
+});
+
 test('بيان الصور: لكل صورة ملفها ومصدرها ورخصتها ومجموعتها، والملف موجود', () => {
   const fs = require('node:fs'),
     vm = require('node:vm'),

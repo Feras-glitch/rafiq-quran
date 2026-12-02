@@ -297,8 +297,9 @@
     }
     if (spec.t === 'PICK_IMAGE') {
       /* صورة من مجموعة الجواب (سماء الليل، الأرض الخضراء، …) لا تكون مشتتاً: تشبهه فتُربك الصغير */
-      const kin = ctx.kin || (() => null),
-        near = p => p !== spec.pic && ctx.hasImage?.(p) && !(kin(p) && kin(p) === kin(spec.pic)),
+      /* البناء 40: للصورة مجموعة أو أكثر (الفجر يشبه الجبال ويشبه الشمس)؛ تُستبعد إن اشتركت مع الجواب في واحدة */
+      const kin = p => [].concat((ctx.kin && ctx.kin(p)) || []),
+        near = p => p !== spec.pic && ctx.hasImage?.(p) && !kin(p).some(g => kin(spec.pic).includes(g)),
         others = [...new Set(Object.values(b.pictures || {}))].filter(near),
         extra = Object.keys(ctx.pictures || {}).filter(p => near(p) && !others.includes(p)),
         wrong = [...shuffle(others, rand), ...shuffle(extra, rand)].slice(0, OPTIONS - 1);

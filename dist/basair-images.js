@@ -2,6 +2,7 @@
    البناء 35: اثنتا عشرة صورة من ويكيميديا كومنز برخص حرة، نُظر في كل صورة قبل إضافتها (لا ناس ولا وجوه ولا كتابة)، وقُصّت مربعة 640×640.
    group: صور متشابهة لا يكون بعضها مشتتاً لبعض. البناء 36 (المراجعة المستقلة 5): السماء كلها مجموعة واحدة (النجوم والسحب والطير)، والأرض والنبات مجموعة.
    تُضاف صورة جديدة هنا وفي FILES في sw.js، ثم scripts/pin_shell.py. البناء 38: صورة الفجر (الفجر 1) في مجموعة الجبال لأن فيها ظلال جبال، فلا تكون مشتتاً لسؤال الجبال ولا هو لها.
+   البناء 40: الشمس في الضحى والقمر (الشمس 1 و2). للصورة أكثر من مجموعة: الفجر يشبه الجبال ويشبه الشمس، والشمس تشبه السماء والفجر.
    ما لا صورة له يبقى للمستكشف استماعاً و«أشرح بصوتي» بلا درجة. */
 var RQ_BASAIR_IMAGES = {
   'birds-flying': {
@@ -31,7 +32,7 @@ var RQ_BASAIR_IMAGES = {
     title: 'Dawn-1280701, Dingle Peninsula, Co. Kerry, Ireland.jpg',
     license: 'CC BY-SA 4.0',
     by: 'Maoileann',
-    group: 'mountain',
+    group: ['mountain', 'sun'],
     kind: 'wikimedia',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   },
@@ -85,6 +86,16 @@ var RQ_BASAIR_IMAGES = {
     kind: 'wikimedia',
     licenseUrl: 'https://creativecommons.org/licenses/by/3.0'
   },
+  moon: {
+    file: 'moon.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:Moonrise_over_Brotherstone_Hill_-_geograph.org.uk_-_6718893.jpg',
+    title: 'Moonrise over Brotherstone Hill - geograph.org.uk - 6718893.jpg',
+    license: 'CC BY-SA 2.0',
+    by: 'Walter Baxter',
+    group: 'sky',
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0'
+  },
   mountains: {
     file: 'mountains.webp',
     source: 'https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg',
@@ -134,5 +145,15 @@ var RQ_BASAIR_IMAGES = {
     group: 'land',
     kind: 'wikimedia',
     licenseUrl: 'https://creativecommons.org/licenses/by/4.0'
+  },
+  'sun-forenoon': {
+    file: 'sun-forenoon.webp',
+    source: 'https://commons.wikimedia.org/wiki/File:Sun_at_noon.jpg',
+    title: 'Sun at noon.jpg',
+    license: 'CC BY-SA 4.0',
+    by: 'Path slopu',
+    group: ['sky', 'sun'],
+    kind: 'wikimedia',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0'
   }
 };
