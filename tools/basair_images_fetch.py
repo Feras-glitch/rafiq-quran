@@ -1,17 +1,17 @@
 """بصائر: مرشّحات صور المستكشف من ويكيميديا كومنز (رخص حرة)، لكل معرّف ستة على الأكثر، مع لوحة معاينة.
 يعمل في GitHub Actions وحده (بيئة التطوير لا تصل إلى كومنز). الاختيار النهائي يكون بالنظر في كل صورة."""
-# الجولة الخامسة: الشمس في الضحى والقمر (سورة الشمس، الآيتان 1 و2).
+# الجولة السادسة: الشمس في الضحى والقمر (سورة الشمس، الآيتان 1 و2).
 import json, re, io, os, html, time, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 
 UA = 'RafiqQuranBasair/1.0 (https://github.com/Feras-glitch/rafiq-quran; family learning app)'
 Q = {
-    'sun-forenoon': ['sun high in clear blue sky', 'bright sun blue sky', 'sun in the sky midday', 'sun disk sky landscape', 'sunshine clear sky field', 'sun above desert sky'],
-    'moon': ['moon in evening sky after sunset', 'full moon sky dusk', 'moon rising twilight sky', 'crescent moon evening sky', 'moon over landscape night', 'moon in night sky'],
+    'sun-forenoon': ['Sun in blue sky', 'Sunny sky with sun', 'sun shining blue sky clouds', 'Sun and sky', 'sun high noon sky', 'bright sun over green field', 'Sun over grassland', 'sunny day sky sun'],
+    'moon': ['Full moon', 'Full moon over sea', 'Full moon rising', 'Moonrise over hills', 'Moon over the lake', 'full moon dusk', 'Moon above horizon', 'big moon sky'],
 }
 LIC_OK = re.compile(r'^(CC0|Public domain|PD|CC BY(-SA)?( [0-9.]+)?)\b', re.I)
 BAD = re.compile(r'\b(people|person|persons|man|woman|men|women|child|children|kid|boy|girl|tourist|tourists|portrait|selfie|face|crowd|family|wedding|statue|logo|map|diagram|drawing|painting|illustration|rider|riders|hiker|hikers|camper|cyclist|farmer|nude|text|sign|horse|horses|cow|cows|cattle|sheep|goat|goats|dog|building|buildings|city|skyscraper|tower|road|highway|car|truck|telescope|observatory|antenna)\b', re.I)
-OUT = 'basair-candidates5'
+OUT = 'basair-candidates6'
 
 
 def get(url):
@@ -57,8 +57,8 @@ for pid, qs in Q.items():
             cands.append({'title': p['title'], 'page': ii.get('descriptionurl'), 'thumb': ii.get('thumburl'), 'license': lic,
                           'licenseUrl': strip(md.get('LicenseUrl', {}).get('value', '')), 'artist': strip(md.get('Artist', {}).get('value', ''))[:200],
                           'credit': strip(md.get('Credit', {}).get('value', ''))[:200], 'desc': desc, 'query': q})
-            if len(cands) >= 6: break
-        if len(cands) >= 6: break
+            if len(cands) >= 12 or sum(1 for c in cands if c['query'] == q) >= 2: break
+        if len(cands) >= 12: break
     os.makedirs(f'{OUT}/{pid}', exist_ok=True)
     tiles = []
     for i, c in enumerate(cands, 1):
@@ -70,9 +70,11 @@ for pid, qs in Q.items():
         c['file'] = f'{i}.jpg'
         t = square(im, 300); d = ImageDraw.Draw(t); d.rectangle((0, 0, 34, 30), fill=(0, 0, 0)); d.text((10, 8), str(i), fill=(255, 255, 0))
         tiles.append(t)
-    sheet = Image.new('RGB', (900, 600), (40, 40, 40))
-    for k, t in enumerate(tiles[:6]): sheet.paste(t, ((k % 3) * 300, (k // 3) * 300))
-    sheet.save(f'{OUT}/{pid}-sheet.jpg', quality=80)
+    for part, chunk in ((1, tiles[:6]), (2, tiles[6:12])):
+        if not chunk: continue
+        sheet = Image.new('RGB', (900, 600), (40, 40, 40))
+        for k, t in enumerate(chunk): sheet.paste(t, ((k % 3) * 300, (k // 3) * 300))
+        sheet.save(f'{OUT}/{pid}-sheet{"" if part == 1 else 2}.jpg', quality=80)
     json.dump(cands, open(f'{OUT}/{pid}/meta.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     summary[pid] = len([c for c in cands if 'file' in c])
     print(pid, summary[pid])
