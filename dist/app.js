@@ -2659,7 +2659,7 @@ window.addEventListener('beforeunload', e => {
 });
 /* Review of build 5 (م7): a failure nobody sees cannot be fixed. Every uncaught error and rejection is kept on this device (the last 50, message and
    place only — never the child's data), and the adults read or copy them in «عن التطبيق». A synchronous error was silent before. */
-const APP_BUILD = 10041,
+const APP_BUILD = 10042,
   ERROR_LOG = 'rq-error-log',
   ERROR_KEEP = 50;
 function readErrorLog() {
