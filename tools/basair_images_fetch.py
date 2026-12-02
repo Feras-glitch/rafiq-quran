@@ -1,20 +1,17 @@
 """بصائر: مرشّحات صور المستكشف من ويكيميديا كومنز (رخص حرة)، لكل معرّف ستة على الأكثر، مع لوحة معاينة.
 يعمل في GitHub Actions وحده (بيئة التطوير لا تصل إلى كومنز). الاختيار النهائي يكون بالنظر في كل صورة."""
-# الجولة السابعة: الخيل والتين والزيتون والعنب والنخل والقمح. كانت السادسة: الشمس في الضحى والقمر (سورة الشمس، الآيتان 1 و2).
+# الجولة الثامنة: الخيل (مع استثناء كلمة الخيل من المنع) والتين. كانت السابعة: الخيل والتين والزيتون والعنب والنخل والقمح. كانت السادسة: الشمس في الضحى والقمر (سورة الشمس، الآيتان 1 و2).
 import json, re, io, os, html, time, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 
 UA = 'RafiqQuranBasair/1.0 (https://github.com/Feras-glitch/rafiq-quran; family learning app)'
 Q = {
-    'horses-running': ['horses galloping in field', 'wild horses running', 'Arabian horses running free', 'herd of horses galloping', 'horses running dust'],
-    'figs-olives': ['figs and olives', 'fresh figs and olives', 'fig and olive still life', 'figs olives table'],
-    'grapes': ['grapes on the vine', 'bunch of grapes vineyard', 'green grapes vine', 'red grapes on vine'],
-    'date-palms': ['date palms with dates', 'date palm tree fruit', 'date palm oasis', 'palm trees dates bunches'],
-    'wheat': ['wheat field ripe', 'wheat ears close up', 'golden wheat field', 'grain field wheat'],
+    'horses-running': ['horses galloping in field', 'wild horses running', 'herd of horses galloping', 'Arabian horse running', 'horses running in snow', 'mustangs running'],
+    'figs': ['figs on tree', 'ripe fig fruit tree', 'Ficus carica fruit branch', 'fresh figs'],
 }
 LIC_OK = re.compile(r'^(CC0|Public domain|PD|CC BY(-SA)?( [0-9.]+)?)\b', re.I)
 BAD = re.compile(r'\b(people|person|persons|man|woman|men|women|child|children|kid|boy|girl|tourist|tourists|portrait|selfie|face|crowd|family|wedding|statue|logo|map|diagram|drawing|painting|illustration|rider|riders|hiker|hikers|camper|cyclist|farmer|nude|text|sign|horse|horses|cow|cows|cattle|sheep|goat|goats|dog|building|buildings|city|skyscraper|tower|road|highway|car|truck|telescope|observatory|antenna)\b', re.I)
-OUT = 'basair-candidates7'
+OUT = 'basair-candidates8'
 
 
 def get(url):
@@ -55,7 +52,7 @@ for pid, qs in Q.items():
             cats = strip(md.get('Categories', {}).get('value', ''))
             if p['title'] in seen or ii.get('mime') not in ('image/jpeg', 'image/png'): continue
             if ii.get('width', 0) < 1000 or ii.get('height', 0) < 750 or not LIC_OK.match(lic): continue
-            if BAD.search(p['title'] + ' ' + desc + ' ' + cats) and not (pid == 'camels' and not re.search(r'rider|people|person|man|woman|tourist', p['title'] + ' ' + desc + ' ' + cats, re.I)): continue
+            if BAD.search(p['title'] + ' ' + desc + ' ' + cats) and not (pid in ('camels', 'horses-running') and not re.search(r'rider|riders|riding|people|person|man|woman|tourist|race|racing|jockey|polo|cart|carriage|saddle|harness|statue|painting|drawing|illustration|sculpture', p['title'] + ' ' + desc + ' ' + cats, re.I)): continue
             seen.add(p['title'])
             cands.append({'title': p['title'], 'page': ii.get('descriptionurl'), 'thumb': ii.get('thumburl'), 'license': lic,
                           'licenseUrl': strip(md.get('LicenseUrl', {}).get('value', '')), 'artist': strip(md.get('Artist', {}).get('value', ''))[:200],
