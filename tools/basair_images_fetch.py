@@ -1,16 +1,17 @@
 """بصائر: مرشّحات صور المستكشف من ويكيميديا كومنز (رخص حرة)، لكل معرّف ستة على الأكثر، مع لوحة معاينة.
 يعمل في GitHub Actions وحده (بيئة التطوير لا تصل إلى كومنز). الاختيار النهائي يكون بالنظر في كل صورة."""
-# الجولة الرابعة: صورة الفجر (سورة الفجر، الآية 1).
+# الجولة الخامسة: الشمس في الضحى والقمر (سورة الشمس، الآيتان 1 و2).
 import json, re, io, os, html, time, urllib.request, urllib.parse
 from PIL import Image, ImageDraw
 
 UA = 'RafiqQuranBasair/1.0 (https://github.com/Feras-glitch/rafiq-quran; family learning app)'
 Q = {
-    'dawn': ['dawn horizon sky', 'first light before sunrise horizon', 'morning twilight desert', 'daybreak sky landscape', 'civil twilight horizon east', 'dawn sky over sea'],
+    'sun-forenoon': ['sun high in clear blue sky', 'bright sun blue sky', 'sun in the sky midday', 'sun disk sky landscape', 'sunshine clear sky field', 'sun above desert sky'],
+    'moon': ['moon in evening sky after sunset', 'full moon sky dusk', 'moon rising twilight sky', 'crescent moon evening sky', 'moon over landscape night', 'moon in night sky'],
 }
 LIC_OK = re.compile(r'^(CC0|Public domain|PD|CC BY(-SA)?( [0-9.]+)?)\b', re.I)
 BAD = re.compile(r'\b(people|person|persons|man|woman|men|women|child|children|kid|boy|girl|tourist|tourists|portrait|selfie|face|crowd|family|wedding|statue|logo|map|diagram|drawing|painting|illustration|rider|riders|hiker|hikers|camper|cyclist|farmer|nude|text|sign|horse|horses|cow|cows|cattle|sheep|goat|goats|dog|building|buildings|city|skyscraper|tower|road|highway|car|truck|telescope|observatory|antenna)\b', re.I)
-OUT = 'basair-candidates4'
+OUT = 'basair-candidates5'
 
 
 def get(url):
