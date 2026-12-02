@@ -262,6 +262,25 @@ test('صورة من مجموعة الجواب لا تكون مشتتاً', () =>
   }
 });
 
+test('الآيات المتطابقة النص: لا تجتمع في الترتيب، ولا تتكرر خياراً، ولا يكون معناها مشتتاً لأختها', () => {
+  const dup = new Map(ctx.ayah);
+  dup.set(`${S}:2`, ctx.ayah.get(`${S}:3`));
+  const c = { ...ctx, ayah: dup },
+    u = { id: B.unitId(S, 1, 5), surah: S, from: 1, to: 5 },
+    norm = x => x.replace(/[\u064B-\u0652\u0670]/g, '');
+  for (let k = 0; k < 30; k++) {
+    const o = B.build({ id: 'g:VERSE_ORDER:x', t: 'VERSE_ORDER', a: 1, from: 1, to: 5 }, surah, 'o' + k, c);
+    assert.ok(o && !(o.ayat.includes(2) && o.ayat.includes(3)), JSON.stringify(o && o.ayat));
+    const w = B.build({ id: `g:WHICH_VERSE:v${S}-5`, t: 'WHICH_VERSE', a: 5 }, surah, 'w' + k, c);
+    assert.equal(new Set(w.options.map(norm)).size, w.options.length);
+    const m = B.build({ id: `g:VERSE_MEANING:v${S}-3`, t: 'VERSE_MEANING', a: 3 }, surah, 'm' + k, c);
+    assert.ok(!m.ayat.includes(2), JSON.stringify(m.ayat));
+  }
+  const tiny = B.build({ id: 'g:VERSE_ORDER:y', t: 'VERSE_ORDER', a: 1, from: 1, to: 3 }, surah, 'z', c);
+  assert.equal(tiny, null, 'لا ترتيب ممكن');
+  assert.ok(B.session(surah, u, 'contemplator', 'q', c).length >= 4);
+});
+
 test('صورة لها أكثر من مجموعة: لا تكون مشتتاً لأي صورة تشاركها مجموعة', () => {
   const pics = { dawn: {}, 'sun-forenoon': {}, mountains: {}, 'high-sky': {}, camels: {}, 'sprout-earth': {}, 'spring-water': {} },
     groups = { dawn: ['mountain', 'sun'], 'sun-forenoon': ['sky', 'sun'], mountains: 'mountain', 'high-sky': 'sky' },

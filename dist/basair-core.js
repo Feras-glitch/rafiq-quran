@@ -231,10 +231,13 @@
       };
     }
     if (spec.t === 'VERSE_MEANING') {
+      /* البناء 41: آية نصها كنص الآية المسؤولة («ويل يومئذ للمكذبين») لا يكون معناها مشتتاً، فالنص المعروض واحد */
       const own = normalize(meaningOf(s, spec.a)),
+        text = a => normalize(ctx.ayah?.get(s.s + ':' + a) || ''),
+        ownText = text(spec.a),
         cand = [];
       for (const v of s.verses)
-        if (v.n && v.n !== spec.a && !quiet(s, v.n) && normalize(plain(v.t)) !== own)
+        if (v.n && v.n !== spec.a && !quiet(s, v.n) && normalize(plain(v.t)) !== own && !(ownText && text(v.n) === ownText))
           cand.push({ n: v.n, m: plain(v.t), near: Math.abs(v.n - spec.a) });
       const near = shuffle(cand, rand).sort((x, y) => Math.min(x.near, 4) - Math.min(y.near, 4));
       if (near.length < OPTIONS - 1 || !ctx.ayah?.has(s.s + ':' + spec.a)) return null;
@@ -254,11 +257,14 @@
       const own = ctx.ayah.get(s.s + ':' + spec.a),
         right = normalize(own),
         meaning = normalize(meaningOf(s, spec.a)),
+        seen = new Set([right]),
         cand = [];
       for (const v of s.verses)
         if (v.n && v.n !== spec.a && !quiet(s, v.n) && ctx.ayah.has(s.s + ':' + v.n)) {
           const t = ctx.ayah.get(s.s + ':' + v.n);
-          if (normalize(t) === right || normalize(plain(v.t)) === meaning) continue;
+          /* البناء 41: لا تتكرر آية بنصها بين الخيارات */
+          if (seen.has(normalize(t)) || normalize(plain(v.t)) === meaning) continue;
+          seen.add(normalize(t));
           cand.push({ n: v.n, t, near: Math.abs(v.n - spec.a) });
         }
       /* الأقرب أولاً، ثم بالبذرة: المشتت من جوار الآية أصعب وأعدل من آية بعيدة */
@@ -278,10 +284,16 @@
       };
     }
     if (spec.t === 'VERSE_ORDER') {
-      /* ثلاث آيات متتالية من المقطع، يرتبها الطفل */
-      const start = spec.from + Math.floor(rand() * (spec.to - spec.from - 1)),
+      /* ثلاث آيات متتالية من المقطع، يرتبها الطفل. البناء 41: لا تجتمع فيها آيتان بنص واحد، فلا يُعرف ترتيبهما */
+      const starts = [];
+      for (let a = spec.from; a + 2 <= spec.to; a++) {
+        const run = [a, a + 1, a + 2];
+        if (run.every(x => ctx.ayah.has(s.s + ':' + x)) && new Set(run.map(x => normalize(ctx.ayah.get(s.s + ':' + x)))).size === 3)
+          starts.push(a);
+      }
+      if (!starts.length) return null;
+      const start = starts[Math.floor(rand() * starts.length)],
         ayat = [start, start + 1, start + 2];
-      if (ayat.some(a => !ctx.ayah.has(s.s + ':' + a))) return null;
       let order = shuffle(ayat, rand);
       if (order.every((a, i) => a === ayat[i])) order = [order[1], order[0], ...order.slice(2)];
       return {
