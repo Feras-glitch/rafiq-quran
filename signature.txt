@@ -1,0 +1,18 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Rafiq Quran, O=Feras, C=EG
+Signer #1 certificate SHA-256 digest: b1ec96b16c67bc4eb9a1247dab0efe3deaf780c716c32cdd33abc886ff38c243
+Signer #1 certificate SHA-1 digest: a3eca616b8b62bc68dd84407595c6fe13bd6cf22
+Signer #1 certificate MD5 digest: 9cffa4b6dc27ab33ee64f3f1ceabc23f
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 4096
+Signer #1 public key SHA-256 digest: 1592f90f58a0470363155c5ac471407f638a26e7b3ea81ffa0fa39b3e05cca0d
+Signer #1 public key SHA-1 digest: a30c1f00c3315ab6b795dbc049b8fb8623357bf0
+Signer #1 public key MD5 digest: 29afacec4adddd6b86559414aa048ac9
+/home/runner/work/_temp/rafiq-quran.apk
